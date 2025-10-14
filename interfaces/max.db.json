@@ -1,0 +1,129 @@
+{
+	"maxdb" : 	{
+
+		"filters" :
+		[
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/code",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/examples",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/externals",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/extras",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/javascript",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/jsui",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/misc",
+				"kind" : "*"
+			},
+			{
+				"filter" : "ignore",
+				"path" : "package@Data Knot:/research",
+				"kind" : "*"
+			}
+		],
+
+		"exclusions" : 
+			[ 
+				"dk.keyboardUI.maxpat",
+				"dk.adstatussr.maxpat",
+				"dk.corpusanalysis.maxpat",
+				"dk.corpusanalysisLE.maxpat",
+				"dk.crossbank~.maxpat",
+				"dk.folderloop.maxpat",
+				"dk.foursescore~.maxpat",
+				"dk.hpss~.maxpat",
+				"dk.impulsegeneratorcomplex~.maxpat",
+				"dk.justfriendscore~.maxpat",
+				"dk.lpgcore~.maxpat",
+				"dk.mangrovecore~.maxpat",
+				"dk.onsetfeaturecore~.maxpat",
+				"dk.playbackcore~.maxpat",
+				"dk.quantussycore~.maxpat",
+				"dk.randomsynthpreset.maxpat",
+				"dk.runglercore~.maxpat",
+				"dk.schmitt.maxpat",
+				"dk.setupanalysis.maxpat",
+				"dk.sliceloop.maxpat",
+				"dk.transients~.maxpat",
+				"dk.waveformdisplay.maxpat",
+				"dk.m4lhelper.maxpat",
+				"dk.vsthelper.maxpat",
+				"polybufferReoder.html",
+				"dk.jit.plotter.maxpat",
+				"dk.evi.sustainverb~.maxpat",
+				"dk.evi.pz.maxpat",
+				"Data_Knot_path_finder_9000.txt",
+				"dk.multiconvolve~.mxo",
+				"dk.multiconvolve~.mxe64",
+				"resizeBpatcherWindow.js",
+				"recenterBpatcherWindow.js",
+				"jquery-ui.min.js",
+				"jquery-3.7.0.min.js",
+				"isThisAValidBuffer.js",
+				"samplerRampFadeDisplay.js",
+				"dk.plotter.js",
+				"dk.jit.plotter.resize.pwindow.js",
+				"dk.jit.plotter.labels2colors.js",
+				"xbox_button_color_a_outline.png",
+				"dk.ArrowOff.svg",
+				"dk.ArrowOn.svg",
+				"dk.loopIconImageOff.svg",
+				"dk.loopIconImageOn.svg",
+				"xbox_button_color_a.png",
+				"xbox_button_color_b_outline.png",
+				"xbox_button_color_b.png",
+				"xbox_button_color_x_outline.png",
+				"xbox_button_color_x.png",
+				"xbox_button_color_y_outline.png",
+				"xbox_button_color_y.png",
+				"xbox_button_menu_outline.png",
+				"xbox_button_menu.png",
+				"xbox_button_view_outline.png",
+				"xbox_button_view.png",
+				"xbox_dpad_down.png",
+				"xbox_dpad_left.png",
+				"xbox_dpad_right.png",
+				"xbox_dpad_up.png",
+				"xbox_dpad.png",
+				"xbox_lb_outline.png",
+				"xbox_lb.png",
+				"xbox_lt_outline.png",
+				"xbox_lt.png",
+				"xbox_rb_outline.png",
+				"xbox_rb.png",
+				"xbox_rt_outline.png",
+				"xbox_rt.png",
+				"xbox_stick_top_l.png",
+				"xbox_stick_top_r.png",
+				"_credits.txt",
+				"stereo_panningLUT.wav",
+				"dk_evi_reverb_library.genexpr",
+				"dk_evi_sustainverb.gendsp",
+				"dk_evi_reverbs_inits.js"
+		 ]
+	}
+
+}

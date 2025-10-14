@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes'?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<c74object name='dk.regressorcreate~' category='' module='dataknot'>
+    <digest>Create a regressor based on training data
+</digest>
+    <description>The <o>dk.regressorcreate~</o> object will create a regressor based on incoming pairs of data, be it descriptors, synth parameters, or any arbitrary data, as well as parallel audio analysis of any incoming synth sounds.
+</description>
+    <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/mlpregressor">https://learn.flucoma.org/reference/mlpregressor</a>
+</discussion>
+
+	<metadatalist>
+		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+		<metadata name='tag'>Machine Learning</metadata>
+		<metadata name='tag'>Audio Analysis</metadata>
+		<metadata name='tag'>Onset Detection</metadata>
+		<metadata name='tag'>Corpus Playback</metadata>
+	</metadatalist>
+
+    <!-- INLETS -->
+    <inletlist>
+        <inlet id='0' type='list'>
+            <digest>Buffer and control in
+</digest>
+            <description>Incoming <o>buffer~</o> of descriptors to attach to the current label/class. Also takes the messages for object control.
+</description>
+        </inlet>
+    </inletlist>
+    <!-- INLETS -->
+
+    <!-- OUTLETS -->
+    <outletlist>
+        <outlet id='0' type='list'>
+            <digest>Matched class
+</digest>
+            <description>The nearest match in the pre-trained classifier.
+</description>
+        </outlet>
+        <outlet id='1' type='int'>
+            <digest>Amount of entries
+</digest>
+            <description>Total amount of entries that have been sent to the classifier.
+</description>
+        </outlet>
+        <outlet id='2' type='float64'>
+            <digest>Training loss
+</digest>
+            <description>Training loss value for the neural network.
+</description>
+        </outlet>
+    </outletlist>
+    <!-- OUTLETS -->
+
+    <!-- ARGUMENTS -->
+    <objarglist>
+    </objarglist>
+    <!-- ARGUMENTS -->
+
+    <!--MESSAGES-->
+    <methodlist>
+    <method name='addpoint'>
+        <arglist>
+        </arglist>
+        <digest>Add a point to the regressor
+</digest>
+        <description>Add a point tot he regressor.
+</description>
+    </method>
+    <method name='clear'>
+        <arglist>
+        </arglist>
+        <digest>Clears the loaded regressor
+</digest>
+        <description>Clears the loaded regressor.
+</description>
+    </method>
+    <method name='print'>
+        <arglist>
+        </arglist>
+        <digest>Print regressor contents to Max console
+</digest>
+        <description>Prints a summary of the regressor to the Max console.
+</description>
+    </method>
+    <method name='train'>
+        <arglist>
+        </arglist>
+        <digest>Enable regressor training
+</digest>
+        <description>Enables the training mode for the internal regressor.
+</description>
+    </method>
+    <method name='write'>
+        <arglist>
+        </arglist>
+        <digest>Write training to disk
+</digest>
+        <description>Write a <strong>.json</strong> file with the regressor and all related meta-data to disk. to disk.
+</description>
+    </method>
+	</methodlist>
+	<!--MESSAGES-->
+
+	<!--ATTRIBUTES-->
+	<attributelist>
+	</attributelist>
+	<!--ATTRIBUTES-->
+
+	<!-- SEEALSO -->
+	<seealsolist>
+        <seealso name='dk.regressor' />
+	</seealsolist>
+	<!-- SEEALSO -->
+</c74object>

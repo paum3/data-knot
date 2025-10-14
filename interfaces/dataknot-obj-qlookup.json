@@ -1,0 +1,19 @@
+{
+  "dk.onset~": {
+    "digest": "Amplitude-based onset detection",
+    "module": "dataknot",
+    "category": [
+    ],
+    "keywords": [
+      "Machine Learning",
+      "Audio Analysis",
+      "Onset Detection",
+      "Corpus Playback"
+    ],
+    "seealso": [
+      "dk.novelty~",
+      "dk.onsetframe~",
+      "dk.spectralonset~"
+    ]
+  }
+}
