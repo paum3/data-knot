@@ -78,6 +78,27 @@
             />
         </attributelist>
         </attribute>
+        <attribute
+        name='maxbuffertime'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Amount of time in circular <o>buffer~</o>
+</digest>
+        <description>Amount of time (in <strong>ms</strong>) in circular <o>buffer~.</o>
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='float'
+            size='1'
+            value='5000'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
 	</attributelist>
 	<!--ATTRIBUTES-->
 

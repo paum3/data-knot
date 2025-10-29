@@ -286,6 +286,8 @@
 
 	<!-- SEEALSO -->
 	<seealsolist>
+        <seealso name='dk' />
+        <seealso name='metro~' />
         <seealso name='dk.datalooper~' />
         <seealso name='dk.quantizetime~' />
         <seealso name='dk.ramp' />

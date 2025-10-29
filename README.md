@@ -27,8 +27,40 @@ All abstractions work in Windows, 64-bit, and M1/Universal Binary 2.
 [Sensory Percussion Setup](https://www.youtube.com/watch?v=GcGU62Sj-vc) 
 
 ## Changelog
+### Data Knot v1.0.1 - 
+* **BREAKING CHANGE** - `@enable` renamed to `@active` in `dk.datagranular`, keeping it in line with other parameter names elsewhere
+* **BREAKING CHANGE** - `@roundrobin` now only has two options, `0` or `1`, removing the option to manually set how many values are used for the `@roundrobin` attribute
+* added `dk.metro~`, a metro alternative with some quirky features
+* added `dk.onsetdisplay~`, a UI utility for fine tuning `dk.onset~`
+* added new buffer/list utilities (`dk.buf2list` and `dk.list2buf`) for changing formats from buffers/lists while remaining in the high-priority thread
+* added a new `@extractmode` (sinusoidal decomposition) to `dk.transientextract~` via the `@extractmode sines` attribute
+* added `@inputfilter` to all `dk.descriptors~` variants (`d.descriptorframe`, `dk.descriptors~`, `dk.descriptorsrt~`) that allows you to use the same filter messages as you would with `dk.filter`
+* added new `@matchcount` attribute to `dk.controllermatch`, `dk.corpusmatch`, `dk.corpussampler~`, and `dk.gridmatch` that sets the number of matches that are returned as iterated items playing them back as a "chord"
+* added new bending modes to `dk.databending` (`@jitter` for timing jitter, and `@repeat` for data repeating)
+* added a new outlet to `dk.corpusmatch` and all other corpus-based objects (`dk.controllermatch`, `dk.gridmatch`, etc...)
+* added new `dump` and `dumpdict` messages to all corpus-based objects that outputs the current entries (filtered or otherwise)
+* added a new outlet to `dk.filter` which reports whether the criteria was met or not
+* `dk.filter` now allows you to filter messages from `dk.spectralshape~` and it's variants (`dk.spectralframe`, `dk.spectralframert~`)
+* `dk.filter` now accepts a `filter reset` message to clear the current filter
+* `dk.regressorcreate~` now accepts messages for `fluid.mlpregressor~`, allowing you to fine tune the regressor settings as desired
+* added new `@maxbuffertime` to `dk.onsetframe~` and `dk.realtimeframe~` for setting the recording time in the circular buffer
+* added a new sample folder of CD-skipping samples (for `dk.metro~` helpfile)
+* added 32 sample window analysis to `dk.setupcreate~` for future additions (you should reanalyze your setups)
+* added new flags to `dk.classcreate` and `dk.clustercreate` for future additions and improved metadata accuracy (you should recreate your classifications)
+* all files that load `.json` files will now check to see if the right type of file is being loaded and throw an error if not (e.g. loading a concat analysis `.json` into `dk.corpusmatch`)
+* all descriptor objects (`dk.descriptors~`, `dk.melbandframe`, `dk.classspectralshape~`, etc...) now return buffer names that reflect the contains of the buffer (e.g. `22233descriptorbuffer`)
+* all synthesis algorithms (`dk.avdog~`, `dk.rungler~`, etc...) can how accept all the `@outputmode` options (`iterated`, `lacedlist`, `rawlist`) from `dk.regressor`
+* all synthesis algorithms (`dk.avdog~`, `dk.rungler~`, etc...) can now accept the output from the `dump` outlet of the same algorithm directly for chaining synths or for manually storing the preset `dict` for recalling
+* you can now stop and restart training in `dk.classcreate`, allowing you to build up the classes slowly rather than having to do them all at once
+* `dk.filter` will now accept arguments in addition to `@filter` attributes, simplifying using `dk.filter`
+* `dk.plotter` can how highlight multiple items at once
+* `dk.corpusplayer~` / `dk.sampler~` should respond more quickly to `killall` and `stop` messages
+* added more clarification for creating a `dict` for your own synthesis algorithm in the `dk.regressorcreate~` helpfile
+* fixed a bug where many corpus loading objects were not properly filtering based on `index`
+
+
 ### Data Knot v1.0 - [What's New in Data Knot v1.0](https://www.youtube.com/watch?v=1alVsrmSuEk)
-* **BREAKING CHANGE** - Project name changed from SP-Tools to Data Knot. All abstraction names changed from `dk.*` to `dk.*`.
+* **BREAKING CHANGE** - Project name changed from SP-Tools to Data Knot. All abstraction names changed from `sp.*` to `dk.*`.
 * **BREAKING CHANGE** - `dk.corpusconvolver~` now contains internal onset and descriptor analysis, no longer requiring input from `dk.descriptors~`
 * **BREAKING CHANGE** - `@xy` renamed to `@xyout` in `dk.gridscale` allowing for more scaling options
 * **BREAKING CHANGE** - `@ramp` renamed to `@ramptime` in `dk.scatter~`, `dk.scramble~`, and `dk.waveguidemesh~` to disambiguate it from a synthesis parameter

@@ -143,6 +143,7 @@
         <seealso name='dk.onset~' />
         <seealso name='dk.spectralonset~' />
         <seealso name='dk.quantizepitch' />
+        <seealso name='dk.metro~' />
 	</seealsolist>
 	<!-- SEEALSO -->
 </c74object>

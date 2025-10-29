@@ -88,6 +88,22 @@
 
     <!--MESSAGES-->
     <methodlist>
+    <method name='dump'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a list.
+</description>
+    </method>
+    <method name='dumpdict'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a dictionary.
+</description>
+    </method>
     <method name='info'>
         <arglist>
         </arglist>
@@ -617,6 +633,27 @@ The available options are:<br/>
             type='float'
             size='1'
             value='50'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
+        name='matchcount'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Sets the number of matches that are returned
+</digest>
+        <description>Sets the number of matches that are returned as iterated items, which will be played back as a &quot;chord&quot;.
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='int'
+            size='1'
+            value='1'
             get='1' set='1'
             />
         </attributelist>

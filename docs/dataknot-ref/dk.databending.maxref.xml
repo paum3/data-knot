@@ -73,6 +73,48 @@
         </attributelist>
         </attribute>
         <attribute
+        name='jitter'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Amount of timing jitter
+</digest>
+        <description>Amount of timing jitter applied to incoming data, randomly delaying it (in ms).
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='float'
+            size='1'
+            value='0'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
+        name='repeat'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Probability of repeating the same data again
+</digest>
+        <description>Probability of repeating the same data again(from 0 to 100%).
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='float'
+            size='1'
+            value='0'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
         name='resolution'
         type='float'
         size='1'

@@ -46,19 +46,32 @@
 
     <!--MESSAGES-->
     <methodlist>
-    <method name='enable'>
-        <arglist>
-        </arglist>
-        <digest>Enable the granular process
-</digest>
-        <description>Enables/disables the granular process.
-</description>
-    </method>
 	</methodlist>
 	<!--MESSAGES-->
 
 	<!--ATTRIBUTES-->
 	<attributelist>
+        <attribute
+        name='active'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Enable the granular process
+</digest>
+        <description>Enables/disables the granular process.
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='int'
+            size='1'
+            value='0'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
         <attribute
         name='random'
         type='float'

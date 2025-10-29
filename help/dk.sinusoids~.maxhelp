@@ -637,7 +637,7 @@
 
 									}
 ,
-									"text" : "You can send a dump message to output meta-data about the types, names, ranges, and current state of all the parameters. This is primarily useful for training regressors with dk.regressorcreate~ but can be used whenever you want to know the names, ranges, and state of parameters. You can also use the parameterfilter message to remove parameters completely (including incoming messages, dump output, and randomization)."
+									"text" : "You can send a dump message to output meta-data about the types, names, ranges, and current state of all the parameters. This is primarily useful for training regressors with dk.regressorcreate~ but can be used whenever you want to know the names, ranges, and state of parameters. You can use the parameterfilter message to remove parameters completely (including incoming messages, dump output, and randomization). You can also connect the dump outlet to another instance of the synth or store the dict preset for later recalling."
 								}
 
 							}

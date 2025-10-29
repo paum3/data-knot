@@ -58,6 +58,22 @@
 
     <!--MESSAGES-->
     <methodlist>
+    <method name='dump'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a list.
+</description>
+    </method>
+    <method name='dumpdict'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a dictionary.
+</description>
+    </method>
     <method name='info'>
         <arglist>
         </arglist>
@@ -290,6 +306,27 @@ Therefore a complete message would look as follows:<br/>
         </attributelist>
         </attribute>
         <attribute
+        name='matchcount'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Sets the number of matches that are returned
+</digest>
+        <description>Sets the number of matches that are returned as iterated items, which will be played back as a &quot;chord&quot;.
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='int'
+            size='1'
+            value='1'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
         name='mindist'
         type='float'
         size='1'
@@ -402,11 +439,15 @@ Therefore a complete message would look as follows:<br/>
         >
         <digest>Enable roundrobin sample matching
 </digest>
-        <description>Enables round robin sample matching so when a match is found twice in a row, a randomized selection is made within a window of options.
-The available options are:
-<strong>0</strong> = round robin selection is off 
-<strong>1</strong> = round robin selection is on (default 5 nearest neighbors)
-<strong>2+</strong> = sets the amount of nearest neighbors 
+        <description>Enables round robin sample matching so when a match is found twice
+in a row, a randomized selection is made within the nearest matches.<br/>
+The available options are:<br/>
+<ul>
+<li><strong>0</strong> = round robin selection is off 
+</li>
+<li><strong>1</strong> = round robin selection is on (default 5 nearest neighbors)
+</li>
+</ul>
 </description>
 
         <attributelist>
@@ -414,7 +455,7 @@ The available options are:
             name='default'
             type='int'
             size='1'
-            value='0'
+            value='1'
             get='1' set='1'
             />
         </attributelist>

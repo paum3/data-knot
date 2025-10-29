@@ -154,6 +154,27 @@ Therefore a complete message would look as follows:<br/>
         </attributelist>
         </attribute>
         <attribute
+        name='neighbors'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>The number of neighbors to return
+</digest>
+        <description>The number of neighbors to return.
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='int'
+            size='1'
+            value='3'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
         name='pitch'
         type='float'
         size='1'
@@ -170,6 +191,27 @@ Therefore a complete message would look as follows:<br/>
             type='float'
             size='1'
             value='0'
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
+        name='radius'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Maximum Distance
+</digest>
+        <description>The maximum distance (in high dimensional space) that a returned point can be. Any points beyond <a>radius</a> will not be returned (even if they&#39;re within the nearest <a>neighbors</a> points). When <a>radius</a> is 0, it is no longer a constraint and the distance of a nearest neighbor is not taken into account.
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='int'
+            size='1'
+            value='12'
             get='1' set='1'
             />
         </attributelist>

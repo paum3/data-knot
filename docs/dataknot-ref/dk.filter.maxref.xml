@@ -4,7 +4,7 @@
 <c74object name='dk.filter' category='' module='dataknot'>
     <digest>Apply filtering/routing to incoming descriptor messages
 </digest>
-    <description>The <o>dk.filter</o> object allows you to selectively send incoming descriptor messages to one of two outlets depending on whether the filtering criteria is met. This allows you to fork processing based on audio characteristics.
+    <description>The <o>dk.filter</o> object allows you to selectively send incoming descriptor or spectralshape messages to one of two outlets depending on whether the filtering criteria is met. This allows you to fork processing based on audio characteristics.
 </description>
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/datasetquery">https://learn.flucoma.org/reference/datasetquery</a>
 </discussion>
@@ -53,6 +53,12 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        <objarg name='filter' optional='1' type='symbol'>
+            <digest>Messages related to descriptor filtering
+</digest>
+            <description>Messages related to descriptor filtering.
+</description>
+        </objarg>
     </objarglist>
     <!-- ARGUMENTS -->
 
@@ -80,8 +86,7 @@ The available descriptors that can be used for filtering are:<br/>
 <ul>
 <li><strong>loudness</strong> = loudness in <strong>dB</strong>
 </li>
-<li><strong>loudness_derivative</strong> = derivative of loudness in
-<strong>dB</strong>
+<li><strong>loudness_derivative</strong> = derivative of loudness in <strong>dB</strong>
 </li>
 <li><strong>centroid</strong> = centroid in <strong>MIDI pitch</strong>
 </li>
@@ -89,12 +94,32 @@ The available descriptors that can be used for filtering are:<br/>
 </li>
 <li><strong>flatness</strong> = spectral flatness in <strong>dB</strong>
 </li>
-<li><strong>flatness_derivative</strong> = derivative of spectral flatness in
-<strong>dB</strong>
+<li><strong>flatness_derivative</strong> = derivative of spectral flatness in <strong>dB</strong>
 </li>
 <li><strong>pitch</strong> = pitch in <strong>MIDI pitch</strong>
 </li>
 <li><strong>pitch_confidence</strong> = pitch confidence in <strong>0 to 1</strong><br/><br/>
+</li>
+</ul>
+The available spectralshape descriptors that can be used for filtering are:<br/>
+<ul>
+<li><strong>centroid</strong> = centroid in <strong>MIDI pitch</strong>
+</li>
+<li><strong>spread</strong> = spectral spread in <strong>MIDI pitch</strong>
+</li>
+<li><strong>skewness</strong> = spectral skewness in  <strong>ratio</strong>
+</li>
+<li><strong>kurtosis</strong> = spectral kurtosis <strong>ratio</strong>
+</li>
+<li><strong>rolloff_low</strong> = low spectral rolloff in <strong>MIDI pitch</strong>
+</li>
+<li><strong>rolloff_mid</strong> = mid spectral rolloff in <strong>MIDI pitch</strong>
+</li>
+<li><strong>rolloff_high</strong> = high spectral rolloff in <strong>MIDI pitch</strong>
+</li>
+<li><strong>flatness</strong> = spectral flatness in <strong>dB</strong>
+</li>
+<li><strong>crest</strong> = spectral crest in <strong>dB</strong><br/><br/>
 </li>
 </ul>
 You can filter by the following operators:<br/>
@@ -120,7 +145,9 @@ You can join multiple queries using:<br/>
 </li>
 </ul>
 Therefore a complete message would look as follows:<br/>
-<code>filter loudness &lt; -45</code> or <code>filter duration &gt; 2500</code> or <code>filter centroid &gt; 60 and time_centroid &lt; 80</code>
+<code>filter loudness &lt; -45</code> or <code>filter centroid &gt; 60 and flatness &lt; -80</code><br/><br/>
+To reset the filtering you can send the following message:
+&#39;filter reset&#39;
 </description>
 
         <attributelist>

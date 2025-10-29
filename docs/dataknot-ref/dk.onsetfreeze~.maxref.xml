@@ -6,7 +6,7 @@
 </digest>
     <description>The <o>dk.onsetfreeze~</o> object takes audio input and based on onset detection, applies a zero-latency &quot;spectral&quot; freeze effect. You have full control over the onset detection (including manual control), as well as controls for the underlying envelope and reverb algorithms.
 </description>
-    <discussion>Based on the <o>evi.sustainverb~</o> object from the evieve package by Pete Dowling.
+    <discussion>Based on a patch by Pete Dowling.
 </discussion>
 
 	<metadatalist>

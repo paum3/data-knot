@@ -118,6 +118,74 @@ windowssize 1000 also =&gt; fftsize 1024)
         </attributelist>
         </attribute>
         <attribute
+        name='inputfilter'
+        type=''
+        size='1'
+        get='1' set='1'
+        >
+        <digest>Messages related to descriptor filtering
+</digest>
+        <description>Messages related to descriptor filtering.<br/><br/>
+After sending the <m>filter</m> message you send a series of
+additional arguments that determine what descriptor is being
+filtered, how it is being filtered, as well as further filtering
+strands combined with conditionals.<br/><br/>
+The available descriptors that can be used for filtering are:<br/>
+<ul>
+<li><strong>loudness</strong> = loudness in <strong>dB</strong>
+</li>
+<li><strong>loudness_derivative</strong> = derivative of loudness in <strong>dB</strong>
+</li>
+<li><strong>centroid</strong> = centroid in <strong>MIDI pitch</strong>
+</li>
+<li><strong>centroid_derivative</strong> = derivative of centroid in <strong>MIDI pitch</strong>
+</li>
+<li><strong>flatness</strong> = spectral flatness in <strong>dB</strong>
+</li>
+<li><strong>flatness_derivative</strong> = derivative of spectral flatness in <strong>dB</strong>
+</li>
+<li><strong>pitch</strong> = pitch in <strong>MIDI pitch</strong>
+</li>
+<li><strong>pitch_confidence</strong> = pitch confidence in <strong>0 to 1</strong><br/><br/>
+</li>
+</ul>
+You can filter by the following operators:<br/>
+<ul>
+<li><strong>==</strong> = equals
+</li>
+<li><strong>!=</strong> = does not equal
+</li>
+<li><strong>&lt;</strong> = less than
+</li>
+<li><strong>&lt;=</strong> = less than or equal
+</li>
+<li><strong>&gt;</strong> = greater than
+</li>
+<li><strong>&gt;=</strong> = greater than or equal<br/><br/>
+</li>
+</ul>
+You can join multiple queries using:<br/>
+<ul>
+<li><strong>and</strong>
+</li>
+<li><strong>or</strong>
+</li>
+</ul>
+Therefore a complete message would look as follows:<br/>
+<code>inputfilter loudness &lt; -45</code> or <code>inputfilter centroid &gt; 60 and flatness &lt; -80</code>
+</description>
+
+        <attributelist>
+            <attribute
+            name='default'
+            type='list'
+            size='1'
+            value=''
+            get='1' set='1'
+            />
+        </attributelist>
+        </attribute>
+        <attribute
         name='rate'
         type='int'
         size='1'

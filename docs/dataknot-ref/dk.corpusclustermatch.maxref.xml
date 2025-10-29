@@ -64,6 +64,22 @@
 
     <!--MESSAGES-->
     <methodlist>
+    <method name='dump'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a list.
+</description>
+    </method>
+    <method name='dumpdict'>
+        <arglist>
+        </arglist>
+        <digest>Dumps out the current entries as a list
+</digest>
+        <description>Dumps out current entries as a list (filtered or otherwise) as a dictionary.
+</description>
+    </method>
     <method name='float'>
         <arglist>
         </arglist>

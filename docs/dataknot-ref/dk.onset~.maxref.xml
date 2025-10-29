@@ -354,6 +354,7 @@ The available options are:<br/>
         <seealso name='dk.novelty~' />
         <seealso name='dk.onsetframe~' />
         <seealso name='dk.spectralonset~' />
+        <seealso name='dk.onsetdisplay~' />
 	</seealsolist>
 	<!-- SEEALSO -->
 </c74object>

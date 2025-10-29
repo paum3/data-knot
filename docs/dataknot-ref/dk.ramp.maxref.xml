@@ -166,6 +166,7 @@
         <seealso name='dk.ramp~' />
         <seealso name='dk.sequenceclock~' />
         <seealso name='dk.sequencedata~' />
+        <seealso name='dk.metro~' />
 	</seealsolist>
 	<!-- SEEALSO -->
 </c74object>
