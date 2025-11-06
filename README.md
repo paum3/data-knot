@@ -27,7 +27,7 @@ All abstractions work in Windows, 64-bit, and M1/Universal Binary 2.
 [Sensory Percussion Setup](https://www.youtube.com/watch?v=GcGU62Sj-vc) 
 
 ## Changelog
-### Data Knot v1.0.1 - 
+### Data Knot v1.0.1
 * **BREAKING CHANGE** - `@enable` renamed to `@active` in `dk.datagranular`, keeping it in line with other parameter names elsewhere
 * **BREAKING CHANGE** - `@roundrobin` now only has two options, `0` or `1`, removing the option to manually set how many values are used for the `@roundrobin` attribute
 * added `dk.metro~`, a metro alternative with some quirky features
