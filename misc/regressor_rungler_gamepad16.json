@@ -10,7 +10,10 @@
 			"input_dimensions" : [ 2 ],
 			"output_dimensions" : [ 12 ],
 			"output_parameter_names" : [ "frequencya", "frequencyb", "runglera", "runglerb", "pwma", "pwmb", "rampa", "rampb", "synca", "syncb", "runglerinputa", "runglerinputb" ],
-			"synth_descriptors_analyzed" : 1
+			"synth_descriptors_analyzed" : 1,
+            "python_trained": 0,
+            "scaler": "none",
+            "feature_select": 0
 		}
 ,
 		"setttings" : 		{

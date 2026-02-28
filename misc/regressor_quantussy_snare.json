@@ -10,7 +10,10 @@
 			"input_dimensions" : [ 104 ],
 			"output_dimensions" : [ 9 ],
 			"output_parameter_names" : [ "frequency", "chaos", "ramp", "curve", "ratea", "rateb", "ratec", "rated", "ratee" ],
-			"synth_descriptors_analyzed" : 1
+			"synth_descriptors_analyzed" : 1,
+            "python_trained": 0,
+            "scaler": "none",
+            "feature_select": 0
 		}
 ,
 		"setttings" : 		{

@@ -71,6 +71,12 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        <objarg name='default' optional='1' type='symbol'>
+            <digest>JSON file to load by default
+</digest>
+            <description>JSON file to load by default.
+</description>
+        </objarg>
     </objarglist>
     <!-- ARGUMENTS -->
 

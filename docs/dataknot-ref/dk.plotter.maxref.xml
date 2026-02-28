@@ -71,49 +71,49 @@
     <method name='pointcolor'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the color of the point with a given identifier
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the color of the point with a given identifier.
 </description>
     </method>
     <method name='pointsize'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the size of the point with a given identifier
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the size of the point with a given identifier.
 </description>
     </method>
     <method name='pointsizescale'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the overall size of the points
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the overall size of the points.
 </description>
     </method>
     <method name='setpoint'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the point at the given coordinates
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the point at the given coordinates.
 </description>
     </method>
     <method name='xrange'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the x-axis range
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the x-axis range.
 </description>
     </method>
     <method name='yrange'>
         <arglist>
         </arglist>
-        <digest>Display 2d corpus data and labels
+        <digest>Set the y-axis range
 </digest>
-        <description>The <o>dk.plotter</o> object is a utility for visualizing corpora and trained classes.
+        <description>Set the y-axis range.
 </description>
     </method>
 	</methodlist>

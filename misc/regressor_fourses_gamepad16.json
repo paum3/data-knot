@@ -10,7 +10,10 @@
 			"input_dimensions" : [ 2 ],
 			"output_dimensions" : [ 8 ],
 			"output_parameter_names" : [ "slopea", "slopeb", "slopec", "sloped", "ratea", "rateb", "ratec", "rated" ],
-			"synth_descriptors_analyzed" : 1
+			"synth_descriptors_analyzed" : 1,
+            "python_trained": 0,
+            "scaler": "none",
+            "feature_select": 0
 		}
 ,
 		"setttings" : 		{

@@ -3,7 +3,7 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
@@ -23,7 +23,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -90,7 +90,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -191,7 +191,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -335,7 +335,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -661,7 +661,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -1096,7 +1096,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -1594,7 +1594,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2042,7 +2042,7 @@
                             {
                                 "box": {
                                     "bgcolor": [ 0.09782765023003, 0.097827613875914, 0.09782762332443, 1.0 ],
-                                    "buffername": "1416concat_buffer",
+                                    "buffername": "25517concat_buffer",
                                     "gridcolor": [ 0.349019607843137, 0.349019607843137, 0.349019607843137, 0.0 ],
                                     "id": "obj-51",
                                     "ignoreclick": 1,
@@ -2406,7 +2406,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2500,7 +2500,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -2798,7 +2798,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3844,8 +3844,8 @@
                                     "id": "obj-104",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "", "", "clear" ],
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "clear", "" ],
                                     "patching_rect": [ 149.0, 178.0, 245.0, 22.0 ],
                                     "text": "dk.corpusmatch corpus_china"
                                 }
@@ -3855,20 +3855,21 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-12", 0 ],
-                                    "source": [ "obj-1", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-3", 1 ],
                                     "order": 0,
                                     "source": [ "obj-1", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-3", 0 ],
+                                    "destination": [ "obj-3", 1 ],
                                     "order": 1,
+                                    "source": [ "obj-1", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-3", 0 ],
+                                    "order": 2,
                                     "source": [ "obj-1", 0 ]
                                 }
                             },
@@ -4021,21 +4022,22 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-158", 1 ],
-                                    "order": 0,
-                                    "source": [ "obj-24", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-158", 0 ],
                                     "order": 1,
                                     "source": [ "obj-24", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-158", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-24", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-91", 0 ],
-                                    "source": [ "obj-24", 1 ]
+                                    "order": 0,
+                                    "source": [ "obj-24", 0 ]
                                 }
                             },
                             {
@@ -4375,20 +4377,21 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-95", 0 ],
-                                    "source": [ "obj-97", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-96", 1 ],
                                     "order": 0,
                                     "source": [ "obj-97", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-96", 0 ],
+                                    "destination": [ "obj-96", 1 ],
                                     "order": 1,
+                                    "source": [ "obj-97", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-96", 0 ],
+                                    "order": 2,
                                     "source": [ "obj-97", 0 ]
                                 }
                             },
@@ -4422,7 +4425,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -5429,7 +5432,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -6426,7 +6429,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -6566,7 +6569,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -7368,7 +7371,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -8355,7 +8358,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -9335,7 +9338,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -9667,7 +9670,7 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 27.0, 331.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 27.0, 339.0, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -9900,46 +9903,47 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-12", 0 ],
-                                    "midpoints": [ 117.5, 322.5214538574219, 1418.5, 322.5214538574219 ],
+                                    "midpoints": [ 36.5, 322.5214538574219, 1418.5, 322.5214538574219 ],
                                     "order": 1,
-                                    "source": [ "obj-8", 1 ]
+                                    "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-218", 1 ],
-                                    "order": 0,
+                                    "order": 4,
                                     "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-218", 0 ],
-                                    "order": 1,
+                                    "order": 5,
                                     "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-24", 0 ],
-                                    "midpoints": [ 117.5, 322.69036865234375, 1628.5, 322.69036865234375 ],
+                                    "midpoints": [ 36.5, 322.69036865234375, 1628.5, 322.69036865234375 ],
                                     "order": 0,
-                                    "source": [ "obj-8", 1 ]
+                                    "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-29", 0 ],
+                                    "midpoints": [ 36.5, 322.70654296875, 117.5, 322.70654296875 ],
                                     "order": 3,
-                                    "source": [ "obj-8", 1 ]
+                                    "source": [ "obj-8", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-6", 0 ],
-                                    "midpoints": [ 117.5, 322.5, 405.5, 322.5 ],
+                                    "midpoints": [ 36.5, 322.5, 405.5, 322.5 ],
                                     "order": 2,
-                                    "source": [ "obj-8", 1 ]
+                                    "source": [ "obj-8", 0 ]
                                 }
                             }
                         ],
@@ -9960,7 +9964,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -9996,8 +10000,8 @@
                                     "id": "obj-19",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
                                     "patching_rect": [ 1418.0, 604.6666666666666, 47.0, 22.0 ],
                                     "text": "dk.filter"
                                 }
@@ -10102,8 +10106,8 @@
                                     "id": "obj-6",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "", "", "clear" ],
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "clear", "" ],
                                     "patching_rect": [ 1295.0, 289.0, 93.0, 22.0 ],
                                     "text": "dk.corpusmatch"
                                 }
@@ -10378,21 +10382,22 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-218", 1 ],
-                                    "order": 0,
-                                    "source": [ "obj-13", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-218", 0 ],
                                     "order": 1,
                                     "source": [ "obj-13", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-218", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-13", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-29", 0 ],
-                                    "source": [ "obj-13", 1 ]
+                                    "order": 0,
+                                    "source": [ "obj-13", 0 ]
                                 }
                             },
                             {
@@ -10448,7 +10453,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -11097,7 +11102,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -11664,7 +11669,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -11771,7 +11776,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -13980,21 +13985,23 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-218", 1 ],
-                                    "order": 0,
-                                    "source": [ "obj-13", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-218", 0 ],
                                     "order": 1,
                                     "source": [ "obj-13", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-218", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-13", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-32", 0 ],
-                                    "source": [ "obj-13", 1 ]
+                                    "midpoints": [ 694.5, 356.040771484375, 775.5, 356.040771484375 ],
+                                    "order": 0,
+                                    "source": [ "obj-13", 0 ]
                                 }
                             },
                             {
@@ -14053,20 +14060,22 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-29", 0 ],
-                                    "source": [ "obj-33", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-31", 1 ],
+                                    "midpoints": [ 1357.5, 355.8044738769531, 1438.5, 355.8044738769531 ],
                                     "order": 0,
                                     "source": [ "obj-33", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-31", 0 ],
+                                    "destination": [ "obj-31", 1 ],
                                     "order": 1,
+                                    "source": [ "obj-33", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-31", 0 ],
+                                    "order": 2,
                                     "source": [ "obj-33", 0 ]
                                 }
                             },
@@ -14252,7 +14261,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -14352,7 +14361,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -15398,8 +15407,8 @@
                                     "id": "obj-104",
                                     "maxclass": "newobj",
                                     "numinlets": 1,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "", "", "clear" ],
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "clear", "" ],
                                     "patching_rect": [ 743.0, 386.0, 245.0, 22.0 ],
                                     "text": "dk.corpusmatch corpus_china"
                                 }
@@ -15621,21 +15630,22 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-158", 1 ],
-                                    "order": 0,
-                                    "source": [ "obj-24", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-158", 0 ],
                                     "order": 1,
                                     "source": [ "obj-24", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-158", 0 ],
+                                    "order": 2,
+                                    "source": [ "obj-24", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-91", 0 ],
-                                    "source": [ "obj-24", 1 ]
+                                    "order": 0,
+                                    "source": [ "obj-24", 0 ]
                                 }
                             },
                             {
@@ -15674,20 +15684,21 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-95", 0 ],
-                                    "source": [ "obj-97", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-96", 1 ],
                                     "order": 0,
                                     "source": [ "obj-97", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-96", 0 ],
+                                    "destination": [ "obj-96", 1 ],
                                     "order": 1,
+                                    "source": [ "obj-97", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-96", 0 ],
+                                    "order": 2,
                                     "source": [ "obj-97", 0 ]
                                 }
                             },
@@ -15920,6 +15931,14 @@
             "obj-8::obj-5": [ "live.gain~[2]", "live.gain~", 0 ],
             "obj-8::obj-7::obj-3": [ "live.tab[5]", "live.tab", 0 ],
             "obj-8::obj-97::obj-43": [ "live.gain~[15]", "live.gain~[1]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
                 "obj-10::obj-13::obj-43": {
                     "parameter_longname": "live.gain~[5]"

@@ -27,6 +27,18 @@ All abstractions work in Windows, 64-bit, and M1/Universal Binary 2.
 [Sensory Percussion Setup](https://www.youtube.com/watch?v=GcGU62Sj-vc) 
 
 ## Changelog
+### Data Knot v1.0.3
+* `dk.plotter` now accepts a 2 item list of floats to trigger items via XY position
+* added error messages when sample(s) can't be found in `dk.corpusmatch` and `dk.concatmatch` before prompting the user for the location
+* added error message when a `filter` query fails in any corpusmatching object (`dk.controllermatch`, `dk.corpusconvolver~`, `dk.corpusmatch`, `dk.gridmatch`, etc...), as well as keeping the currently loaded corpus intact
+* fixed a bug in `dk.concatplayer~` that was making it use much more CPU than it should have been
+* fixed a bug where corpusmatching (`dk.controllermatch`, `dk.corpusconvolver~`, `dk.corpusmatch`, `dk.gridmatch`) would not work properly on 8.6.5
+* fixed a bug in `dk.eraetouch` where it would throw error messages when connected to `dk.gridmatch`
+* improved CPU efficiency in most onset-detection objects and tasks
+
+### Data Knot v1.0.2
+* fixed a bug in `dk.filter` where all the descriptor names were not being parsed correctly
+
 ### Data Knot v1.0.1
 * **BREAKING CHANGE** - `@enable` renamed to `@active` in `dk.datagranular`, keeping it in line with other parameter names elsewhere
 * **BREAKING CHANGE** - `@roundrobin` now only has two options, `0` or `1`, removing the option to manually set how many values are used for the `@roundrobin` attribute
@@ -48,7 +60,7 @@ All abstractions work in Windows, 64-bit, and M1/Universal Binary 2.
 * added 32 sample window analysis to `dk.setupcreate~` for future additions (you should reanalyze your setups)
 * added new flags to `dk.classcreate` and `dk.clustercreate` for future additions and improved metadata accuracy (you should recreate your classifications)
 * all files that load `.json` files will now check to see if the right type of file is being loaded and throw an error if not (e.g. loading a concat analysis `.json` into `dk.corpusmatch`)
-* all descriptor objects (`dk.descriptors~`, `dk.melbandframe`, `dk.classspectralshape~`, etc...) now return buffer names that reflect the contains of the buffer (e.g. `22233descriptorbuffer`)
+* all descriptor objects (`dk.descriptors~`, `dk.melbandframe`, `dk.classspectralshape~`, etc...) now return buffer names that reflect the contents of the buffer (e.g. `22233descriptorbuffer`)
 * all synthesis algorithms (`dk.avdog~`, `dk.rungler~`, etc...) can how accept all the `@outputmode` options (`iterated`, `lacedlist`, `rawlist`) from `dk.regressor`
 * all synthesis algorithms (`dk.avdog~`, `dk.rungler~`, etc...) can now accept the output from the `dump` outlet of the same algorithm directly for chaining synths or for manually storing the preset `dict` for recalling
 * you can now stop and restart training in `dk.classcreate`, allowing you to build up the classes slowly rather than having to do them all at once

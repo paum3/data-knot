@@ -349,7 +349,7 @@ You can join multiple queries using:<br/>
 Therefore a complete message would look as follows:
 <code>filter loudness &lt; -45</code> or <code>filter duration &gt; 2500</code> or <code>filter centroid &gt; 60 and time_centroid &lt; 80</code><br/><br/>
 To reset the filtering you can send the following message:
-&#39;filter reset&#39;
+<code>filter reset</code>
 </description>
 
         <attributelist>

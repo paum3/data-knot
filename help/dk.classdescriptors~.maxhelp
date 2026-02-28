@@ -6450,7 +6450,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "If you have trained a neural network when creating the classes with dk.classtrain the neural network classifier will be loaded automatically which greatly improves speed and accuracy. You can still switch between the nearest neighbor (knn) and the neural network (mlp) but as long as you have sufficiently trained the neural network the mlp should always perform better/faster."
+                                    "text": "If you have trained a neural network when creating the classes with dk.classcreate the neural network classifier will be loaded automatically which greatly improves speed and accuracy. You can still switch between the nearest neighbor (knn) and the neural network (mlp) but as long as you have sufficiently trained the neural network the mlp should always perform better/faster."
                                 }
                             },
                             {

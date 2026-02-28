@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 90.0, 93.0, 2088.0, 733.0 ],
+        "rect": [ 90.0, 92.0, 2088.0, 733.0 ],
         "boxes": [
             {
                 "box": {
@@ -22,7 +22,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -250,7 +250,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -366,7 +366,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -693,7 +693,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -1705,7 +1705,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3252,7 +3252,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3555,7 +3555,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -4246,13 +4246,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 276.0, 225.0, 1312.0, 558.0 ],
+                        "rect": [ 1031.0, 298.0, 1312.0, 558.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -4309,19 +4309,30 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 141.0, 277.0, 375.0, 219.0 ],
+                                        "rect": [ 313.0, 203.0, 375.0, 220.0 ],
                                         "openinpresentation": 1,
                                         "toolbarvisible": 0,
                                         "enablehscroll": 0,
                                         "enablevscroll": 0,
                                         "title": "Regressor Info",
                                         "boxes": [
+                                            {
+                                                "box": {
+                                                    "id": "obj-22",
+                                                    "maxclass": "newobj",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 1,
+                                                    "outlettype": [ "" ],
+                                                    "patching_rect": [ 1592.0, 775.0, 90.0, 22.0 ],
+                                                    "text": "loadmess none"
+                                                }
+                                            },
                                             {
                                                 "box": {
                                                     "id": "obj-5",
@@ -4340,7 +4351,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 1456.0, 791.0, 70.0, 22.0 ],
+                                                    "patching_rect": [ 1459.0, 775.0, 70.0, 22.0 ],
                                                     "text": "loadmess 0"
                                                 }
                                             },
@@ -4492,11 +4503,11 @@
                                                 "box": {
                                                     "id": "obj-2",
                                                     "maxclass": "newobj",
-                                                    "numinlets": 10,
+                                                    "numinlets": 13,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "dictionary" ],
-                                                    "patching_rect": [ 492.166626, 828.0, 924.0, 22.0 ],
-                                                    "text": "dict.pack title: description: comment: date_created: num_entries: input_dimensions: output_dimensions: output_parameter_names: synth_descriptors_analyzed: @triggers 0"
+                                                    "patching_rect": [ 492.166626, 828.0, 1131.0, 22.0 ],
+                                                    "text": "dict.pack title: description: comment: date_created: num_entries: input_dimensions: output_dimensions: output_parameter_names: synth_descriptors_analyzed: python_trained: scaler: feature_select: @triggers 0"
                                                 }
                                             },
                                             {
@@ -4703,7 +4714,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -5732,6 +5743,12 @@
                                             },
                                             {
                                                 "patchline": {
+                                                    "destination": [ "obj-2", 10 ],
+                                                    "source": [ "obj-22", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
                                                     "destination": [ "obj-6", 0 ],
                                                     "source": [ "obj-23", 0 ]
                                                 }
@@ -5803,7 +5820,22 @@
                                             },
                                             {
                                                 "patchline": {
+                                                    "destination": [ "obj-2", 11 ],
+                                                    "order": 0,
+                                                    "source": [ "obj-30", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-2", 9 ],
+                                                    "order": 1,
+                                                    "source": [ "obj-30", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
                                                     "destination": [ "obj-2", 8 ],
+                                                    "order": 2,
                                                     "source": [ "obj-30", 0 ]
                                                 }
                                             },
@@ -6145,7 +6177,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -6393,7 +6425,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -6521,7 +6553,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -6762,7 +6794,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -6930,7 +6962,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -7650,7 +7682,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -7842,7 +7874,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -8961,7 +8993,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1

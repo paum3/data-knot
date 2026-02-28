@@ -3,7 +3,7 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
@@ -811,8 +811,8 @@
                     "id": "obj-104",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "clear" ],
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "clear", "" ],
                     "patching_rect": [ 95.0, 292.0, 195.0, 22.0 ],
                     "text": "dk.corpusclustermatch @clusters 3"
                 }
@@ -1087,7 +1087,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-1", 0 ],
-                    "midpoints": [ 192.5, 324.86356093004804, 526.5, 324.86356093004804 ],
+                    "midpoints": [ 163.16666666666666, 324.86356093004804, 526.5, 324.86356093004804 ],
                     "order": 1,
                     "source": [ "obj-104", 1 ]
                 }
@@ -1095,6 +1095,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-102", 0 ],
+                    "midpoints": [ 163.16666666666666, 325.0, 280.5, 325.0 ],
                     "order": 0,
                     "source": [ "obj-104", 1 ]
                 }
@@ -1263,6 +1264,14 @@
             "obj-40": [ "live.grid[7]", "live.grid", 0 ],
             "obj-44": [ "live.gain~[10]", "live.gain~", 0 ],
             "obj-51": [ "live.text", "live.text", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
                 "obj-131::obj-43": {
                     "parameter_longname": "live.gain~[2]"

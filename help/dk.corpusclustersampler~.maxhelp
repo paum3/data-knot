@@ -666,7 +666,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "You can seed specific clusters by loading in a trained classifier from dk.classtrain or dk.clustertrain. This will let you specify the type, and order, of material that will be present in each cluster in the loaded corpus."
+                                    "text": "You can seed specific clusters by loading in a trained classifier from dk.classcreate or dk.clustertrain. This will let you specify the type, and order, of material that will be present in each cluster in the loaded corpus."
                                 }
                             },
                             {

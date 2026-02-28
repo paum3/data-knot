@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 1,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -153,7 +153,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 1,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1254,7 +1254,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 1,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1928,12 +1928,12 @@
                         "appversion": {
                             "major": 9,
                             "minor": 1,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 623.0, 270.0, 766.0, 760.0 ],
+                        "rect": [ 842.0, 178.0, 969.0, 753.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -1942,7 +1942,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 555.0, 28.0, 167.0, 47.0 ],
+                                    "patching_rect": [ 749.0, 28.0, 167.0, 47.0 ],
                                     "text": "Take incoming filter message and parse descriptors into column messages."
                                 }
                             },
@@ -2047,7 +2047,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
-                                    "patching_rect": [ 599.4444444444443, 460.5494102307691, 64.5, 22.0 ],
+                                    "patching_rect": [ 765.0, 460.5494102307691, 64.5, 22.0 ],
                                     "text": "t l b"
                                 }
                             },
@@ -2077,11 +2077,11 @@
                                 "box": {
                                     "id": "obj-48",
                                     "maxclass": "newobj",
-                                    "numinlets": 10,
-                                    "numoutlets": 10,
-                                    "outlettype": [ "", "", "", "", "", "", "", "", "", "" ],
-                                    "patching_rect": [ 237.0, 413.37725353846145, 485.0, 22.0 ],
-                                    "text": "routepass duration time_centroid loudness centroid flatness pitch pitch_confidence and or"
+                                    "numinlets": 11,
+                                    "numoutlets": 11,
+                                    "outlettype": [ "", "", "", "", "", "", "", "", "", "", "" ],
+                                    "patching_rect": [ 237.0, 413.37725353846145, 679.0, 22.0 ],
+                                    "text": "routepass loudness loudness_derivative centroid centroid_derivative flatness flatness_derivative pitch pitch_confidence and or"
                                 }
                             },
                             {
@@ -2349,42 +2349,49 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 557.1666666666667, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 708.5, 447.9633318846153, 246.5, 447.9633318846153 ],
+                                    "source": [ "obj-48", 7 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-38", 0 ],
+                                    "midpoints": [ 642.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 6 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 505.3888888888889, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 576.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 5 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 453.6111111111111, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 510.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 4 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 401.83333333333337, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 444.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 350.05555555555554, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 378.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 2 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 298.27777777777777, 447.4633318846153, 246.5, 447.4633318846153 ],
+                                    "midpoints": [ 312.5, 447.4633318846153, 246.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 1 ]
                                 }
                             },
@@ -2397,21 +2404,21 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "midpoints": [ 712.5, 535.0494102307691, 201.5, 535.0494102307691 ],
+                                    "midpoints": [ 906.5, 535.0494102307691, 201.5, 535.0494102307691 ],
+                                    "source": [ "obj-48", 10 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-77", 0 ],
+                                    "midpoints": [ 840.5, 447.4633318846153, 774.5, 447.4633318846153 ],
                                     "source": [ "obj-48", 9 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-77", 0 ],
-                                    "midpoints": [ 660.7222222222222, 447.4633318846153, 608.9444444444443, 447.4633318846153 ],
                                     "source": [ "obj-48", 8 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-77", 0 ],
-                                    "source": [ "obj-48", 7 ]
                                 }
                             },
                             {
@@ -2435,14 +2442,14 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "midpoints": [ 654.4444444444443, 535.635488576923, 201.5, 535.635488576923 ],
+                                    "midpoints": [ 820.0, 535.635488576923, 201.5, 535.635488576923 ],
                                     "source": [ "obj-77", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "midpoints": [ 608.9444444444443, 514.635488576923, 201.5, 514.635488576923 ],
+                                    "midpoints": [ 774.5, 514.635488576923, 201.5, 514.635488576923 ],
                                     "source": [ "obj-77", 0 ]
                                 }
                             },
