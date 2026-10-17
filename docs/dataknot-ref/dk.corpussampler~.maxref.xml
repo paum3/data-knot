@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/kdtree">https://learn.flucoma.org/reference/kdtree</a><br/><a href="https://learn.flucoma.org/reference/mlpregressor">https://learn.flucoma.org/reference/mlpregressor</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Primary audio input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (left)
 </digest>
@@ -71,6 +73,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='default' optional='1' type='symbol'>
             <digest>JSON file to load by default
 </digest>
@@ -86,62 +89,70 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dumps out the current entries as a list
+        
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dumps out the current entries as a list
 </digest>
-        <description>Dumps out current entries as a list (filtered or otherwise) as a list.
+            <description>Dumps out current entries as a list (filtered or otherwise) as a list.
 </description>
-    </method>
-    <method name='dumpdict'>
-        <arglist>
-        </arglist>
-        <digest>Dumps out the current entries as a list
+        </method>
+        <method name='dumpdict'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dumps out the current entries as a list
 </digest>
-        <description>Dumps out current entries as a list (filtered or otherwise) as a dictionary.
+            <description>Dumps out current entries as a list (filtered or otherwise) as a dictionary.
 </description>
-    </method>
-    <method name='info'>
-        <arglist>
-        </arglist>
-        <digest>Print corpus metatdata/info to Max console
+        </method>
+        <method name='info'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print corpus metatdata/info to Max console
 </digest>
-        <description>Prints a summary of the corpus metatdata/info to the Max console.
+            <description>Prints a summary of the corpus metatdata/info to the Max console.
 </description>
-    </method>
-    <method name='jump'>
-        <arglist>
-        </arglist>
-        <digest>Jump to that position in the last played sample
+        </method>
+        <method name='jump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Jump to that position in the last played sample
 </digest>
-        <description>Jump to that position in the last played sample (0.0 to 1.0).
+            <description>Jump to that position in the last played sample (0.0 to 1.0).
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print dataset contents to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print dataset contents to Max console
 </digest>
-        <description>Prints a summary of the descriptors in the dataset to the Max console.
+            <description>Prints a summary of the descriptors in the dataset to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Read a pre-trained corpus <strong>.json</strong> file
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read a pre-trained corpus <strong>.json</strong> file
 </digest>
-        <description>Reads a pre-trained corpus <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
+            <description>Reads a pre-trained corpus <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
 </description>
-    </method>
-    <method name='refer'>
-        <arglist>
-        </arglist>
-        <digest>Messages related to <o>buffer~</o> loading
+        </method>
+        <method name='refer'>
+            <arglist>
+                
+            </arglist>
+            <digest>Messages related to <o>buffer~</o> loading
 </digest>
-        <description>Messages related to <o>buffer~</o> loading and referring.<br/>
+            <description>Messages related to <o>buffer~</o> loading and referring.<br/>
 You can point the analysis to an existing <o>buffer~</o> by sending sending a <m>refer</m>
 message followed by a valid <o>buffer~</o> name. This will immediately analyze the named
 <o>buffer~</o> and make it available for playback as soon as the process is done.<br/><br/>
@@ -153,32 +164,32 @@ If two arguments are given these will specify the <strong>start</strong> positio
 Therefore a complete message would look as follows:<br/>
 <code>refer bufferName</code> or <code>refer bufferName 500</code> or <code>refer bufferName 500 1500</code>
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='active'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Enables or disables the matching
+            <digest>Enables or disables the matching
 </digest>
-        <description>Enables or disables the matching.
+            <description>Enables or disables the matching.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='buffer'
@@ -186,20 +197,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Polybuffer name to use
+            <digest>Polybuffer name to use
 </digest>
-        <description>Polybuffer name to take when being used for non-corpus playback.
+            <description>Polybuffer name to take when being used for non-corpus playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='corpus'
@@ -207,9 +217,9 @@ Therefore a complete message would look as follows:<br/>
         size=''
         get='1' set='1'
         >
-        <digest>Messages related to corpus matching
+            <digest>Messages related to corpus matching
 </digest>
-        <description>Messages related to corpus matching.<br/>
+            <description>Messages related to corpus matching.<br/>
 After sending the <m>corpus</m> message you send an argument of
 &#39;match&#39; followed by a time-scale you wish to match against.<br/>
 The available options are:<br/>
@@ -224,16 +234,15 @@ The available options are:<br/>
 Therefore a complete message would look as follows:<br/>
 <code>corpus match all</code> or <code>corpus match small</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size=''
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size=''
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fastrampdown'
@@ -241,20 +250,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the relative envelope follower will take to reach the next value when falling
+            <digest>The number of samples the relative envelope follower will take to reach the next value when falling
 </digest>
-        <description>The number of samples the relative envelope follower will take to reach the next value when falling. Typically, this will be faster than slowrampdown.
+            <description>The number of samples the relative envelope follower will take to reach the next value when falling. Typically, this will be faster than slowrampdown.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='383'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='383'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fastrampup'
@@ -262,20 +270,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the relative envelope follower will take to reach the next value when raising
+            <digest>The number of samples the relative envelope follower will take to reach the next value when raising
 </digest>
-        <description>The number of samples the relative envelope follower will take to reach the next value when raising. Typically, this will be faster than slowrampup.
+            <description>The number of samples the relative envelope follower will take to reach the next value when raising. Typically, this will be faster than slowrampup.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -283,9 +290,9 @@ Therefore a complete message would look as follows:<br/>
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -305,16 +312,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='256 64 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='256 64 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='filter'
@@ -322,9 +328,9 @@ windowssize 1000 also =&gt; fftsize 1024)
         size=''
         get='1' set='1'
         >
-        <digest>Messages related to corpus filtering
+            <digest>Messages related to corpus filtering
 </digest>
-        <description>Messages related to corpus filtering.
+            <description>Messages related to corpus filtering.
 After sending the <m>filter</m> message you send a series of
 additional arguments that determine what descriptor is being
 filtered, how it is being filtered, as well as further filtering
@@ -395,16 +401,15 @@ Therefore a complete message would look as follows:
 To reset the filtering you can send the following message:
 <code>filter reset</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size=''
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size=''
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='floor'
@@ -412,20 +417,19 @@ To reset the filtering you can send the following message:
         size='1'
         get='1' set='1'
         >
-        <digest>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor
+            <digest>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor
 </digest>
-        <description>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor.
+            <description>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size=''
-            value='-70'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='undefined'
+                value='-70'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='highpassfreq'
@@ -433,20 +437,19 @@ To reset the filtering you can send the following message:
         size='1'
         get='1' set='1'
         >
-        <digest>The frequency of the fourth-order high-pass filter. This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths.
+            <digest>The frequency of the fourth-order high-pass filter. This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths.
 </digest>
-        <description>The frequency of the fourth-order Linkwitz–Riley high-pass filter (<a href="https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter">https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter</a>). This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths. A frequency of 0 bypasses the filter.
+            <description>The frequency of the fourth-order Linkwitz–Riley high-pass filter (<a href="https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter">https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter</a>). This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths. A frequency of 0 bypasses the filter.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='2000'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='2000'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='in'
@@ -454,20 +457,19 @@ To reset the filtering you can send the following message:
         size='1'
         get='1' set='1'
         >
-        <digest>Fade in amount
+            <digest>Fade in amount
 </digest>
-        <description>Fade in amount (0-100%).
+            <description>Fade in amount (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='incurve'
@@ -475,20 +477,19 @@ To reset the filtering you can send the following message:
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for attack fade in
+            <digest>Curve for attack fade in
 </digest>
-        <description>Curve for attack fade in (0% = linear, -100% = exponential, 100% = logarithmic).
+            <description>Curve for attack fade in (0% = linear, -100% = exponential, 100% = logarithmic).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='input'
@@ -496,9 +497,9 @@ To reset the filtering you can send the following message:
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
+            <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
 </digest>
-        <description>Sets the input mode allowing you to use an air microphone, a Sensory
+            <description>Sets the input mode allowing you to use an air microphone, a Sensory
 Percussion sensor, or a normal drum trigger/contact mic. When using
 input modes 3/4, the SP sensor and contact mic are only used for
 onset detection, and the air microphone will be recorded into the
@@ -521,16 +522,35 @@ The available options are:<br/>
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='knearestdist'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Outputs the K nearest distance to the matched point
+</digest>
+            <description>Outputs the K nearest distance to the matched point out of the dump outlet prepended by the <strong>knearestdist</strong> message
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='length'
@@ -538,20 +558,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Sample length to play
+            <digest>Sample length to play
 </digest>
-        <description>Sample length to play (0-100%).
+            <description>Sample length to play (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lengthabsolute'
@@ -559,20 +578,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Sample length to play (in ms)
+            <digest>Sample length to play (in ms)
 </digest>
-        <description>Sample length to play (in ms). This will be compared to the relative length and the lesser of the two will be taken as the actual length.
+            <description>Sample length to play (in ms). This will be compared to the relative length and the lesser of the two will be taken as the actual length.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lockout'
@@ -580,20 +598,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
+            <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
 </digest>
-        <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
+            <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='30'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='30'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loop'
@@ -601,20 +618,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Enables looping of playback
+            <digest>Enables looping of playback
 </digest>
-        <description>Enables looping of playback. The loop parameter applies globally so if you have dk.corpusplayer~ set to 16 voices (the default) you can quickly end up with a chaotic and polymetric loop.
+            <description>Enables looping of playback. The loop parameter applies globally so if you have dk.corpusplayer~ set to 16 voices (the default) you can quickly end up with a chaotic and polymetric loop.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudnesscomp'
@@ -622,20 +638,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of loudness compensation to apply
+            <digest>Amount of loudness compensation to apply
 </digest>
-        <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
+            <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='matchcount'
@@ -643,20 +658,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the number of matches that are returned
+            <digest>Sets the number of matches that are returned
 </digest>
-        <description>Sets the number of matches that are returned as iterated items, which will be played back as a &quot;chord&quot;.
+            <description>Sets the number of matches that are returned as iterated items, which will be played back as a &quot;chord&quot;.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='metric'
@@ -664,9 +678,9 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The metric on which spectral difference is computed
+            <digest>The metric on which spectral difference is computed
 </digest>
-        <description>The metric used to derive a difference curve between spectral frames. It can be any of the following:<br/>
+            <description>The metric used to derive a difference curve between spectral frames. It can be any of the following:<br/>
 0 = &#39;0&#39;<br/>
 Energy thresholds on (sum of squares of magnitudes / nBins) (like Onsets power)<br/><br/>
 1 = &#39;1&#39;<br/>
@@ -688,16 +702,15 @@ ComplexDev same as PhaseDev, but in the complex domain - the anticipated amp is 
 9 = &#39;9&#39;<br/>
 RComplexDev same as above, but rectified (like Onsets rcomplex)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='9'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='9'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='minslicelength'
@@ -705,20 +718,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The length in samples that the slice will stay ON
+            <digest>The length in samples that the slice will stay ON
 </digest>
-        <description>The length in samples that the Slice will stay ON. Changes of states during that period will be ignored. This is the equivalent of <a>lockout</a> but set in samples.
+            <description>The length in samples that the Slice will stay ON. Changes of states during that period will be ignored. This is the equivalent of <a>lockout</a> but set in samples.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1323'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1323'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='mode'
@@ -726,20 +738,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Select between amplitude or spectral onset detection algorithms
+            <digest>Select between amplitude or spectral onset detection algorithms
 </digest>
-        <description>Select between amplitude or spectral onset detection algorithms.
+            <description>Select between amplitude or spectral onset detection algorithms.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='amplitude'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='amplitude'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offthreshold'
@@ -747,20 +758,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
+            <digest>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
 </digest>
-        <description>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
+            <description>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='8'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='8'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='onthreshold'
@@ -768,20 +778,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state
+            <digest>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state
 </digest>
-        <description>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state. It is computed on the difference between the two envelope followers.
+            <description>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state. It is computed on the difference between the two envelope followers.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='19'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='19'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='out'
@@ -789,20 +798,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Fade out amount
+            <digest>Fade out amount
 </digest>
-        <description>Fade out amount (0-100%).
+            <description>Fade out amount (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='outcurve'
@@ -810,20 +818,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for attack fade out
+            <digest>Curve for attack fade out
 </digest>
-        <description>Curve for fade out (0% = linear, -100% = logarithmic, 100% = exponential).
+            <description>Curve for fade out (0% = linear, -100% = logarithmic, 100% = exponential).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitch'
@@ -831,20 +838,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of half steps to transpose up or down (when in timestretch mode)
+            <digest>Amount of half steps to transpose up or down (when in timestretch mode)
 </digest>
-        <description>Amount of half steps to transpose up or down (when in timestretch mode) (-24-24).
+            <description>Amount of half steps to transpose up or down (when in timestretch mode) (-24-24).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchcomp'
@@ -852,20 +858,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of pitch compensation to apply
+            <digest>Amount of pitch compensation to apply
 </digest>
-        <description>Amount of pitch compensation to apply (in %).
+            <description>Amount of pitch compensation to apply (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sensitivity'
@@ -873,20 +878,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
+            <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
 </digest>
-        <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
+            <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='setup'
@@ -894,9 +898,9 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size=''
         get='1' set='1'
         >
-        <digest>Messages related to setups
+            <digest>Messages related to setups
 </digest>
-        <description>Messages related to setups.<br/>
+            <description>Messages related to setups.<br/>
 After sending the <m>setup</m> message you can send send several
 additional arguments. These are:<br/>
 <ul>
@@ -917,16 +921,15 @@ with the default being <strong>25 75</strong><br/><br/>
 Therefore a complete message would look as follows:<br/>
 <code>setup range 10 90</code> or <code>setup match 1</code> or <code>setup read setup_snare.json</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size=''
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size=''
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slowrampdown'
@@ -934,20 +937,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the absolute envelope follower will take to reach the next value when falling.
+            <digest>The number of samples the absolute envelope follower will take to reach the next value when falling.
 </digest>
-        <description>The number of samples the absolute envelope follower will take to reach the next value when falling.
+            <description>The number of samples the absolute envelope follower will take to reach the next value when falling.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='2205'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='2205'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slowrampup'
@@ -955,20 +957,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the absolute envelope follower will take to reach the next value when raising.
+            <digest>The number of samples the absolute envelope follower will take to reach the next value when raising.
 </digest>
-        <description>The number of samples the absolute envelope follower will take to reach the next value when raising.
+            <description>The number of samples the absolute envelope follower will take to reach the next value when raising.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='2205'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='2205'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='smoothing'
@@ -976,20 +977,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the smoothing filter applied to the difference curve
+            <digest>The size of the smoothing filter applied to the difference curve
 </digest>
-        <description>The size of the smoothing filter applied to the difference curve when in spectral <at>mode.</at>
+            <description>The size of the smoothing filter applied to the difference curve when in spectral <at>mode.</at>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='2.5'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='2.5'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='spectralcomp'
@@ -997,20 +997,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of spectral compensation to apply
+            <digest>Amount of spectral compensation to apply
 </digest>
-        <description>Amount of spectral compensation to apply (bewteen -100 and 100%).
+            <description>Amount of spectral compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='speed'
@@ -1018,20 +1017,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Playback speed
+            <digest>Playback speed
 </digest>
-        <description>Playback speed (-1000 to 1000%).
+            <description>Playback speed (-1000 to 1000%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='start'
@@ -1039,20 +1037,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Sample start offset
+            <digest>Sample start offset
 </digest>
-        <description>Sample start offset (0-50%).
+            <description>Sample start offset (0-50%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='startabsolute'
@@ -1060,20 +1057,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Sample start offset (in ms)
+            <digest>Sample start offset (in ms)
 </digest>
-        <description>Sample start offset (in ms). This will be added to the relative offset to combine the two.
+            <description>Sample start offset (in ms). This will be added to the relative offset to combine the two.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='steal'
@@ -1081,20 +1077,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Whether poly voice stealing is enabled
+            <digest>Whether poly voice stealing is enabled
 </digest>
-        <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
+            <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='timestretch'
@@ -1102,20 +1097,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Enables timestretch mode
+            <digest>Enables timestretch mode
 </digest>
-        <description>Enables timestretch mode.
+            <description>Enables timestretch mode.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='timestretchmode'
@@ -1123,20 +1117,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Timestretch algorithm to use
+            <digest>Timestretch algorithm to use
 </digest>
-        <description>Timestretch algorithm to use (basic, monophonic, rhythmic, general, extremestretch, efficient).
+            <description>Timestretch algorithm to use (basic, monophonic, rhythmic, general, extremestretch, efficient).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='basic'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='basic'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='voices'
@@ -1144,20 +1137,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of polyphony
+            <digest>Amount of polyphony
 </digest>
-        <description>Sets the amount of polyphony available for sample playback.
+            <description>Sets the amount of polyphony available for sample playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='16'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='16'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='weights'
@@ -1165,9 +1157,9 @@ Therefore a complete message would look as follows:<br/>
         size=''
         get='1' set='1'
         >
-        <digest>Messages related to descriptor weighting
+            <digest>Messages related to descriptor weighting
 </digest>
-        <description>Messages related to descriptor weighting.<br/>
+            <description>Messages related to descriptor weighting.<br/>
 After sending the <m>weights</m> message you send a series of
 additional arguments that determine what descriptor is being
 weighted, and how much its weight is being modified by.<br/>
@@ -1194,16 +1186,15 @@ The descriptors are weighted with a percentage between 0% and 1000%, with 100% b
 Therefore a complete message would look as follows:<br/>
 <code>weights loudness 200</code> or <code>weights pitch 1000</code> or <code>weights flatness 50, weights pitch_confidence 500</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size=''
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size=''
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='window'
@@ -1211,26 +1202,25 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Window of time to look for spectral difference in (for HFC, SpectralFlux, MKL, Cosine only)
+            <digest>Window of time to look for spectral difference in (for HFC, SpectralFlux, MKL, Cosine only)
 </digest>
-        <description>Window of time to look for spectral difference in when in spectral <at>mode</at> (for HFC, SpectralFlux, MKL, Cosine only). (in ms)
+            <description>Window of time to look for spectral difference in when in spectral <at>mode</at> (for HFC, SpectralFlux, MKL, Cosine only). (in ms)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='2.5'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='2.5'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.controllermatch' />
         <seealso name='dk.corpusclustermatch' />
         <seealso name='dk.corpusclustersampler~' />
@@ -1243,6 +1233,6 @@ Therefore a complete message would look as follows:<br/>
         <seealso name='dk.plotter' />
         <seealso name='dk.sampler~' />
         <seealso name='dk.setupcreate~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>Since this is a somewhat abstract idea, I&#39;ve done my best to apply what is perceptually meaningful (where possible) changes to the material as it is delayed and decayed. This is different for each descriptor type, and is more effective in some than others. On the normal descriptors (i.e. <o>dk.descriptors~</o>) and melbands the results are perceptual and quite effective. With MFCCs, given their abstract nature, this is less the case.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptor output
 </digest>
@@ -41,44 +43,47 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clear the delay line
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clear the delay line
 </digest>
-        <description>Clear the delay line.
+            <description>Clear the delay line.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='delay'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Delay time
+            <digest>Delay time
 </digest>
-        <description>Delay time in <strong>ms</strong>.
+            <description>Delay time in <strong>ms</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='130'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='130'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='feedback'
@@ -86,20 +91,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Feedback amount
+            <digest>Feedback amount
 </digest>
-        <description>Amount of feedback in the delay line in <strong>%</strong>.
+            <description>Amount of feedback in the delay line in <strong>%</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rolloff'
@@ -107,20 +111,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of &#39;highs&#39; to rolloff
+            <digest>Amount of &#39;highs&#39; to rolloff
 </digest>
-        <description>Amount of &#39;highs&#39; to rolloff on input and in feedback path, in <strong>%</strong>.
+            <description>Amount of &#39;highs&#39; to rolloff on input and in feedback path, in <strong>%</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='80'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='80'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='threshold'
@@ -128,26 +131,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Threshold for material to be not sent back into delay line
+            <digest>Threshold for material to be not sent back into delay line
 </digest>
-        <description>Threshold for material to be not sent back into the feedback loop in <strong>dB</strong>.
+            <description>Threshold for material to be not sent back into the feedback loop in <strong>dB</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-70'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-70'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.databending' />
         <seealso name='dk.datagranular' />
         <seealso name='dk.datalooper~' />
@@ -157,6 +159,6 @@
         <seealso name='dk.mfcc~' />
         <seealso name='dk.sines~' />
         <seealso name='dk.spectralshape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>If receiving a bang, the frame for analysis will be sent out as quickly as possible, but it may not be sample accurate as a trigger would be. So when trying to syncronize multiple sample-accurate processes, you should always use triggers.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Sample position to beging analysis from
 </digest>
@@ -47,36 +49,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='delay'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time to wait before sending frame to analyze
+            <digest>Amount of time to wait before sending frame to analyze
 </digest>
-        <description>Amount of time to wait, in samples, before sending frame to analyze.
+            <description>Amount of time to wait, in samples, before sending frame to analyze.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='256'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='256'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='maxbuffertime'
@@ -84,32 +88,31 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time in circular <o>buffer~</o>
+            <digest>Amount of time in circular <o>buffer~</o>
 </digest>
-        <description>Amount of time (in <strong>ms</strong>) in circular <o>buffer~.</o>
+            <description>Amount of time (in <strong>ms</strong>) in circular <o>buffer~.</o>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='5000'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='5000'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.melbandframe' />
         <seealso name='dk.mfccframe' />
         <seealso name='dk.onsetframe~' />
         <seealso name='dk.sineframe' />
         <seealso name='dk.spectralshapeframe' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

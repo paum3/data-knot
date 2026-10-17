@@ -9,16 +9,17 @@
     <discussion>If you use the global clock you need to enable the global transport for the quantization to begin as everything is synced to it.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Input to quantize
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Bang, Lists, buffer output
 </digest>
@@ -53,44 +55,47 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='reset'>
-        <arglist>
-        </arglist>
-        <digest>Resets quantization <o>phasor~</o> position
+        
+        <method name='reset'>
+            <arglist>
+                
+            </arglist>
+            <digest>Resets quantization <o>phasor~</o> position
 </digest>
-        <description>Resets quantization <o>phasor~</o> position.
+            <description>Resets quantization <o>phasor~</o> position.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='quantize'
         type='list'
         size='1'
         get='1' set='1'
         >
-        <digest>Subdivision of tempo to quantize to
+            <digest>Subdivision of tempo to quantize to
 </digest>
-        <description>Subdivision of tempo to quantize to (in &#39;4n&#39; notation).
+            <description>Subdivision of tempo to quantize to (in &#39;4n&#39; notation).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='16n'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='16n'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sync'
@@ -98,20 +103,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sync to local or global clock
+            <digest>Sync to local or global clock
 </digest>
-        <description>Sync to local or global clock.
+            <description>Sync to local or global clock.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='local'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='local'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='tempo'
@@ -119,31 +123,30 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Tempo for quantization
+            <digest>Tempo for quantization
 </digest>
-        <description>Tempo for quantization (set in bpm).
+            <description>Tempo for quantization (set in bpm).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='120'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='120'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.novelty~' />
         <seealso name='dk.onset~' />
         <seealso name='dk.spectralonset~' />
         <seealso name='dk.quantizepitch' />
         <seealso name='dk.metro~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>The underlying <at>variation</at> attribute is proportional to the range of the feature, meaning it will transform descriptors that are in larger units (e.g. decibels) more than it does smaller ones (e.g. derivatives).
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptor output
 </digest>
@@ -41,36 +43,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='active'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Enable the granular process
+            <digest>Enable the granular process
 </digest>
-        <description>Enables/disables the granular process.
+            <description>Enables/disables the granular process.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='random'
@@ -78,20 +82,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Enable random timing in the <at>rate</at>
+            <digest>Enable random timing in the <at>rate</at>
 </digest>
-        <description>Enable random timing variations in the <m>rate.</m>
+            <description>Enable random timing variations in the <m>rate.</m>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -99,20 +102,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of repetition
+            <digest>Rate of repetition
 </digest>
-        <description>Rate of the repetition in <strong>ms</strong>.
+            <description>Rate of the repetition in <strong>ms</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='variation'
@@ -120,26 +122,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of variation in each repetition
+            <digest>Amount of variation in each repetition
 </digest>
-        <description>Amount of variation in each repeating &#39;grain&#39;, in <strong>%</strong>.
+            <description>Amount of variation in each repeating &#39;grain&#39;, in <strong>%</strong>.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.databending' />
         <seealso name='dk.datadelay' />
         <seealso name='dk.datalooper~' />
@@ -149,6 +150,6 @@
         <seealso name='dk.mfcc~' />
         <seealso name='dk.sines~' />
         <seealso name='dk.spectralshape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

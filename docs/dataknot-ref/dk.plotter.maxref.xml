@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/umap">https://learn.flucoma.org/reference/umap</a><br/><a href="https://learn.flucoma.org/reference/pca">https://learn.flucoma.org/reference/pca</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Dataset and labelset input
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Selected point
 </digest>
@@ -47,100 +49,110 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='bgcolor'>
-        <arglist>
-        </arglist>
-        <digest>Sets the background color of the plotter
+        
+        <method name='bgcolor'>
+            <arglist>
+                
+            </arglist>
+            <digest>Sets the background color of the plotter
 </digest>
-        <description>Sets the background color of the plotter.
+            <description>Sets the background color of the plotter.
 </description>
-    </method>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the graph and all associated data and settings
+        </method>
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the graph and all associated data and settings
 </digest>
-        <description>Clears the graph and all associated data and settings.
+            <description>Clears the graph and all associated data and settings.
 </description>
-    </method>
-    <method name='pointcolor'>
-        <arglist>
-        </arglist>
-        <digest>Set the color of the point with a given identifier
+        </method>
+        <method name='pointcolor'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the color of the point with a given identifier
 </digest>
-        <description>Set the color of the point with a given identifier.
+            <description>Set the color of the point with a given identifier.
 </description>
-    </method>
-    <method name='pointsize'>
-        <arglist>
-        </arglist>
-        <digest>Set the size of the point with a given identifier
+        </method>
+        <method name='pointsize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the size of the point with a given identifier
 </digest>
-        <description>Set the size of the point with a given identifier.
+            <description>Set the size of the point with a given identifier.
 </description>
-    </method>
-    <method name='pointsizescale'>
-        <arglist>
-        </arglist>
-        <digest>Set the overall size of the points
+        </method>
+        <method name='pointsizescale'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the overall size of the points
 </digest>
-        <description>Set the overall size of the points.
+            <description>Set the overall size of the points.
 </description>
-    </method>
-    <method name='setpoint'>
-        <arglist>
-        </arglist>
-        <digest>Set the point at the given coordinates
+        </method>
+        <method name='setpoint'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the point at the given coordinates
 </digest>
-        <description>Set the point at the given coordinates.
+            <description>Set the point at the given coordinates.
 </description>
-    </method>
-    <method name='xrange'>
-        <arglist>
-        </arglist>
-        <digest>Set the x-axis range
+        </method>
+        <method name='xrange'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the x-axis range
 </digest>
-        <description>Set the x-axis range.
+            <description>Set the x-axis range.
 </description>
-    </method>
-    <method name='yrange'>
-        <arglist>
-        </arglist>
-        <digest>Set the y-axis range
+        </method>
+        <method name='yrange'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the y-axis range
 </digest>
-        <description>Set the y-axis range.
+            <description>Set the y-axis range.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='algorithm'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the dimensionality reduction algorithm
+            <digest>Sets the dimensionality reduction algorithm
 </digest>
-        <description>Sets the dimensionality reduction algorithm (UMAP or PCA).
+            <description>Sets the dimensionality reduction algorithm (UMAP or PCA).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='150'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='150'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='color'
@@ -148,9 +160,9 @@
         size='2'
         get='1' set='1'
         >
-        <digest>Sets the color mapping for 3d and 4d projections
+            <digest>Sets the color mapping for 3d and 4d projections
 </digest>
-        <description>Set the color mapping for the 3d and 4d projections.
+            <description>Set the color mapping for the 3d and 4d projections.
 The available options are:
 <strong>linear</strong> = Black - Blue - Green - Orange - Yellow map. The most perceptually accurate mapping.
 <strong>rainbow</strong> = Vivid rainbow colour map from blue to red with a small perceptual blind spot at yellow. Beware, the vivid colours may make you segment regions in your data on the basis of the colours in the map rather than the structure in your data.
@@ -160,16 +172,15 @@ The available options are:
 <strong>hsl</strong> = Even distribution based on Hue, Lightness, and Saturation. Offers wide visual contrast at the cost of distance accuracy in the data.
 As a rule of thumb linear offers the most accurate display and hsl offers the most visual contrast.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='2'
-            value='rainbow'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='2'
+                value='rainbow'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='iterations'
@@ -177,20 +188,19 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>The number of iterations that the algorithm will go through
+            <digest>The number of iterations that the algorithm will go through
 </digest>
-        <description>The number of iterations that the algorithm will go through to optimise the new representation (minimum 1).
+            <description>The number of iterations that the algorithm will go through to optimise the new representation (minimum 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='150'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='150'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='learnrate'
@@ -198,20 +208,19 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>Learning rate of the algorithm
+            <digest>Learning rate of the algorithm
 </digest>
-        <description>The learning rate of the algorithm, aka how much of the error it uses to estimate the next iteration.
+            <description>The learning rate of the algorithm, aka how much of the error it uses to estimate the next iteration.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0.2'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0.2'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='mindist'
@@ -219,20 +228,19 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>Minimum distance each point is allowed to be from the others in the low dimension space
+            <digest>Minimum distance each point is allowed to be from the others in the low dimension space
 </digest>
-        <description>The minimum distance each point is allowed to be from the others in the low dimension space. Low values will make tighter clumps, and higher will spread the points more.
+            <description>The minimum distance each point is allowed to be from the others in the low dimension space. Low values will make tighter clumps, and higher will spread the points more.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0.5'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0.5'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='numneighbors'
@@ -240,20 +248,39 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>Number of neighbors considered by the algorithm to balance local vs global structures
+            <digest>Number of neighbors considered by the algorithm to balance local vs global structures
 </digest>
-        <description>The number of neighbors considered by the algorithm to balance local vs global structures to conserve. Low values will prioritise preservation of the local structure while high values will prioritise preservation of the global structure.
+            <description>The number of neighbors considered by the algorithm to balance local vs global structures to conserve. Low values will prioritise preservation of the local structure while high values will prioritise preservation of the global structure.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='10'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='10'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='rotate'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Rotate dataset
+</digest>
+            <description>Rotates the dataset so that you can view the same data in a different orientation. A two dimensional dataset rotates 90 degrees so XY becomes YX. For &gt;2 dimensional data you can rotate such that different dimensions correspond to color and size giving you a different perspective on the same exact data.
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='size'
@@ -261,20 +288,19 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>Display size of UI
+            <digest>Display size of UI
 </digest>
-        <description>Display size of UI (small: 169, medium: 235, large: 350, xl: 600).
+            <description>Display size of UI (small: 169, medium: 235, large: 350, xl: 600).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='medium'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='medium'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='whiten'
@@ -282,30 +308,29 @@ As a rule of thumb linear offers the most accurate display and hsl offers the mo
         size='1'
         get='1' set='1'
         >
-        <digest>Whether or not to perform &quot;whitening&quot; on the output of PCA
+            <digest>Whether or not to perform &quot;whitening&quot; on the output of PCA
 </digest>
-        <description>A flag (0 or 1) indicating whether or not to perform &quot;whitening&quot; on the output of PCA.
+            <description>A flag (0 or 1) indicating whether or not to perform &quot;whitening&quot; on the output of PCA.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.classifierdisplay' />
         <seealso name='dk.corpuslist' />
         <seealso name='dk.descriptordisplay' />
         <seealso name='dk.eraetouch' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

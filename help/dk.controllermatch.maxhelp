@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 122.0, 93.0, 1145.0, 807.0 ],
+        "rect": [ 74.0, 101.0, 1145.0, 807.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -23,7 +23,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -214,7 +214,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 646.0, 271.0, 117.0, 40.0 ],
+                                    "patching_rect": [ 646.0, 271.0, 119.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -457,13 +457,6 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 558.0, 659.8808384736024, 286.875, 659.8808384736024, 286.875, 403.88083847360235, 309.75, 403.88083847360235 ],
-                                    "source": [ "obj-8", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-11", 0 ],
                                     "source": [ "obj-9", 0 ]
                                 }
@@ -485,7 +478,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -696,7 +689,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -1052,7 +1045,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1625,7 +1618,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1651,7 +1644,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -2552,13 +2545,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1145.0, 781.0 ],
+                        "rect": [ 74.0, 127.0, 1145.0, 781.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -3062,13 +3055,6 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-12", 0 ],
-                                    "midpoints": [ 433.25, 647.2147737256975, 162.125, 647.2147737256975, 162.125, 391.21477372569746, 185.0, 391.21477372569746 ],
-                                    "source": [ "obj-19", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-52", 1 ],
                                     "hidden": 1,
                                     "midpoints": [ 677.25, 526.3924569688962, 772.25, 526.3924569688962 ],
@@ -3173,7 +3159,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3621,13 +3607,6 @@
                                     "destination": [ "obj-189", 0 ],
                                     "source": [ "obj-7", 0 ]
                                 }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 558.0, 659.8808384736024, 286.875, 659.8808384736024, 286.875, 403.88083847360235, 309.75, 403.88083847360235 ],
-                                    "source": [ "obj-8", 0 ]
-                                }
                             }
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
@@ -3646,13 +3625,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 122.0, 119.0, 1145.0, 781.0 ],
+                        "rect": [ 0.0, 26.0, 1145.0, 781.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -3891,7 +3870,7 @@
                                     "numoutlets": 2,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 294.0, 437.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 293.875, 437.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -4100,17 +4079,8 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 552.5, 682.4170316691948, 536.875, 682.4170316691948, 536.875, 425.4170316691948, 303.5, 425.4170316691948 ],
-                                    "order": 1,
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-50", 0 ],
                                     "midpoints": [ 552.5, 682.4170316691948, 149.375, 682.4170316691948, 149.375, 426.4170316691948, 176.5, 426.4170316691948 ],
-                                    "order": 0,
                                     "source": [ "obj-1", 0 ]
                                 }
                             },
@@ -4164,7 +4134,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 261.1666666666667, 425.5, 303.5, 425.5 ],
+                                    "midpoints": [ 261.1666666666667, 425.5, 303.375, 425.5 ],
                                     "order": 0,
                                     "source": [ "obj-189", 1 ]
                                 }
@@ -4185,7 +4155,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-1", 0 ],
-                                    "midpoints": [ 303.5, 682.4170316691948, 536.875, 682.4170316691948, 536.875, 425.4170316691948, 552.5, 425.4170316691948 ],
+                                    "midpoints": [ 303.375, 682.4170316691948, 536.875, 682.4170316691948, 536.875, 425.4170316691948, 552.5, 425.4170316691948 ],
                                     "order": 1,
                                     "source": [ "obj-38", 0 ]
                                 }
@@ -4193,7 +4163,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "midpoints": [ 303.5, 682.4170316691948, 149.25, 682.4170316691948, 149.25, 426.4170316691948, 176.5, 426.4170316691948 ],
+                                    "midpoints": [ 303.375, 682.4170316691948, 149.25, 682.4170316691948, 149.25, 426.4170316691948, 176.5, 426.4170316691948 ],
                                     "order": 0,
                                     "source": [ "obj-38", 0 ]
                                 }
@@ -4255,6 +4225,14 @@
             "obj-38::obj-13": [ "toggle", "toggle", 0 ],
             "obj-3::obj-13": [ "number", "number", 0 ],
             "obj-3::obj-20": [ "number[1]", "number[1]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "inherited_shortname": 1
         },
         "autosave": 0,

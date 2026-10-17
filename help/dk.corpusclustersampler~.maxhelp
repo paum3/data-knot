@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 170.0, 93.0, 1286.0, 863.0 ],
+        "rect": [ 120.0, 105.0, 1286.0, 863.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -23,7 +23,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -234,7 +234,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -510,13 +510,6 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-102", 0 ],
-                                    "midpoints": [ 491.79782238095197, 676.8312334885302, 477.79782238095197, 676.8312334885302, 477.79782238095197, 415.8312334885302, 245.797822380952, 415.8312334885302 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "midpoints": [ 245.797822380952, 677.8312334885302, 477.79782238095197, 677.8312334885302, 477.79782238095197, 415.8312334885302, 491.79782238095197, 415.8312334885302 ],
                                     "source": [ "obj-102", 0 ]
@@ -644,7 +637,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -940,13 +933,6 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-102", 0 ],
-                                    "midpoints": [ 518.1965302380951, 650.8312334885302, 504.1965302380951, 650.8312334885302, 504.1965302380951, 389.83123348853013, 272.1965302380951, 389.83123348853013 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "midpoints": [ 272.1965302380951, 651.8312334885302, 504.1965302380951, 651.8312334885302, 504.1965302380951, 389.83123348853013, 518.1965302380951, 389.83123348853013 ],
                                     "source": [ "obj-102", 0 ]
@@ -1031,13 +1017,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 170.0, 119.0, 1286.0, 837.0 ],
+                        "rect": [ 120.0, 131.0, 1286.0, 837.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -1984,13 +1970,6 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-102", 0 ],
-                                    "midpoints": [ 491.79782238095197, 677.5, 477.79782238095197, 677.5, 477.79782238095197, 416.5, 245.797822380952, 416.5 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "midpoints": [ 245.797822380952, 678.5, 477.79782238095197, 678.5, 477.79782238095197, 416.5, 491.79782238095197, 416.5 ],
                                     "source": [ "obj-102", 0 ]
@@ -2171,7 +2150,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -2197,7 +2176,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3081,7 +3060,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3568,7 +3547,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -4014,13 +3993,6 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-102", 0 ],
-                                    "midpoints": [ 541.0, 714.8312334885302, 526.0, 714.8312334885302, 526.0, 453.83123348853013, 295.0, 453.83123348853013 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "midpoints": [ 295.0, 715.8312334885302, 526.0, 715.8312334885302, 526.0, 453.83123348853013, 541.0, 453.83123348853013 ],
                                     "source": [ "obj-102", 0 ]
@@ -4154,6 +4126,14 @@
             "obj-7::obj-2::obj-9": [ "live.tab[17]", "live.tab", 0 ],
             "obj-7::obj-2::obj-92": [ "live.tab[33]", "live.tab", 0 ],
             "obj-7::obj-2::obj-94": [ "live.tab[32]", "live.tab", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
                 "obj-1::obj-4::obj-8": {
                     "parameter_longname": "live.tab[13]"

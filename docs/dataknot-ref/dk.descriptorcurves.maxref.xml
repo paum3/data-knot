@@ -9,16 +9,17 @@
     <discussion>Make sure that if you are using querying/regression/matching things down stream, that you do not transform the unit types of core descriptors (i.e. loudness or centroid) otherwise the range of the values will skew the processes in unintended ways.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Scaled and processed descriptor out
 </digest>
@@ -41,36 +43,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='centroid'
         type='list'
         size='1'
         get='1' set='1'
         >
-        <digest>Will take either a unit type, curve, or scale list
+            <digest>Will take either a unit type, curve, or scale list
 </digest>
-        <description>Will take either a unit type, curve, or scale list (only one type can be used).
+            <description>Will take either a unit type, curve, or scale list (only one type can be used).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='centroidcurve'
@@ -78,20 +82,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve that is applied to centroid
+            <digest>Curve that is applied to centroid
 </digest>
-        <description>Curve that is applied to centroid (-100. to 100.).
+            <description>Curve that is applied to centroid (-100. to 100.).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='centroidunits'
@@ -99,20 +102,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output units for centroid
+            <digest>Output units for centroid
 </digest>
-        <description>Output units for centroid (midi, mtof).
+            <description>Output units for centroid (midi, mtof).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='midi'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='midi'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='centroidscale'
@@ -120,20 +122,19 @@
         size='4'
         get='1' set='1'
         >
-        <digest>Scaling for centroid
+            <digest>Scaling for centroid
 </digest>
-        <description>Scaling for centroid (4 item list as input-low input-high output-low output-high).
+            <description>Scaling for centroid (4 item list as input-low input-high output-low output-high).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='4'
-            value='0. 1. 0. 1.'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='4'
+                value='0. 1. 0. 1.'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='flatness'
@@ -141,20 +142,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Will take either a unit type, curve, or scale list
+            <digest>Will take either a unit type, curve, or scale list
 </digest>
-        <description>Will take either a unit type, curve, or scale list (only one type can be used).
+            <description>Will take either a unit type, curve, or scale list (only one type can be used).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='flatnesscurve'
@@ -162,20 +162,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve that is applied to flatness
+            <digest>Curve that is applied to flatness
 </digest>
-        <description>Curve that is applied to flatness (-100. to 100.).
+            <description>Curve that is applied to flatness (-100. to 100.).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='flatnessunits'
@@ -183,20 +182,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output units for flatness
+            <digest>Output units for flatness
 </digest>
-        <description>Output units for flatness (db, amplitude, velocity).
+            <description>Output units for flatness (db, amplitude, velocity).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='db'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='db'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='flatnessscale'
@@ -204,20 +202,19 @@
         size='4'
         get='1' set='1'
         >
-        <digest>Scaling for centroid
+            <digest>Scaling for centroid
 </digest>
-        <description>Scaling for centroid (4 item list as input-low input-high output-low output-high).
+            <description>Scaling for centroid (4 item list as input-low input-high output-low output-high).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='4'
-            value='0. 1. 0. 1.'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='4'
+                value='0. 1. 0. 1.'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudness'
@@ -225,20 +222,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Will take either a unit type, curve, or scale list
+            <digest>Will take either a unit type, curve, or scale list
 </digest>
-        <description>Will take either a unit type, curve, or scale list (only one type can be used).
+            <description>Will take either a unit type, curve, or scale list (only one type can be used).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudnesscurve'
@@ -246,20 +242,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve that is applied to loudness
+            <digest>Curve that is applied to loudness
 </digest>
-        <description>Curve that is applied to loudness (-100. to 100.).
+            <description>Curve that is applied to loudness (-100. to 100.).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudnessunits'
@@ -267,20 +262,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output units for loudness
+            <digest>Output units for loudness
 </digest>
-        <description>Output units for loudness (db, amplitude, velocity).
+            <description>Output units for loudness (db, amplitude, velocity).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='db'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='db'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudnessscale'
@@ -288,20 +282,19 @@
         size='4'
         get='1' set='1'
         >
-        <digest>Scaling for loudness
+            <digest>Scaling for loudness
 </digest>
-        <description>Scaling for loudness (4 item list as input-low input-high output-low output-high).
+            <description>Scaling for loudness (4 item list as input-low input-high output-low output-high).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='4'
-            value='0. 1. 0. 1.'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='4'
+                value='0. 1. 0. 1.'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitch'
@@ -309,20 +302,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Will take either a unit type, curve, or scale list
+            <digest>Will take either a unit type, curve, or scale list
 </digest>
-        <description>Will take either a unit type, curve, or scale list (only one type can be used).
+            <description>Will take either a unit type, curve, or scale list (only one type can be used).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchcurve'
@@ -330,20 +322,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve that is applied to pitch
+            <digest>Curve that is applied to pitch
 </digest>
-        <description>Curve that is applied to pitch (-100. to 100.).
+            <description>Curve that is applied to pitch (-100. to 100.).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchunits'
@@ -351,20 +342,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output units for pitch
+            <digest>Output units for pitch
 </digest>
-        <description>Output units for pitch (midi, mtof).
+            <description>Output units for pitch (midi, mtof).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='midi'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='midi'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchscale'
@@ -372,32 +362,31 @@
         size='4'
         get='1' set='1'
         >
-        <digest>Scaling for pitch
+            <digest>Scaling for pitch
 </digest>
-        <description>Scaling for pitch (4 item list as input-low input-high output-low output-high).
+            <description>Scaling for pitch (4 item list as input-low input-high output-low output-high).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='4'
-            value='0. 1. 0. 1.'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='4'
+                value='0. 1. 0. 1.'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorreplace' />
         <seealso name='dk.descriptors~' />
         <seealso name='dk.filter' />
         <seealso name='dk.gridscale' />
         <seealso name='dk.quantizepitch' />
         <seealso name='dk.schmitt' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

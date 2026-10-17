@@ -3760,7 +3760,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 731.0, 95.12499914569185, 384.25, 35.0 ],
-                    "text": "patcherargs @voices 64 @steal 1 @size 100 @speed 100 @width 50 @window sine @loudnesscomp 50 @pitchcomp 0"
+                    "text": "patcherargs @voices 64 @steal 1 @size 150 @speed 100 @width 50 @window sine @loudnesscomp 50 @pitchcomp 0"
                 }
             }
         ],

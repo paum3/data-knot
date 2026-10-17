@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/loudness">https://learn.flucoma.org/reference/loudness</a><br/><a href="https://learn.flucoma.org/reference/spectralshape">https://learn.flucoma.org/reference/spectralshape</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Controllers out
 </digest>
@@ -41,52 +43,56 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='calibrate'>
-        <arglist>
-        </arglist>
-        <digest>Enables scaling calibration
+        
+        <method name='calibrate'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enables scaling calibration
 </digest>
-        <description>Enables manual calibration of descriptor ranges.
+            <description>Enables manual calibration of descriptor ranges.
 </description>
-    </method>
-    <method name='reset'>
-        <arglist>
-        </arglist>
-        <digest>Resets manual calibration
+        </method>
+        <method name='reset'>
+            <arglist>
+                
+            </arglist>
+            <digest>Resets manual calibration
 </digest>
-        <description>Resets manual calibration and returns to auto-calibration routine.
+            <description>Resets manual calibration and returns to auto-calibration routine.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='history'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of values to compute on parameters on
+            <digest>Amount of values to compute on parameters on
 </digest>
-        <description>Amount of values to compute on parameters on.
+            <description>Amount of values to compute on parameters on.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='7'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='7'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='select'
@@ -94,29 +100,28 @@
         size='10'
         get='1' set='1'
         >
-        <digest>Select a subset of descriptors to pass through
+            <digest>Select a subset of descriptors to pass through
 </digest>
-        <description>Allow only a subset of the descriptors to come out. A message of &quot;select reset&quot; will return everything to default.
+            <description>Allow only a subset of the descriptors to come out. A message of &quot;select reset&quot; will return everything to default.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='10'
-            value='loudness_normalized, loudness_mean, loudness_slope, loudness_variance, loudness_direction, centroid_normalized, centroid_mean, centroid_slope, centroid_variance, centroid_direction'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='10'
+                value='loudness_normalized, loudness_mean, loudness_slope, loudness_variance, loudness_direction, centroid_normalized, centroid_mean, centroid_slope, centroid_variance, centroid_direction'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptors~' />
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.speed' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

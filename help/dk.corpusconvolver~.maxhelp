@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 168.0, 93.0, 1328.0, 801.0 ],
+        "rect": [ 95.0, 109.0, 1328.0, 801.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -23,7 +23,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -69,7 +69,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -151,7 +151,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -693,7 +693,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -702,6 +702,29 @@
                         "rect": [ 0.0, 26.0, 1328.0, 775.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "format": 6,
+                                    "id": "obj-29",
+                                    "maxclass": "flonum",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 544.0, 401.0, 68.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-18",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 544.0, 358.0, 104.0, 22.0 ],
+                                    "text": "route knearestdist"
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-1",
@@ -726,7 +749,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
                                     "patching_rect": [ 86.0, 309.0, 40.0, 22.0 ],
-                                    "text": "*~ 0.5"
+                                    "text": "*~ 0.2"
                                 }
                             },
                             {
@@ -818,7 +841,7 @@
                                     "numoutlets": 2,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 307.0, 358.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 175.0, 358.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -829,8 +852,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 6,
                                     "outlettype": [ "signal", "signal", "", "signal", "signal", "" ],
-                                    "patching_rect": [ 152.0, 309.0, 406.0, 22.0 ],
-                                    "text": "dk.corpusconvolver~ corpus_toypiano @gain 90 @filter time_centroid > 80"
+                                    "patching_rect": [ 152.0, 309.0, 496.0, 22.0 ],
+                                    "text": "dk.corpusconvolver~ corpus_toypiano @gain 90 @filter time_centroid > 80 @knearestdist 1"
                                 }
                             },
                             {
@@ -922,7 +945,15 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-102", 0 ],
+                                    "midpoints": [ 352.3, 344.5, 184.5, 344.5 ],
                                     "source": [ "obj-104", 2 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-18", 0 ],
+                                    "midpoints": [ 638.5, 344.5, 553.5, 344.5 ],
+                                    "source": [ "obj-104", 5 ]
                                 }
                             },
                             {
@@ -939,6 +970,12 @@
                                     "midpoints": [ 161.5, 344.2208223256868, 95.5, 344.2208223256868 ],
                                     "order": 1,
                                     "source": [ "obj-104", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-29", 0 ],
+                                    "source": [ "obj-18", 0 ]
                                 }
                             },
                             {
@@ -1000,7 +1037,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1532,7 +1569,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1558,7 +1595,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1687,7 +1724,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-43",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2249,7 +2286,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-26",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2267,7 +2304,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-23",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2582,7 +2619,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -2602,7 +2639,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2854,7 +2891,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3131,7 +3168,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 3,
                                     "outlettype": [ "bang", "signal", "signal" ],
-                                    "patching_rect": [ 163.0, 285.0, 282.0, 22.0 ],
+                                    "patching_rect": [ 163.0, 285.0, 283.0, 22.0 ],
                                     "text": "dk.onset~ @sensitivity 45 @lockout 130 @floor -44"
                                 }
                             },
@@ -3389,7 +3426,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3785,7 +3822,7 @@
                             },
                             {
                                 "box": {
-                                    "bgcolor": [ 0.09782765023003, 0.097827613875914, 0.09782762332443, 1.0 ],
+                                    "bgcolor": [ 0.0978276502300302, 0.09782761387591415, 0.09782762332442987, 1.0 ],
                                     "buffername": "chinaCymbal",
                                     "gridcolor": [ 0.325, 0.325, 0.325, 1.0 ],
                                     "id": "obj-52",
@@ -3795,7 +3832,7 @@
                                     "numoutlets": 6,
                                     "outlettype": [ "float", "float", "float", "float", "list", "" ],
                                     "patching_rect": [ 644.0, 604.0, 399.0, 101.17809458428314 ],
-                                    "reflectioncolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ],
+                                    "reflectioncolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ],
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
                                             "expression": "themecolor.live_contrast_frame"
@@ -3812,12 +3849,12 @@
                                     },
                                     "selectioncolor": [ 0.349019607843137, 0.349019607843137, 0.349019607843137, 0.0 ],
                                     "vticks": 0,
-                                    "waveformcolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ]
+                                    "waveformcolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ]
                                 }
                             },
                             {
                                 "box": {
-                                    "bgcolor": [ 0.09782765023003, 0.097827613875914, 0.09782762332443, 1.0 ],
+                                    "bgcolor": [ 0.0978276502300302, 0.09782761387591415, 0.09782762332442987, 1.0 ],
                                     "buffername": "preparedSnare",
                                     "gridcolor": [ 0.325, 0.325, 0.325, 1.0 ],
                                     "id": "obj-51",
@@ -3827,7 +3864,7 @@
                                     "numoutlets": 6,
                                     "outlettype": [ "float", "float", "float", "float", "list", "" ],
                                     "patching_rect": [ 644.0, 387.0, 399.0, 101.17809458428314 ],
-                                    "reflectioncolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ],
+                                    "reflectioncolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ],
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
                                             "expression": "themecolor.live_contrast_frame"
@@ -3844,7 +3881,7 @@
                                     },
                                     "selectioncolor": [ 0.349019607843137, 0.349019607843137, 0.349019607843137, 0.0 ],
                                     "vticks": 0,
-                                    "waveformcolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ]
+                                    "waveformcolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ]
                                 }
                             },
                             {
@@ -3874,7 +3911,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -4139,7 +4176,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -4148,6 +4185,29 @@
                         "rect": [ 0.0, 26.0, 1328.0, 775.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "format": 6,
+                                    "id": "obj-29",
+                                    "maxclass": "flonum",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 438.5, 414.69592804774084, 68.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-18",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 438.5, 370.83123348853013, 104.0, 22.0 ],
+                                    "text": "route knearestdist"
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-6",
@@ -4251,7 +4311,7 @@
                                     "numoutlets": 2,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 238.1, 370.83123348853013, 235.0, 235.0 ],
+                                    "patching_rect": [ 164.5, 370.83123348853013, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -4262,8 +4322,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 6,
                                     "outlettype": [ "signal", "signal", "", "signal", "signal", "" ],
-                                    "patching_rect": [ 164.5, 326.22082232568675, 203.0, 22.0 ],
-                                    "text": "dk.corpusconvolver~ @sensitivity 70"
+                                    "patching_rect": [ 164.5, 326.22082232568675, 293.0, 22.0 ],
+                                    "text": "dk.corpusconvolver~ @sensitivity 70 @knearestdist 1"
                                 }
                             },
                             {
@@ -4595,7 +4655,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-26",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -4631,7 +4691,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -4826,7 +4886,14 @@
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-18", 0 ],
+                                    "source": [ "obj-104", 5 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-23", 0 ],
+                                    "midpoints": [ 283.6, 359.5260279071084, 174.0, 359.5260279071084 ],
                                     "source": [ "obj-104", 2 ]
                                 }
                             },
@@ -4864,6 +4931,12 @@
                                 "patchline": {
                                     "destination": [ "obj-11", 0 ],
                                     "source": [ "obj-13", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-29", 0 ],
+                                    "source": [ "obj-18", 0 ]
                                 }
                             },
                             {
@@ -4964,7 +5037,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -5379,13 +5452,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 168.0, 119.0, 1328.0, 775.0 ],
+                        "rect": [ 95.0, 135.0, 1328.0, 775.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -5947,6 +6020,14 @@
             "obj-7::obj-97::obj-43": [ "live.gain~[7]", "live.gain~[1]", 0 ],
             "obj-8::obj-17": [ "number", "number", 0 ],
             "obj-8::obj-97::obj-43": [ "live.gain~[9]", "live.gain~[1]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
                 "obj-1::obj-97::obj-43": {
                     "parameter_longname": "live.gain~[4]"

@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/mlpregressor">https://learn.flucoma.org/reference/mlpregressor</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Buffer and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Matched class
 </digest>
@@ -53,65 +55,73 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='addpoint'>
-        <arglist>
-        </arglist>
-        <digest>Add a point to the regressor
+        
+        <method name='addpoint'>
+            <arglist>
+                
+            </arglist>
+            <digest>Add a point to the regressor
 </digest>
-        <description>Add a point tot he regressor.
+            <description>Add a point tot he regressor.
 </description>
-    </method>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the loaded regressor
+        </method>
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the loaded regressor
 </digest>
-        <description>Clears the loaded regressor.
+            <description>Clears the loaded regressor.
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print regressor contents to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print regressor contents to Max console
 </digest>
-        <description>Prints a summary of the regressor to the Max console.
+            <description>Prints a summary of the regressor to the Max console.
 </description>
-    </method>
-    <method name='train'>
-        <arglist>
-        </arglist>
-        <digest>Enable regressor training
+        </method>
+        <method name='train'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable regressor training
 </digest>
-        <description>Enables the training mode for the internal regressor.
+            <description>Enables the training mode for the internal regressor.
 </description>
-    </method>
-    <method name='write'>
-        <arglist>
-        </arglist>
-        <digest>Write training to disk
+        </method>
+        <method name='write'>
+            <arglist>
+                
+            </arglist>
+            <digest>Write training to disk
 </digest>
-        <description>Write a <strong>.json</strong> file with the regressor and all related meta-data to disk. to disk.
+            <description>Write a <strong>.json</strong> file with the regressor and all related meta-data to disk. to disk.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='activation'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Activation Function
+            <digest>Activation Function
 </digest>
-        <description>An integer indicating which activation function each neuron in the output layer will use. Changing this will reset the neural network, clearing any learning that has happened. The options are:<br/><br/>
+            <description>An integer indicating which activation function each neuron in the output layer will use. Changing this will reset the neural network, clearing any learning that has happened. The options are:<br/><br/>
 Possible values:<br/>
 <ul>
 <li><strong>0</strong> = identity (the output range can be any value)
@@ -124,16 +134,15 @@ Possible values:<br/>
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='batchsize'
@@ -141,20 +150,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Batch Size
+            <digest>Batch Size
 </digest>
-        <description>The number of data points to use in between adjustments of the MLP&#39;s internal parameters during training.
+            <description>The number of data points to use in between adjustments of the MLP&#39;s internal parameters during training.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='hiddenlayers'
@@ -162,20 +170,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Hidden Layer Sizes
+            <digest>Hidden Layer Sizes
 </digest>
-        <description>An array of numbers that specifies the internal structure of the neural network. Each number in the list represents one hidden layer of the neural network, the value of which is the number of neurons in that layer. Changing this will reset the neural network, clearing any learning that has happened.
+            <description>An array of numbers that specifies the internal structure of the neural network. Each number in the list represents one hidden layer of the neural network, the value of which is the number of neurons in that layer. Changing this will reset the neural network, clearing any learning that has happened.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3, 3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3, 3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='learnrate'
@@ -183,20 +190,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Learning Rate
+            <digest>Learning Rate
 </digest>
-        <description>A scalar for indicating how much the neural network should adjust its internal parameters during training. This is the most important parameter to adjust while training a neural network.
+            <description>A scalar for indicating how much the neural network should adjust its internal parameters during training. This is the most important parameter to adjust while training a neural network.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0.1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0.1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='maxiter'
@@ -204,20 +210,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Maximum Number of Iterations
+            <digest>Maximum Number of Iterations
 </digest>
-        <description>The number of epochs to train for when fit is called on the object. An epoch consists of training on all the data points one time.
+            <description>The number of epochs to train for when fit is called on the object. An epoch consists of training on all the data points one time.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='momentum'
@@ -225,20 +230,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Momentum
+            <digest>Momentum
 </digest>
-        <description>A scalar that applies a portion of previous adjustments to a current adjustment being made by the neural network during training.
+            <description>A scalar that applies a portion of previous adjustments to a current adjustment being made by the neural network during training.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='outputactivation'
@@ -246,20 +250,19 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Output Activation Function
+            <digest>Output Activation Function
 </digest>
-        <description>An integer indicating which activation function each neuron in the output layer will use. Options are the same as <at>activation.</at> Changing this will reset the neural network, clearing any learning that has happened.
+            <description>An integer indicating which activation function each neuron in the output layer will use. Options are the same as <at>activation.</at> Changing this will reset the neural network, clearing any learning that has happened.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='validation'
@@ -267,27 +270,26 @@ Possible values:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Validation Amount
+            <digest>Validation Amount
 </digest>
-        <description>A percentage (represented as a decimal) of the data points to randomly select, set aside, and not use for training (this &quot;validation set&quot; is reselected on each fit). These points will be used after each epoch to check how the neural network is performing. If it is found to be no longer improving, training will stop, even if a fit has not reached its <at>maxiter</at> number of epochs.
+            <description>A percentage (represented as a decimal) of the data points to randomly select, set aside, and not use for training (this &quot;validation set&quot; is reselected on each fit). These points will be used after each epoch to check how the neural network is performing. If it is found to be no longer improving, training will stop, even if a fit has not reached its <at>maxiter</at> number of epochs.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.regressor' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

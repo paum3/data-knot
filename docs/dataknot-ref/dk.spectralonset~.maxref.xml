@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/onsetslice">https://learn.flucoma.org/reference/onsetslice</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>bang out
 </digest>
@@ -53,25 +55,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='input'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
+            <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
 </digest>
-        <description>Sets the input mode allowing you to use an air microphone, a Sensory
+            <description>Sets the input mode allowing you to use an air microphone, a Sensory
 Percussion sensor, or a normal drum trigger/contact mic.<br/><br/>
 The available options are:<br/>
 <ul>
@@ -83,16 +88,15 @@ The available options are:<br/>
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lockout'
@@ -100,20 +104,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
+            <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
 </digest>
-        <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
+            <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='30'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='30'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='metric'
@@ -121,9 +124,9 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The metric on which spectral difference is computed
+            <digest>The metric on which spectral difference is computed
 </digest>
-        <description>The metric used to derive a difference curve between spectral frames. It can be any of the following:<br/>
+            <description>The metric used to derive a difference curve between spectral frames. It can be any of the following:<br/>
 0 = &#39;0&#39;<br/>
 Energy thresholds on (sum of squares of magnitudes / nBins) (like Onsets power)<br/><br/>
 1 = &#39;1&#39;<br/>
@@ -145,16 +148,15 @@ ComplexDev same as PhaseDev, but in the complex domain - the anticipated amp is 
 9 = &#39;9&#39;<br/>
 RComplexDev same as above, but rectified (like Onsets rcomplex)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='9'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='9'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sensitivity'
@@ -162,20 +164,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
+            <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
 </digest>
-        <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
+            <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='smoothing'
@@ -183,20 +184,19 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the smoothing filter applied to the difference curve
+            <digest>The size of the smoothing filter applied to the difference curve
 </digest>
-        <description>The size of the smoothing filter applied to the difference curve.
+            <description>The size of the smoothing filter applied to the difference curve.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='2.5'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='2.5'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='window'
@@ -204,29 +204,28 @@ RComplexDev same as above, but rectified (like Onsets rcomplex)
         size='1'
         get='1' set='1'
         >
-        <digest>Window of time to look for spectral difference in (for HFC, SpectralFlux, MKL, Cosine only)
+            <digest>Window of time to look for spectral difference in (for HFC, SpectralFlux, MKL, Cosine only)
 </digest>
-        <description>Window of time to look for spectral difference (for HFC, SpectralFlux, MKL, Cosine only). (in ms)
+            <description>Window of time to look for spectral difference (for HFC, SpectralFlux, MKL, Cosine only). (in ms)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='2.5'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='2.5'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.novelty~' />
         <seealso name='dk.onset~' />
         <seealso name='dk.onsetframe~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

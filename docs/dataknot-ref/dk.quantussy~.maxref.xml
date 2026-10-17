@@ -9,16 +9,17 @@
     <discussion>Based on the ciat-lonbarde Cocoquantus&#39; Quantussy. For more information visit <a href="https://ciat-lonbarde.net/ciat-lonbarde/cocoquantus/index.html">https://ciat-lonbarde.net/ciat-lonbarde/cocoquantus/index.html</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Note input and optional audio input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (L)
 </digest>
@@ -65,52 +67,56 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dump parameter names, ranges, and values
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>Dumps parameter names, ranges, and values out of the right-most outlet.
 </description>
-    </method>
-    <method name='randomize'>
-        <arglist>
-        </arglist>
-        <digest>Randomize parameters
+        </method>
+        <method name='randomize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Randomize parameters
 </digest>
-        <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
+            <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='chaos'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Modulation depth for all cross modulations
+            <digest>Modulation depth for all cross modulations
 </digest>
-        <description>Modulation depth for all cross modulations (-1 to 1).
+            <description>Modulation depth for all cross modulations (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='curve'
@@ -118,20 +124,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Shape of slopes as they rise and fall
+            <digest>Shape of slopes as they rise and fall
 </digest>
-        <description>Effects the shape of slopes as they rise and fall without affecting the durations of either stage (-1 to 1).
+            <description>Effects the shape of slopes as they rise and fall without affecting the durations of either stage (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='frequency'
@@ -139,20 +144,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Overall clock frequency of all oscillators
+            <digest>Overall clock frequency of all oscillators
 </digest>
-        <description>Overall clock frequency of all oscillators (-1 to 1).
+            <description>Overall clock frequency of all oscillators (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ramp'
@@ -160,20 +164,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Controls the balance of rise-time to fall-time
+            <digest>Controls the balance of rise-time to fall-time
 </digest>
-        <description>Controls the balance of rise-time to fall-time as proportions of the total slope duration (-1 to 1).
+            <description>Controls the balance of rise-time to fall-time as proportions of the total slope duration (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ramptime'
@@ -181,20 +184,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Ramp time for smoothing of each parameter
+            <digest>Ramp time for smoothing of each parameter
 </digest>
-        <description>Ramp time for smoothing each parameter (in ms).
+            <description>Ramp time for smoothing each parameter (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='35'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='35'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ratea'
@@ -202,20 +204,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of oscillator A
+            <digest>Rate of oscillator A
 </digest>
-        <description>Rate of oscillator A, ranging from sub-LFO to audio rate (-1 to 1).
+            <description>Rate of oscillator A, ranging from sub-LFO to audio rate (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rateb'
@@ -223,20 +224,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of oscillator B
+            <digest>Rate of oscillator B
 </digest>
-        <description>Rate of oscillator B, ranging from sub-LFO to audio rate (-1 to 1).
+            <description>Rate of oscillator B, ranging from sub-LFO to audio rate (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ratec'
@@ -244,20 +244,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of oscillator C
+            <digest>Rate of oscillator C
 </digest>
-        <description>Rate of oscillator C, ranging from sub-LFO to audio rate (-1 to 1).
+            <description>Rate of oscillator C, ranging from sub-LFO to audio rate (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rated'
@@ -265,20 +264,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of oscillator D
+            <digest>Rate of oscillator D
 </digest>
-        <description>Rate of oscillator D, ranging from sub-LFO to audio rate (-1 to 1).
+            <description>Rate of oscillator D, ranging from sub-LFO to audio rate (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ratee'
@@ -286,20 +284,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of oscillator E
+            <digest>Rate of oscillator E
 </digest>
-        <description>Rate of oscillator E, ranging from sub-LFO to audio rate (-1 to 1).
+            <description>Rate of oscillator E, ranging from sub-LFO to audio rate (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='upsample'
@@ -307,26 +304,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>How much upsampling to apply
+            <digest>How much upsampling to apply
 </digest>
-        <description>How much upsampling to apply to underlying algorithm (0 = none, 1 = default, 2 = maximum).
+            <description>How much upsampling to apply to underlying algorithm (0 = none, 1 = default, 2 = maximum).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.avdog~' />
         <seealso name='dk.fourses~' />
         <seealso name='dk.gongue~' />
@@ -335,6 +331,6 @@
         <seealso name='dk.rungler~' />
         <seealso name='dk.snare~' />
         <seealso name='dk.ultrasound~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

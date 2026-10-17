@@ -3,12 +3,12 @@
 		"header" : "Corpus Sampler Analysis",
 		"info" : 		{
 			"artist" : "Rodrigo Constanzo",
-			"title" : "Plumbutter LE",
+			"title" : "Plumbutter",
 			"description" : "Various samples from a Ciat-Lonbarde Plumbutter recorded in stereo.",
 			"date_created" : "2022",
 			"date_analyzed" : "2025-07-17 / 09:41:50",
 			"url" : "http://www.ciat-lonbarde.net/ciat-lonbarde/plumbutter/index.html",
-			"comment" : "*"
+			"comment" : "Created as examples of stereo playback in SP-Tools/Data Knot"
 		}
 ,
 		"file" : 		{

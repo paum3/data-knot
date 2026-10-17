@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/nmffilter">https://learn.flucoma.org/reference/nmffilter</a><br/><a href="https://learn.flucoma.org/reference/nmfmatch">https://learn.flucoma.org/reference/nmfmatch</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio input
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio out
 </digest>
@@ -59,6 +61,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='default' optional='1' type='symbol'>
             <digest>JSON file to load by default
 </digest>
@@ -68,57 +71,61 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print summary info to Max console
+        
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print summary info to Max console
 </digest>
-        <description>Prints a summary of the analysis to the Max console.
+            <description>Prints a summary of the analysis to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Read a pre-decomposed shatter <strong>.json</strong> file
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read a pre-decomposed shatter <strong>.json</strong> file
 </digest>
-        <description>Reads a pre-decomposed shatter <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
+            <description>Reads a pre-decomposed shatter <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
 </description>
-    </method>
-    <method name='seed'>
-        <arglist>
-        </arglist>
-        <digest>Enable recording for the internal NMF decomposition <o>buffer~</o>
+        </method>
+        <method name='seed'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable recording for the internal NMF decomposition <o>buffer~</o>
 </digest>
-        <description>Enable recording for the internal NMF decomposition <o>buffer~.</o>
+            <description>Enable recording for the internal NMF decomposition <o>buffer~.</o>
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='attack'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Attack time of activation envelope
+            <digest>Attack time of activation envelope
 </digest>
-        <description>Attack time of activation envelope (in ms).
+            <description>Attack time of activation envelope (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='10'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='10'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='components'
@@ -126,20 +133,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of components for the internal seeding
+            <digest>Amount of components for the internal seeding
 </digest>
-        <description>Amount of components for the internal seeding (not required when loading an analysis).
+            <description>Amount of components for the internal seeding (not required when loading an analysis).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='decay'
@@ -147,20 +153,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Decay time of activation envelope
+            <digest>Decay time of activation envelope
 </digest>
-        <description>Decay time of activation envelope (in ms).
+            <description>Decay time of activation envelope (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -168,9 +173,9 @@
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -190,16 +195,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='512 64 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='512 64 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='history'
@@ -207,20 +211,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the history window for smoothing the list output
+            <digest>The size of the history window for smoothing the list output
 </digest>
-        <description>The size of the history window for smoothing the list output.
+            <description>The size of the history window for smoothing the list output.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='6'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='6'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='transpose'
@@ -228,26 +231,25 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Amount to shift the spectral contours over
+            <digest>Amount to shift the spectral contours over
 </digest>
-        <description>Amount to shift the spectral contours over (0-100%).
+            <description>Amount to shift the spectral contours over (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.crosstalk~' />
         <seealso name='dk.envelope~' />
@@ -264,6 +266,6 @@ windowssize 1000 also =&gt; fftsize 1024)
         <seealso name='dk.transientextract~' />
         <seealso name='dk.transientreplace~' />
         <seealso name='dk.ultrasound~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

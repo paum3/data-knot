@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/noveltyslice">https://learn.flucoma.org/reference/noveltyslice</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>bang out
 </digest>
@@ -53,25 +55,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='algorithm'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>The feature on which novelty is computed.
+            <digest>The feature on which novelty is computed.
 </digest>
-        <description>The feature on which novelty is computed.
+            <description>The feature on which novelty is computed.
 Possible values:
 <strong>0: Spectrum</strong> = The magnitude of the full spectrum.
 <strong>1: MFCC</strong> = 13 Mel-Frequency Cepstrum Coefficients.
@@ -79,16 +84,15 @@ Possible values:
 <strong>3: Pitch</strong> = The pitch and its confidence.
 <strong>4: Loudness</strong> = The true peak and loudness
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -96,9 +100,9 @@ Possible values:
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -118,16 +122,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='1024 512 1024'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='1024 512 1024'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lockout'
@@ -135,20 +138,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
+            <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
 </digest>
-        <description>Amount of time (in <strong>ms</strong>) before novelty can get triggered again.
+            <description>Amount of time (in <strong>ms</strong>) before novelty can get triggered again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offthreshold'
@@ -156,20 +158,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold of the novelty curve to reset, aka to allow the algorithm to trigger again.
+            <digest>The threshold of the novelty curve to reset, aka to allow the algorithm to trigger again.
 </digest>
-        <description>The threshold of the novelty curve to reset, aka to allow the algorithm to trigger again.
+            <description>The threshold of the novelty curve to reset, aka to allow the algorithm to trigger again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0.2'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0.2'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='onthreshold'
@@ -177,20 +178,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold of the novelty curve to trigger an onset, aka to go ON when in OFF state
+            <digest>The threshold of the novelty curve to trigger an onset, aka to go ON when in OFF state
 </digest>
-        <description>The threshold of the novelty curve to trigger an onset, aka to go ON when in OFF state.
+            <description>The threshold of the novelty curve to trigger an onset, aka to go ON when in OFF state.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0.2'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0.2'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='smoothing'
@@ -198,20 +198,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the smoothing filter applied to the novelty curve (in <strong>ms</strong>)
+            <digest>The size of the smoothing filter applied to the novelty curve (in <strong>ms</strong>)
 </digest>
-        <description>The size of the smoothing filter applied to the novelty curve (in <strong>ms</strong>).
+            <description>The size of the smoothing filter applied to the novelty curve (in <strong>ms</strong>).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sensitivity'
@@ -219,20 +218,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
+            <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
 </digest>
-        <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds of the novelty curve to consider it a segmentation point. It is important to note that each algorithm has a wildy different output range, so depending on the material and algorithm used you may need to manually tweak the on/off thresholds rather than using the macro &#39;sensitivity&#39; parameter.
+            <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds of the novelty curve to consider it a segmentation point. It is important to note that each algorithm has a wildy different output range, so depending on the material and algorithm used you may need to manually tweak the on/off thresholds rather than using the macro &#39;sensitivity&#39; parameter.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='window'
@@ -240,33 +238,32 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The granularity of the window in which the algorithm looks for change.
+            <digest>The granularity of the window in which the algorithm looks for change.
 </digest>
-        <description>The granularity of the window in which the algorithm looks for change in <strong>ms</strong>. A small number will be sensitive to short term changes, and a large number should look for long term changes.
+            <description>The granularity of the window in which the algorithm looks for change in <strong>ms</strong>. A small number will be sensitive to short term changes, and a large number should look for long term changes.
 Constraints:
 <strong>Minimum</strong> = 30ms
 <strong>Maximum</strong> = 500ms
 *Although the values are taken in <strong>ms</strong>, it is internally quantized to an odd number of <strong>samples</strong>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.onset~' />
         <seealso name='dk.onsetframe~' />
         <seealso name='dk.spectralonset~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

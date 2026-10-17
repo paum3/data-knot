@@ -9,7 +9,9 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 256.0, 95.0, 1758.0, 902.0 ],
+        "rect": [ 134.0, 173.0, 1758.0, 902.0 ],
+        "openrect": [ 0.0, 0.0, 420.0, 240.0 ],
+        "openrectmode": 1,
         "openinpresentation": 1,
         "boxes": [
             {
@@ -3486,7 +3488,7 @@
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "bang", "" ],
-                    "patching_rect": [ 422.0625, 139.0, 60.5, 22.0 ],
+                    "patching_rect": [ 445.27807650000045, 139.47703525333026, 60.5, 22.0 ],
                     "text": "t b l"
                 }
             },
@@ -26176,11 +26178,11 @@
                 "box": {
                     "id": "obj-72",
                     "maxclass": "newobj",
-                    "numinlets": 3,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "" ],
+                    "numinlets": 4,
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "", "" ],
                     "patching_rect": [ 994.0, 63.408504487291225, 113.5, 22.0 ],
-                    "text": "route color list"
+                    "text": "route color list title"
                 }
             },
             {
@@ -26209,11 +26211,11 @@
                 "box": {
                     "id": "obj-68",
                     "maxclass": "newobj",
-                    "numinlets": 3,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "" ],
+                    "numinlets": 4,
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "", "" ],
                     "patching_rect": [ 802.0, 63.408504487291225, 113.5, 22.0 ],
-                    "text": "route color list"
+                    "text": "route color list title"
                 }
             },
             {
@@ -26252,11 +26254,11 @@
                 "box": {
                     "id": "obj-32",
                     "maxclass": "newobj",
-                    "numinlets": 3,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "" ],
+                    "numinlets": 4,
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "", "" ],
                     "patching_rect": [ 533.0, 63.408504487291225, 113.8520510000003, 22.0 ],
-                    "text": "route color list"
+                    "text": "route color list title"
                 }
             },
             {
@@ -33753,7 +33755,7 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 422.0625, 101.47703525333024, 77.0, 22.0 ],
+                    "patching_rect": [ 445.27807650000045, 101.47703525333026, 77.0, 22.0 ],
                     "text": "p dict2matrix"
                 }
             },
@@ -35121,7 +35123,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 252.03125, 101.47703525333026, 63.0, 22.0 ],
+                    "patching_rect": [ 204.42857142857142, 101.47703525333026, 63.0, 22.0 ],
                     "text": "s #0zones"
                 }
             },
@@ -35784,7 +35786,7 @@
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 176.02083333333334, 101.47703525333026, 57.0, 22.0 ],
+                    "patching_rect": [ 144.28571428571428, 101.47703525333026, 57.0, 22.0 ],
                     "text": "s #0clear"
                 }
             },
@@ -35881,7 +35883,7 @@
                     "fontname": "Arial",
                     "fontsize": 12.0,
                     "id": "obj-36",
-                    "items": [ "Dicer Novation Dicer", ",", "Fireface UFX III (24140289) Port 1", ",", "Fireface UFX III (24140289) Port 2", ",", "Fireface UFX III (24140289) Port 3", ",", "Fireface UFX III (24140289) Port 4", ",", "microKONTROL MIDI IN", ",", "microKONTROL PORT A", ",", "microKONTROL PORT B", ",", "Teensy Crossfader", ",", "QTPy Fader", ",", "to Max 1", ",", "to Max 2" ],
+                    "items": [ "to Max 1", ",", "to Max 2" ],
                     "labelclick": 1,
                     "maxclass": "umenu",
                     "numinlets": 1,
@@ -35963,11 +35965,11 @@
                 "box": {
                     "id": "obj-9",
                     "maxclass": "newobj",
-                    "numinlets": 7,
-                    "numoutlets": 7,
-                    "outlettype": [ "", "", "", "", "", "", "" ],
-                    "patching_rect": [ 24.0, 63.408504487291225, 475.0625, 22.0 ],
-                    "text": "route color initialize clear zones done list"
+                    "numinlets": 8,
+                    "numoutlets": 8,
+                    "outlettype": [ "", "", "", "", "", "", "", "" ],
+                    "patching_rect": [ 24.0, 63.408504487291225, 440.0, 22.0 ],
+                    "text": "route color initialize clear zones done list title"
                 }
             },
             {
@@ -36673,7 +36675,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-85", 0 ],
-                    "source": [ "obj-32", 2 ]
+                    "source": [ "obj-32", 3 ]
                 }
             },
             {
@@ -36821,7 +36823,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-86", 0 ],
-                    "source": [ "obj-68", 2 ]
+                    "source": [ "obj-68", 3 ]
                 }
             },
             {
@@ -36894,7 +36896,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-91", 0 ],
-                    "source": [ "obj-72", 2 ]
+                    "source": [ "obj-72", 3 ]
                 }
             },
             {
@@ -36980,8 +36982,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-28", 0 ],
-                    "midpoints": [ 489.5625, 92.94276987031074, 431.5625, 92.94276987031074 ],
-                    "source": [ "obj-9", 6 ]
+                    "source": [ "obj-9", 7 ]
                 }
             },
             {
@@ -36993,6 +36994,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-47", 0 ],
+                    "midpoints": [ 93.64285714285714, 93.44276987031074, 124.25, 93.44276987031074 ],
                     "source": [ "obj-9", 1 ]
                 }
             },

@@ -9,16 +9,17 @@
     <discussion>This works especially well when analyzing audio that has little to no meaningful information within a descriptor type, like pitch on drums.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor and control in
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptor output
 </digest>
@@ -47,48 +49,50 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='replace'
         type='list'
         size='1'
         get='1' set='1'
         >
-        <digest>What descriptor(s) to replace
+            <digest>What descriptor(s) to replace
 </digest>
-        <description>What descriptor(s) to replace (loudness, centroid, flatness, pitch)
+            <description>What descriptor(s) to replace (loudness, centroid, flatness, pitch)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='4'
-            value='pitch'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='4'
+                value='pitch'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorcurves' />
         <seealso name='dk.descriptors~' />
         <seealso name='dk.filter' />
         <seealso name='dk.gridscale' />
         <seealso name='dk.quantizepitch' />
         <seealso name='dk.schmitt' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

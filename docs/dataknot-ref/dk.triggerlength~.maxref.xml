@@ -9,16 +9,17 @@
     <discussion>This is especially useful when being used with the other trigger-based objects to make the minimum trigger length register in phyisical hardware. A @attribute @lengthabsolute 5 is generally a good starting off point here.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Trigger/gate in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Trigger/gate out
 </digest>
@@ -41,36 +43,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='length'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Additional length added to trigger/gates
+            <digest>Additional length added to trigger/gates
 </digest>
-        <description>Additional length added to trigger/gates (in %).
+            <description>Additional length added to trigger/gates (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='150'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='150'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lengthabsolute'
@@ -78,26 +82,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Additional length added to trigger/gates
+            <digest>Additional length added to trigger/gates
 </digest>
-        <description>Additional length added to trigger/gates (in ms).
+            <description>Additional length added to trigger/gates (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.cvcontrollers~' />
         <seealso name='dk.cvcross~' />
         <seealso name='dk.cvgate~' />
@@ -111,6 +114,6 @@
         <seealso name='dk.triggercloud~' />
         <seealso name='dk.triggerdelay~' />
         <seealso name='dk.triggershape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

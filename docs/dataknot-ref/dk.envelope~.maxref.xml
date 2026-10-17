@@ -9,16 +9,17 @@
     <discussion>You can use all of the exposed parameters here to create most common dynamic processes (compressor, expander, and some transient shaping).
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio input
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Envelope output
 </digest>
@@ -53,36 +55,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='attack'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Attack time of envelope follower
+            <digest>Attack time of envelope follower
 </digest>
-        <description>Attack time of envelope follower (in ms).
+            <description>Attack time of envelope follower (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='5'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='5'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='attackgate'
@@ -90,20 +94,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Attack time of gate output
+            <digest>Attack time of gate output
 </digest>
-        <description>Attack time of gate output (in ms)
+            <description>Attack time of gate output (in ms)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='decay'
@@ -111,20 +114,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Decay time of envelope follower
+            <digest>Decay time of envelope follower
 </digest>
-        <description>Decay time of envelope follower (in ms).
+            <description>Decay time of envelope follower (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='decaygate'
@@ -132,20 +134,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Decay time of gate out
+            <digest>Decay time of gate out
 </digest>
-        <description>Decay time of gate output (in  ms).
+            <description>Decay time of gate output (in  ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='40'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='40'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='depth'
@@ -153,20 +154,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Depth for gate out
+            <digest>Depth for gate out
 </digest>
-        <description>Depth for gate output (in %).
+            <description>Depth for gate output (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='hold'
@@ -174,20 +174,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Hold time for gate out
+            <digest>Hold time for gate out
 </digest>
-        <description>Hold time for gate output (in ms).
+            <description>Hold time for gate output (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='20'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='20'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='invert'
@@ -195,20 +194,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Whether the inverted output is flipped or inverted
+            <digest>Whether the inverted output is flipped or inverted
 </digest>
-        <description>Whether the inverted output is the inverted or flipped version of the gate out.
+            <description>Whether the inverted output is the inverted or flipped version of the gate out.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='invertoffset'
@@ -216,20 +214,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Offset to inverted gate signal
+            <digest>Offset to inverted gate signal
 </digest>
-        <description>Offset to inverted gate signal (in %).
+            <description>Offset to inverted gate signal (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='linear'
@@ -237,20 +234,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Enables linear envelope following
+            <digest>Enables linear envelope following
 </digest>
-        <description>Enables linear envelope following (logarithmic is default).
+            <description>Enables linear envelope following (logarithmic is default).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='mode'
@@ -258,20 +254,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>What to do when envelope follower exceeds 1.0
+            <digest>What to do when envelope follower exceeds 1.0
 </digest>
-        <description>What to do when envelope follower exceeds 1.0 (none, fold, wrap, clip).
+            <description>What to do when envelope follower exceeds 1.0 (none, fold, wrap, clip).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='none'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='none'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offset'
@@ -279,20 +274,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Offset of generated envelope, pre-wavefolding
+            <digest>Offset of generated envelope, pre-wavefolding
 </digest>
-        <description>Offset of generated envelope, pre-wavefolding (in %).
+            <description>Offset of generated envelope, pre-wavefolding (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -300,20 +294,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale of generated envelope, pre-wavefolding
+            <digest>Scale of generated envelope, pre-wavefolding
 </digest>
-        <description>Scale of generated envelope, pre-wavefolding (in %).
+            <description>Scale of generated envelope, pre-wavefolding (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slew'
@@ -321,20 +314,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Slew applied to envelope, post-wavefolding
+            <digest>Slew applied to envelope, post-wavefolding
 </digest>
-        <description>Slew applied to envelope, post-wavefolding (in ms).
+            <description>Slew applied to envelope, post-wavefolding (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='threshold'
@@ -342,26 +334,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Threshold for gate out
+            <digest>Threshold for gate out
 </digest>
-        <description>Threshold for gate out (in dB).
+            <description>Threshold for gate out (in dB).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-20'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-20'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.lpg~' />
         <seealso name='dk.scatter~' />
@@ -370,6 +361,6 @@
         <seealso name='dk.sift~' />
         <seealso name='dk.smear~' />
         <seealso name='dk.triggershape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

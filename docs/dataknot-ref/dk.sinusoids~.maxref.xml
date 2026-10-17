@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/loudness">https://learn.flucoma.org/reference/loudness</a><br/><a href="https://learn.flucoma.org/reference/sines">https://learn.flucoma.org/reference/sines</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Primary audio input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (L)
 </digest>
@@ -59,52 +61,56 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dump parameter names, ranges, and values
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>Dumps parameter names, ranges, and values out of the right-most outlet.
 </description>
-    </method>
-    <method name='randomize'>
-        <arglist>
-        </arglist>
-        <digest>Randomize parameters
+        </method>
+        <method name='randomize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Randomize parameters
 </digest>
-        <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
+            <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='brightness'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of waveshapping added to each individual voice
+            <digest>Amount of waveshapping added to each individual voice
 </digest>
-        <description>Amount of waveshapping added to each individual voice.
+            <description>Amount of waveshapping added to each individual voice.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='delay'
@@ -112,20 +118,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time to wait before sending frame to analyze
+            <digest>Amount of time to wait before sending frame to analyze
 </digest>
-        <description>Amount of time to wait, in samples, before sending frame to analyze.
+            <description>Amount of time to wait, in samples, before sending frame to analyze.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1024'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1024'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='duration'
@@ -133,20 +138,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Duration of each sinusoidal component
+            <digest>Duration of each sinusoidal component
 </digest>
-        <description>Duration of each sinusoidal component (in ms).
+            <description>Duration of each sinusoidal component (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='1500'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='1500'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='envelope'
@@ -154,20 +158,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Determines whether differential thresholding is logarithmic or linear
+            <digest>Determines whether differential thresholding is logarithmic or linear
 </digest>
-        <description>Determines whether ampltidue thresholding is computed on the logarithmic differential (default) or linear (log or lin).
+            <description>Determines whether ampltidue thresholding is computed on the logarithmic differential (default) or linear (log or lin).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='log'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='log'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fastrampdown'
@@ -175,20 +178,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the relative envelope follower will take to reach the next value when falling
+            <digest>The number of samples the relative envelope follower will take to reach the next value when falling
 </digest>
-        <description>The number of samples the relative envelope follower will take to reach the next value when falling. Typically, this will be faster than slowrampdown.
+            <description>The number of samples the relative envelope follower will take to reach the next value when falling. Typically, this will be faster than slowrampdown.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='383'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='383'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fastrampup'
@@ -196,20 +198,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the relative envelope follower will take to reach the next value when raising
+            <digest>The number of samples the relative envelope follower will take to reach the next value when raising
 </digest>
-        <description>The number of samples the relative envelope follower will take to reach the next value when raising. Typically, this will be faster than slowrampup.
+            <description>The number of samples the relative envelope follower will take to reach the next value when raising. Typically, this will be faster than slowrampup.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -217,9 +218,9 @@
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -239,16 +240,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='1024 256 1024'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='1024 256 1024'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='floor'
@@ -256,20 +256,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor
+            <digest>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor
 </digest>
-        <description>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor.
+            <description>The level in dB the slow ramp needs to be above to consider a detected difference valid, allowing to ignore the onsets in the noise floor.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-70'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-70'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='gain'
@@ -277,20 +276,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Output gain
+            <digest>Output gain
 </digest>
-        <description>Output gain (in %).
+            <description>Output gain (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='highpassfreq'
@@ -298,20 +296,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The frequency of the fourth-order high-pass filter. This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths.
+            <digest>The frequency of the fourth-order high-pass filter. This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths.
 </digest>
-        <description>The frequency of the fourth-order Linkwitz–Riley high-pass filter (<a href="https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter">https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter</a>). This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths. A frequency of 0 bypasses the filter.
+            <description>The frequency of the fourth-order Linkwitz–Riley high-pass filter (<a href="https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter">https://en.wikipedia.org/wiki/Linkwitz%E2%80%93Riley_filter</a>). This is done first on the signal to minimise low frequency intermodulation with very fast ramp lengths. A frequency of 0 bypasses the filter.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='2000'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='2000'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='input'
@@ -319,9 +316,9 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
+            <digest>Sets the input mode (air microphone, SP Sensor, contact/trigger)
 </digest>
-        <description>Sets the input mode allowing you to use an air microphone, a Sensory
+            <description>Sets the input mode allowing you to use an air microphone, a Sensory
 Percussion sensor, or a normal drum trigger/contact mic. When using
 input modes 3/4, the SP sensor and contact mic are only used for
 onset detection, and the air microphone will be recorded into the
@@ -344,16 +341,15 @@ The available options are:<br/>
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lockout'
@@ -361,20 +357,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
+            <digest>Amount of time (in <strong>ms</strong>) before it can get triggered again
 </digest>
-        <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
+            <description>Amount of time (in <strong>ms</strong>) before an onset can get triggered again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='30'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='30'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='maxvoices'
@@ -382,20 +377,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Total amount of voices that can sustain at a time
+            <digest>Total amount of voices that can sustain at a time
 </digest>
-        <description>Total amount of voices that can sustain at a time. Can be useful for saving CPU.
+            <description>Total amount of voices that can sustain at a time. Can be useful for saving CPU.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1024'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1024'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='minslicelength'
@@ -403,20 +397,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The length in samples that the slice will stay ON
+            <digest>The length in samples that the slice will stay ON
 </digest>
-        <description>The length in samples that the Slice will stay ON. Changes of states during that period will be ignored. This is the equivalent of <a>lockout</a> but set in samples.
+            <description>The length in samples that the Slice will stay ON. Changes of states during that period will be ignored. This is the equivalent of <a>lockout</a> but set in samples.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1323'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1323'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offthreshold'
@@ -424,20 +417,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
+            <digest>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
 </digest>
-        <description>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
+            <description>The threshold in dB of the relative envelope follower to reset, aka to allow the differential envelope to trigger again.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='8'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='8'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='onthreshold'
@@ -445,20 +437,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state
+            <digest>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state
 </digest>
-        <description>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state. It is computed on the difference between the two envelope followers.
+            <description>The threshold in dB of the relative envelope follower to trigger an onset, aka to go ON when in OFF state. It is computed on the difference between the two envelope followers.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='19'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='19'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sensitivity'
@@ -466,20 +457,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
+            <digest>The nervousness of the algorithm thresholds (from 0 to 100%)
 </digest>
-        <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
+            <description>The nervousness of the algorithm thresholds (from 0 to 100%). This is essentially a &#39;macro&#39; parameter for the individual on/off thresholds.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='shape'
@@ -487,20 +477,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Curve that is applied to the ramp up and ramp down
+            <digest>Curve that is applied to the ramp up and ramp down
 </digest>
-        <description>Curve that is applied to the ramp up and ramp down.
+            <description>Curve that is applied to the ramp up and ramp down.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slope'
@@ -508,20 +497,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Ratio bewteen ramp up and ramp down
+            <digest>Ratio bewteen ramp up and ramp down
 </digest>
-        <description>Whether the ramp up or ramp down time is longer as part of the overall duration.
+            <description>Whether the ramp up or ramp down time is longer as part of the overall duration.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slowrampdown'
@@ -529,20 +517,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the absolute envelope follower will take to reach the next value when falling.
+            <digest>The number of samples the absolute envelope follower will take to reach the next value when falling.
 </digest>
-        <description>The number of samples the absolute envelope follower will take to reach the next value when falling.
+            <description>The number of samples the absolute envelope follower will take to reach the next value when falling.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='2205'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='2205'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slowrampup'
@@ -550,20 +537,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of samples the absolute envelope follower will take to reach the next value when raising.
+            <digest>The number of samples the absolute envelope follower will take to reach the next value when raising.
 </digest>
-        <description>The number of samples the absolute envelope follower will take to reach the next value when raising.
+            <description>The number of samples the absolute envelope follower will take to reach the next value when raising.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='2205'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='2205'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='transpose'
@@ -571,20 +557,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Transposition of the sinusoidal analysis
+            <digest>Transposition of the sinusoidal analysis
 </digest>
-        <description>Transposition of the sinusoidal analysis (in half steps).
+            <description>Transposition of the sinusoidal analysis (in half steps).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='voices'
@@ -592,20 +577,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of sinusoidal components to resynthesize
+            <digest>Amount of sinusoidal components to resynthesize
 </digest>
-        <description>Amount of sinusoidal components to resynthesize.
+            <description>Amount of sinusoidal components to resynthesize.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='13'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='13'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='width'
@@ -613,26 +597,25 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Width of the stereo spread of the resynthesis
+            <digest>Width of the stereo spread of the resynthesis
 </digest>
-        <description>Width of the stereo spread of the resynthesis.
+            <description>Width of the stereo spread of the resynthesis.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.justfriends~' />
         <seealso name='dk.karplus~' />
@@ -643,6 +626,6 @@ The available options are:<br/>
         <seealso name='dk.sinusoidplayer~' />
         <seealso name='dk.waveguidemesh~' />
         <seealso name='dk.waveguidesnare~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

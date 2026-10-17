@@ -9,16 +9,17 @@
     <discussion>This was adapted from an early monome app called Block Party that made use of non-linear distribution of slices on a grid. The implementation here allows you to use arbitrary curve values, rather than an option of fixed ones.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Index to jump to
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='float'>
             <digest>Position to jump to
 </digest>
@@ -47,36 +49,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='base'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Expected starting value of input
+            <digest>Expected starting value of input
 </digest>
-        <description>Expected starting value of input
+            <description>Expected starting value of input
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='curve'
@@ -84,20 +88,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for spacing of subdivisions
+            <digest>Curve for spacing of subdivisions
 </digest>
-        <description>Curve for spacing of subdivisions (0% = linear, -100% = ramping up, 100% = ramping down).
+            <description>Curve for spacing of subdivisions (0% = linear, -100% = ramping up, 100% = ramping down).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -105,20 +108,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale of output values
+            <digest>Scale of output values
 </digest>
-        <description>Scale of output values.
+            <description>Scale of output values.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='steps'
@@ -126,31 +128,30 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of steps to subdivide the space into
+            <digest>Amount of steps to subdivide the space into
 </digest>
-        <description>Amount of steps to subdivide the space into.
+            <description>Amount of steps to subdivide the space into.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='8'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='8'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.controllermatch' />
         <seealso name='dk.controllerpitch' />
         <seealso name='dk.corpusplayer~' />
         <seealso name='dk.quantizetime~' />
         <seealso name='dk.sampler~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>Originally inspired by Sensory Percussion modulators, but the expanded to incorporate additional parameters derived in a similar way.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='float'>
             <digest>Controller in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='float'>
             <digest>Quantized notes
 </digest>
@@ -47,36 +49,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='active'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Enables or disables the matching
+            <digest>Enables or disables the matching
 </digest>
-        <description>Enables or disables the matching.
+            <description>Enables or disables the matching.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='key'
@@ -84,20 +88,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Key to transpose the scale/mode to
+            <digest>Key to transpose the scale/mode to
 </digest>
-        <description>Key to transpose the scale/mode to.
+            <description>Key to transpose the scale/mode to.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='7'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='7'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='range'
@@ -105,20 +108,19 @@
         size='2'
         get='1' set='1'
         >
-        <digest>Output note range
+            <digest>Output note range
 </digest>
-        <description>Output note range.
+            <description>Output note range.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='2'
-            value='60 84'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='2'
+                value='60 84'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -126,30 +128,29 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale/mode to use
+            <digest>Scale/mode to use
 </digest>
-        <description>Scale/mode to use. All options from the native BEAP quantizer.
+            <description>Scale/mode to use. All options from the native BEAP quantizer.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='7'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='7'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.controllermatch' />
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.descriptors~' />
         <seealso name='dk.quantizepitch' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

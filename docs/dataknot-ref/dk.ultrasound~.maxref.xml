@@ -9,16 +9,17 @@
     <discussion>Based on the ciat-lonbarde Plumbutter drum and drama machine. For more information visit <a href="https://ciat-lonbarde.net/ciat-lonbarde/plumbutter/index.html">https://ciat-lonbarde.net/ciat-lonbarde/plumbutter/index.html</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Note input and optional audio input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (L)
 </digest>
@@ -65,52 +67,56 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dump parameter names, ranges, and values
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>Dumps parameter names, ranges, and values out of the right-most outlet.
 </description>
-    </method>
-    <method name='randomize'>
-        <arglist>
-        </arglist>
-        <digest>Randomize parameters
+        </method>
+        <method name='randomize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Randomize parameters
 </digest>
-        <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
+            <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='capacitor'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Slew of switching capacitor
+            <digest>Slew of switching capacitor
 </digest>
-        <description>Slew of switching capacitor (-1 to 1).
+            <description>Slew of switching capacitor (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='frequency'
@@ -118,20 +124,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Frequency of filter
+            <digest>Frequency of filter
 </digest>
-        <description>Frequency of filter (-1 to 1).
+            <description>Frequency of filter (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='noise'
@@ -139,20 +144,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of noise added to signal
+            <digest>Amount of noise added to signal
 </digest>
-        <description>Amount of noise added to signal (-1 to 1).
+            <description>Amount of noise added to signal (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='q'
@@ -160,20 +164,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Resonance of filter
+            <digest>Resonance of filter
 </digest>
-        <description>Resonance of filter (-1 to 1).
+            <description>Resonance of filter (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ramptime'
@@ -181,31 +184,30 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Ramp time for smoothing of each parameter
+            <digest>Ramp time for smoothing of each parameter
 </digest>
-        <description>Ramp time for smoothing each parameter (in ms).
+            <description>Ramp time for smoothing each parameter (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='35'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='35'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.resonators~' />
         <seealso name='dk.shaker~' />
         <seealso name='dk.sinusoidplayer~' />
         <seealso name='dk.sinusoids~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 85.0, 93.0, 1154.0, 743.0 ],
+        "rect": [ 111.0, 101.0, 1154.0, 743.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -23,7 +23,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -145,7 +145,7 @@
                                         }
                                     },
                                     "text": "https://air.unimi.it/retrieve/dfa8b992-e1b6-748b-e053-3a05fe0a3a96/SMC2015_Presti.pdf",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -173,7 +173,7 @@
                                         }
                                     },
                                     "text": "https://discourse.flucoma.org/t/optimizing-onset-detection-for-cymbals/2316/7",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -195,7 +195,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-12",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -401,7 +401,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -590,7 +590,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -864,7 +864,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -929,7 +929,7 @@
                                         }
                                     },
                                     "text": "https://learn.flucoma.org/reference/noveltyslice",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -957,7 +957,7 @@
                                         }
                                     },
                                     "text": "https://learn.flucoma.org/reference/onsetslice",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -985,7 +985,7 @@
                                         }
                                     },
                                     "text": "https://learn.flucoma.org/reference/ampslice",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -1411,7 +1411,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -1633,7 +1633,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1659,7 +1659,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1783,7 +1783,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -1944,7 +1944,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2128,7 +2128,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2653,15 +2653,96 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1154.0, 717.0 ],
+                        "rect": [ 111.0, 127.0, 1154.0, 717.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-13",
+                                    "maxclass": "live.scope~",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "bang" ],
+                                    "patching_rect": [ 1042.0, 412.59999999999997, 75.0, 29.600000000000023 ],
+                                    "range": [ -0.1, 1.1 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-11",
+                                    "maxclass": "live.scope~",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "bang" ],
+                                    "patching_rect": [ 940.0, 364.99999999999994, 75.0, 29.600000000000023 ],
+                                    "range": [ -0.1, 1.1 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "id": "obj-7",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 1067.0, 320.0, 69.0, 51.0 ],
+                                    "text": "adjust gate length"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-12",
+                                    "maxclass": "live.dial",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "float" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 1022.0, 317.0, 41.0, 48.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 100 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "live.dial[20]",
+                                            "parameter_mmax": 200.0,
+                                            "parameter_mmin": 100.0,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "length",
+                                            "parameter_type": 0,
+                                            "parameter_unitstyle": 5
+                                        }
+                                    },
+                                    "varname": "live.dial"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-10",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 1022.0, 378.0, 58.0, 22.0 ],
+                                    "text": "length $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-3",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "signal" ],
+                                    "patching_rect": [ 866.0, 416.4, 170.0, 22.0 ],
+                                    "text": "dk.triggerlength~ @length 100"
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-5",
@@ -2683,7 +2764,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2713,7 +2794,7 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 1,
+                                                            "minor": 2,
                                                             "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
@@ -3239,7 +3320,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3506,7 +3587,7 @@
                                     "numinlets": 10,
                                     "numoutlets": 10,
                                     "outlettype": [ "", "", "", "", "", "", "", "", "", "" ],
-                                    "patching_rect": [ 890.0, 364.0, 232.0, 102.0 ],
+                                    "patching_rect": [ 890.0, 454.79999999999995, 232.0, 102.0 ],
                                     "release_slope": -3e-15,
                                     "release_time": 19.291982342392842,
                                     "sustain": 0.169934640522875
@@ -3520,7 +3601,7 @@
                                     "numinlets": 11,
                                     "numoutlets": 3,
                                     "outlettype": [ "signal", "signal", "" ],
-                                    "patching_rect": [ 866.0, 485.0, 256.0, 22.0 ],
+                                    "patching_rect": [ 866.0, 573.1999999999999, 256.0, 22.0 ],
                                     "text": "live.adsr~"
                                 }
                             },
@@ -3531,7 +3612,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 899.0, 526.0, 223.0, 100.0 ],
+                                    "patching_rect": [ 899.0, 611.5999999999999, 223.0, 100.0 ],
                                     "range": [ -0.1, 1.1 ],
                                     "samples": 88200.0
                                 }
@@ -3539,15 +3620,15 @@
                             {
                                 "box": {
                                     "bubble": 1,
-                                    "bubblepoint": 0.12,
-                                    "bubbleside": 2,
+                                    "bubbleside": 3,
                                     "fontname": "Arial",
                                     "fontsize": 13.0,
                                     "id": "obj-69",
+                                    "linecount": 2,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 1052.0, 314.0, 70.0, 40.0 ],
+                                    "patching_rect": [ 801.0, 478.0, 62.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -3616,7 +3697,7 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 779.0, 567.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 779.0, 649.9999999999999, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -3626,7 +3707,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "signal" ],
-                                    "patching_rect": [ 779.0, 526.0, 106.0, 22.0 ],
+                                    "patching_rect": [ 779.0, 611.5999999999999, 106.0, 22.0 ],
                                     "text": "*~"
                                 }
                             },
@@ -3687,7 +3768,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3956,12 +4037,17 @@
                             {
                                 "box": {
                                     "background": 1,
+                                    "depthbuffer": 1,
+                                    "doublebuffer": 1,
+                                    "fsaa": 0,
                                     "id": "obj-117",
                                     "maxclass": "jit.pwindow",
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "jit_matrix", "" ],
                                     "patching_rect": [ 101.0, 455.0, 262.0, 194.0 ],
+                                    "pwinoutlettype": 0,
+                                    "stereo": 0,
                                     "sync": 1
                                 }
                             }
@@ -3969,8 +4055,21 @@
                         "lines": [
                             {
                                 "patchline": {
+                                    "destination": [ "obj-3", 0 ],
+                                    "midpoints": [ 1031.5, 408.2, 875.5, 408.2 ],
+                                    "source": [ "obj-10", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-117", 0 ],
                                     "source": [ "obj-118", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-10", 0 ],
+                                    "source": [ "obj-12", 0 ]
                                 }
                             },
                             {
@@ -4039,8 +4138,33 @@
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-13", 0 ],
+                                    "hidden": 1,
+                                    "midpoints": [ 875.5, 448.4, 1126.1575927734375, 448.4, 1126.1575927734375, 407.6498779296875, 1051.5, 407.6498779296875 ],
+                                    "order": 0,
+                                    "source": [ "obj-3", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-78", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-3", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-11", 0 ],
+                                    "midpoints": [ 1005.5, 355.85784912109375, 949.5, 355.85784912109375 ],
+                                    "order": 0,
+                                    "source": [ "obj-38", 2 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-3", 0 ],
                                     "midpoints": [ 1005.5, 355.9403076171875, 875.5, 355.9403076171875 ],
+                                    "order": 1,
                                     "source": [ "obj-38", 2 ]
                                 }
                             },
@@ -4233,13 +4357,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 85.0, 119.0, 1154.0, 717.0 ],
+                        "rect": [ 0.0, 26.0, 1154.0, 717.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -4334,7 +4458,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -5236,8 +5360,17 @@
             "obj-37::obj-41": [ "live.text[3]", "live.text", 0 ],
             "obj-37::obj-58": [ "live.dial", "sensitivity", 0 ],
             "obj-37::obj-59": [ "live.dial[1]", "lockout", 0 ],
+            "obj-37::obj-6::obj-2::obj-116": [ "live.button[2]", "live.button", 0 ],
+            "obj-37::obj-6::obj-2::obj-117": [ "Floor", "Floor", 0 ],
+            "obj-37::obj-6::obj-2::obj-118": [ "Lockout", "Lockout", 0 ],
+            "obj-37::obj-6::obj-2::obj-119": [ "Sensitivity", "Sensitivity", 0 ],
+            "obj-37::obj-6::obj-46::obj-30": [ "offthreshold", "offthreshold", 0 ],
+            "obj-37::obj-6::obj-46::obj-4": [ "onthreshold", "onthreshold", 0 ],
+            "obj-37::obj-6::obj-46::obj-43": [ "highpassfreq", "highpassfreq", 0 ],
+            "obj-37::obj-6::obj-46::obj-78": [ "envelope", "envelope", 0 ],
             "obj-37::obj-7::obj-43": [ "live.gain~[5]", "live.gain~[1]", 0 ],
             "obj-37::obj-81": [ "live.text[2]", "live.text", 0 ],
+            "obj-38::obj-12": [ "live.dial[20]", "length", 0 ],
             "obj-38::obj-121::obj-4::obj-14::obj-71": [ "notes[4]", "notes", 1 ],
             "obj-38::obj-121::obj-5": [ "umenu", "umenu", 0 ],
             "obj-38::obj-41::obj-43": [ "live.gain~[13]", "live.gain~[1]", 0 ],

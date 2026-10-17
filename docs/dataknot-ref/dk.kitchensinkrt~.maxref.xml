@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/loudness">https://learn.flucoma.org/reference/loudness</a><br/><a href="https://learn.flucoma.org/reference/spectralshape">https://learn.flucoma.org/reference/spectralshape</a><br/><a href="https://learn.flucoma.org/reference/melbands">https://learn.flucoma.org/reference/melbands</a><br/><a href="https://learn.flucoma.org/reference/mfcc">https://learn.flucoma.org/reference/mfcc</a><br/><a href="https://learn.flucoma.org/reference/knnclassifier">https://learn.flucoma.org/reference/knnclassifier</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptors as list
 </digest>
@@ -47,25 +49,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='fftsettings'
         type='list'
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -85,16 +90,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='512 128 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='512 128 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='history'
@@ -102,20 +106,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the history window for smoothing
+            <digest>The size of the history window for smoothing
 </digest>
-        <description>The size of the history window for smoothing.
+            <description>The size of the history window for smoothing.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='6'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='6'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='numframes'
@@ -123,20 +126,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>How many samples to analyze
+            <digest>How many samples to analyze
 </digest>
-        <description>How many samples to analyse.
+            <description>How many samples to analyse.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='256'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='256'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -144,32 +146,31 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Rate at which the frame is output (also sets the delay to make sure the window is analyzed)
+            <digest>Rate at which the frame is output (also sets the delay to make sure the window is analyzed)
 </digest>
-        <description>Rate at which the frame is output (also sets the delay to make sure the window is analyzed).
+            <description>Rate at which the frame is output (also sets the delay to make sure the window is analyzed).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorsrt~' />
         <seealso name='dk.kitchensink~' />
         <seealso name='dk.melbandsrt~' />
         <seealso name='dk.mfccrt~' />
         <seealso name='dk.sinesrt~' />
         <seealso name='dk.spectralshapert~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

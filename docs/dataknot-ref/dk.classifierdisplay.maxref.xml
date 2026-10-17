@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the classes used in the Sensory Percussion hardware have a look at their user guide here <a href="https://help.sunhou.se/v2/software-overview/hardware-panel/hardware-inputs/drum-training/">https://help.sunhou.se/v2/software-overview/hardware-panel/hardware-inputs/drum-training/</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Class to display
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Class thru
 </digest>
@@ -41,37 +43,39 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='defaultdisplay'
         type='symbol'
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the default display state
+            <digest>Sets the default display state
 </digest>
-        <description>Sets the default for the UI display<br /> 
+            <description>Sets the default for the UI display<br /> 
 Available options are <strong>spsnare</strong>, <strong>sptom</strong>, and <strong>spkick</strong>, but you can also input an arbitrary list of class names.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='spsnare'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='spsnare'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offcolor'
@@ -79,20 +83,19 @@ Available options are <strong>spsnare</strong>, <strong>sptom</strong>, and <str
         size='3'
         get='1' set='1'
         >
-        <digest>RGB values for the background color
+            <digest>RGB values for the background color
 </digest>
-        <description>RGB values for the background color as floats between 0. and 1.
+            <description>RGB values for the background color as floats between 0. and 1.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='0.647059 0.647059 0.647059'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='0.647059 0.647059 0.647059'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='oncolor'
@@ -100,20 +103,19 @@ Available options are <strong>spsnare</strong>, <strong>sptom</strong>, and <str
         size='3'
         get='1' set='1'
         >
-        <digest>RGB values for the flashing color
+            <digest>RGB values for the flashing color
 </digest>
-        <description>RGB values for the flashing color as floats between 0. and 1.
+            <description>RGB values for the flashing color as floats between 0. and 1.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='1. 0.709804 0.196078'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='1. 0.709804 0.196078'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='size'
@@ -121,32 +123,31 @@ Available options are <strong>spsnare</strong>, <strong>sptom</strong>, and <str
         size='1'
         get='1' set='1'
         >
-        <digest>Display size of UI
+            <digest>Display size of UI
 </digest>
-        <description>Display size of UI (small: 169, medium: 235, large: 350).
+            <description>Display size of UI (small: 169, medium: 235, large: 350, xl: 600).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='medium'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='medium'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.classcreate' />
         <seealso name='dk.classmatch' />
         <seealso name='dk.clustercreate' />
         <seealso name='dk.corpuslist' />
         <seealso name='dk.descriptordisplay' />
         <seealso name='dk.plotter' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

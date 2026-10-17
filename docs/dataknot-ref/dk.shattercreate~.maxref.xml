@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/nmffilter">https://learn.flucoma.org/reference/nmffilter</a><br/><a href="https://learn.flucoma.org/reference/nmfmatch">https://learn.flucoma.org/reference/nmfmatch</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio input
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output
 </digest>
@@ -41,68 +43,74 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the analyzed decomposition
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the analyzed decomposition
 </digest>
-        <description>Clears the analyzed decomposition.
+            <description>Clears the analyzed decomposition.
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print summary info to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print summary info to Max console
 </digest>
-        <description>Prints a summary of the analysis to the Max console.
+            <description>Prints a summary of the analysis to the Max console.
 </description>
-    </method>
-    <method name='seed'>
-        <arglist>
-        </arglist>
-        <digest>Enable recording for the internal NMF decomposition <o>buffer~</o>
+        </method>
+        <method name='seed'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable recording for the internal NMF decomposition <o>buffer~</o>
 </digest>
-        <description>Enable recording for the internal NMF decomposition <o>buffer~.</o>
+            <description>Enable recording for the internal NMF decomposition <o>buffer~.</o>
 </description>
-    </method>
-    <method name='write'>
-        <arglist>
-        </arglist>
-        <digest>Write decomposition to disk
+        </method>
+        <method name='write'>
+            <arglist>
+                
+            </arglist>
+            <digest>Write decomposition to disk
 </digest>
-        <description>Write a <strong>.json</strong> file with all the required information to dsk.
+            <description>Write a <strong>.json</strong> file with all the required information to dsk.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='components'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of components for the internal seeding
+            <digest>Amount of components for the internal seeding
 </digest>
-        <description>Amount of components for the internal seeding (not required when loading an analysis).
+            <description>Amount of components for the internal seeding (not required when loading an analysis).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -110,9 +118,9 @@
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -132,22 +140,21 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='512 64 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='512 64 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.crosstalk~' />
         <seealso name='dk.envelope~' />
@@ -164,6 +171,6 @@ windowssize 1000 also =&gt; fftsize 1024)
         <seealso name='dk.transientextract~' />
         <seealso name='dk.transientreplace~' />
         <seealso name='dk.ultrasound~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

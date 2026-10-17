@@ -3,14 +3,37 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 174.0, 1055.0, 570.0 ],
+        "rect": [ 134.0, 139.0, 1055.0, 570.0 ],
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-14",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 328.0, 345.0, 80.0, 22.0 ],
+                    "text": "prepend read"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-5",
+                    "items": [ "concat_accordion.json", ",", "concat_voice.json", ",", "concat_data.json" ],
+                    "maxclass": "umenu",
+                    "numinlets": 1,
+                    "numoutlets": 3,
+                    "outlettype": [ "int", "", "" ],
+                    "parameter_enable": 0,
+                    "patching_rect": [ 262.0, 303.0, 151.0, 22.0 ]
+                }
+            },
             {
                 "box": {
                     "id": "obj-1",
@@ -138,7 +161,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -262,17 +285,6 @@
             },
             {
                 "box": {
-                    "id": "obj-13",
-                    "maxclass": "message",
-                    "numinlets": 2,
-                    "numoutlets": 1,
-                    "outlettype": [ "" ],
-                    "patching_rect": [ 229.0, 303.0, 155.0, 22.0 ],
-                    "text": "read concat_accordion.json"
-                }
-            },
-            {
-                "box": {
                     "id": "obj-148",
                     "maxclass": "newobj",
                     "numinlets": 1,
@@ -285,7 +297,7 @@
             {
                 "box": {
                     "bgcolor": [ 0.09782765023003, 0.097827613875914, 0.09782762332443, 1.0 ],
-                    "buffername": "1703concat_buffer",
+                    "buffername": "4651concat_buffer",
                     "gridcolor": [ 0.349019607843137, 0.349019607843137, 0.349019607843137, 0.0 ],
                     "id": "obj-4",
                     "ignoreclick": 1,
@@ -323,7 +335,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 391.0, 294.0, 109.0, 40.0 ],
+                    "patching_rect": [ 423.0, 296.0, 109.0, 40.0 ],
                     "saved_attribute_attributes": {
                         "textcolor": {
                             "expression": "themecolor.theme_textcolor"
@@ -366,8 +378,8 @@
                     "id": "obj-21",
                     "maxclass": "newobj",
                     "numinlets": 2,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "int" ],
                     "patching_rect": [ 712.0, 260.0, 161.0, 22.0 ],
                     "text": "dk.filter @filter flatness < -30"
                 }
@@ -409,8 +421,8 @@
                     "linecount": 2,
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "clear" ],
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "clear", "" ],
                     "patching_rect": [ 712.0, 345.0, 190.0, 35.0 ],
                     "text": "dk.corpusmatch corpus_toypiano @filter time_centroid > 100"
                 }
@@ -505,7 +517,7 @@
                     "numoutlets": 3,
                     "outlettype": [ "", "", "int" ],
                     "parameter_enable": 0,
-                    "patching_rect": [ 504.0, 304.0, 20.0, 20.0 ],
+                    "patching_rect": [ 536.0, 306.0, 20.0, 20.0 ],
                     "rounded": 60.0,
                     "saved_attribute_attributes": {
                         "bgcolor": {
@@ -541,8 +553,8 @@
             {
                 "patchline": {
                     "destination": [ "obj-8", 0 ],
-                    "midpoints": [ 238.5, 334.5713735656441, 178.5, 334.5713735656441 ],
-                    "source": [ "obj-13", 0 ]
+                    "midpoints": [ 337.5, 377.0, 154.06109619140625, 377.0, 154.06109619140625, 335.0, 178.5, 335.0 ],
+                    "source": [ "obj-14", 0 ]
                 }
             },
             {
@@ -610,6 +622,12 @@
             },
             {
                 "patchline": {
+                    "destination": [ "obj-14", 0 ],
+                    "source": [ "obj-5", 1 ]
+                }
+            },
+            {
+                "patchline": {
                     "destination": [ "obj-16", 1 ],
                     "source": [ "obj-55", 1 ]
                 }
@@ -673,6 +691,14 @@
             "obj-44": [ "live.gain~[10]", "live.gain~", 0 ],
             "obj-55": [ "live.gain~[14]", "live.gain~", 0 ],
             "obj-97::obj-43": [ "live.gain~[1]", "live.gain~[1]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "inherited_shortname": 1
         },
         "autosave": 0,

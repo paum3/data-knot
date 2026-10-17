@@ -9,16 +9,17 @@
     <discussion>This can be tricky to visualize and set correctly, but allows for powerful mapping without being subject to noisy descriptors.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor in
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptor output if conditions are met
 </digest>
@@ -53,25 +55,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='filter'
         type=''
         size='1'
         get='1' set='1'
         >
-        <digest>Messages related to descriptor Schmitt filtering
+            <digest>Messages related to descriptor Schmitt filtering
 </digest>
-        <description>Messages related to descriptor Schmitt filtering.
+            <description>Messages related to descriptor Schmitt filtering.
 After sending the <m>filter</m> message you send a series of additional arguments that determine what descriptor is being Schmitt filtered, and what the thresholds for that Schmitt filter are, as well as further filtering strands combined with conditionals.
 The available descriptors that can be used for filtering are:
 <strong>loudness</strong> = loudness in <strong>dB</strong>
@@ -89,22 +94,21 @@ You can join multiple queries using:
 Therefore a complete message would look as follows:
 &#39;filter loudness -30 -15&#39; or &#39;filter centroid 50 90&#39; or &#39;filter loudness -25 -15 and centroid 40 70&#39;
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.descriptors~' />
         <seealso name='dk.descriptorsrt~' />
@@ -113,6 +117,6 @@ Therefore a complete message would look as follows:
         <seealso name='dk.filter' />
         <seealso name='dk.gridscale' />
         <seealso name='dk.quantizepitch' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>This can be used to process MSP signals or actual CV/triggers/gates from modular hardware. This can be accomplished with any DC-coupled audio interface or with specialist hardware like Expert-Sleepers interfaces<br/><a href="http://expert-sleepers.co.uk">http://expert-sleepers.co.uk</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Trigger/gate and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Trigger/gate output
 </digest>
@@ -47,36 +49,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='attack'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Attack time of signal
+            <digest>Attack time of signal
 </digest>
-        <description>Attack time of signal (in ms).
+            <description>Attack time of signal (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='25'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='25'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='chans'
@@ -84,20 +88,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the number of output channels in the multichannel output
+            <digest>Sets the number of output channels in the multichannel output
 </digest>
-        <description>Sets the number of output channels in the multichannel output.
+            <description>Sets the number of output channels in the multichannel output.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='8'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='8'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='direction'
@@ -105,20 +108,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Direction of step direction
+            <digest>Direction of step direction
 </digest>
-        <description>Direction of step direction (forward, reverse, random).
+            <description>Direction of step direction (forward, reverse, random).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='forward'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='forward'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lockout'
@@ -126,20 +128,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Time before an onset can be triggered again
+            <digest>Time before an onset can be triggered again
 </digest>
-        <description>Time before an onset can be triggered again (in ms).
+            <description>Time before an onset can be triggered again (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='manual'
@@ -147,20 +148,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Disables internal onset detection
+            <digest>Disables internal onset detection
 </digest>
-        <description>Disables internal onset detection (0 or 1).
+            <description>Disables internal onset detection (0 or 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offset'
@@ -168,20 +168,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Offset of signal
+            <digest>Offset of signal
 </digest>
-        <description>Offset of signal (in %).
+            <description>Offset of signal (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ramp'
@@ -189,20 +188,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of fade time when changing to different output channels
+            <digest>Amount of fade time when changing to different output channels
 </digest>
-        <description>Amount of fade time when changing to different output channels (in ms).
+            <description>Amount of fade time when changing to different output channels (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='release'
@@ -210,20 +208,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Release time of signal
+            <digest>Release time of signal
 </digest>
-        <description>Release time of signal (in ms).
+            <description>Release time of signal (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -231,20 +228,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale of signal
+            <digest>Scale of signal
 </digest>
-        <description>Scale of signal (in %).
+            <description>Scale of signal (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scattermode'
@@ -252,20 +248,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Determines how scatter steps happen
+            <digest>Determines how scatter steps happen
 </digest>
-        <description>Determines how scatter steps happen (threshold or direction).
+            <description>Determines how scatter steps happen (threshold or direction).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='threshold'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='threshold'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sensitivity'
@@ -273,20 +268,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the sensitivity of the thresholding for the gate output
+            <digest>Sets the sensitivity of the thresholding for the gate output
 </digest>
-        <description>Sets the sensitivity of the thresholding for the gate output (in %).
+            <description>Sets the sensitivity of the thresholding for the gate output (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='75'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='75'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sequence'
@@ -294,20 +288,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Optional sequence that the scatter will step through
+            <digest>Optional sequence that the scatter will step through
 </digest>
-        <description>Optional sequence that the scatter will step through.
+            <description>Optional sequence that the scatter will step through.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='slew'
@@ -315,26 +308,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Smoothing applied to input signal
+            <digest>Smoothing applied to input signal
 </digest>
-        <description>Smoothing applied to input signal (in ms).
+            <description>Smoothing applied to input signal (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='10'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='10'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.cvcontrollers~' />
         <seealso name='dk.cvcross~' />
         <seealso name='dk.cvgate~' />
@@ -346,6 +338,6 @@
         <seealso name='dk.triggerdelay~' />
         <seealso name='dk.triggerlength~' />
         <seealso name='dk.triggershape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

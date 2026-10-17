@@ -7690,7 +7690,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "list", "list" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 364.5999999999999, 294.5211181640625, 34.0, 82.0 ],
+                                    "patching_rect": [ 364.5999999999999, 294.5211181640625, 32.0, 80.0 ],
                                     "rows": 5
                                 }
                             },
@@ -8075,7 +8075,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "dsp.gen",
-                        "rect": [ 293.0, 191.0, 803.0, 714.0 ],
+                        "rect": [ 400.0, 467.0, 617.0, 480.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -8084,7 +8084,7 @@
                                     "numinlets": 0,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 535.0, 66.0, 28.0, 22.0 ],
+                                    "patching_rect": [ 548.0, 31.0, 28.0, 22.0 ],
                                     "text": "in 2"
                                 }
                             },
@@ -8095,7 +8095,7 @@
                                     "numinlets": 0,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 217.0, 66.0, 275.0, 22.0 ],
+                                    "patching_rect": [ 189.0, 31.0, 275.0, 22.0 ],
                                     "text": "param probability @min 0 @max 100 @default 50"
                                 }
                             },
@@ -8105,7 +8105,7 @@
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 35.0, 637.0, 35.0, 22.0 ],
+                                    "patching_rect": [ 30.0, 420.0, 35.0, 22.0 ],
                                     "text": "out 1"
                                 }
                             },
@@ -8116,13 +8116,13 @@
                                     "numinlets": 0,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 35.0, 66.0, 28.0, 22.0 ],
+                                    "patching_rect": [ 30.0, 31.0, 28.0, 22.0 ],
                                     "text": "in 1"
                                 }
                             },
                             {
                                 "box": {
-                                    "code": "History gate_open(0);\r\n\r\nimp = in1;\r\nprob = in2;\r\n\r\nrandom = scale(noise(), -1, 1, 0, 100);\r\n\r\n// Did we get an impulse?\r\nif (imp != 0) {\r\n\t// Is the gate already open, or is it closed?\r\n\tif (gate_open) {\r\n\t\tgate_open = 0;\r\n\t} else {\r\n\t\t// Is the probability less than the randomly generated value?\r\n\t\tif (prob > random) {\r\n\t\t\tif (in3 == 1) {\r\n\t\t\tgate_open = 1;\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n\t\t\r\n}\r\n\r\nout1 = gate_open;",
+                                    "code": "History gate_open(0);\n\nimp = in1;\nprob = in2;\n\nrandom = scale(noise(), -1, 1, 0, 100);\n\n// Did we get an impulse?\nif (imp != 0) {\n\t// Is the probability less than the randomly generated value?\n\tif ((prob > random) && (in3 ==1)) {\n\t\tgate_open = 1;\n        } else {\n          gate_open = 0;\n\t}\t\n}\n\nout1 = gate_open;",
                                     "fontface": 0,
                                     "fontname": "<Monospaced>",
                                     "fontsize": 12.0,
@@ -8131,7 +8131,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 35.0, 120.0, 643.0, 476.0 ]
+                                    "patching_rect": [ 30.0, 82.0, 537.0, 314.0 ]
                                 }
                             }
                         ],

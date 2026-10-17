@@ -3,7 +3,7 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
@@ -365,8 +365,8 @@
                     "id": "obj-104",
                     "maxclass": "newobj",
                     "numinlets": 1,
-                    "numoutlets": 3,
-                    "outlettype": [ "", "", "clear" ],
+                    "numoutlets": 4,
+                    "outlettype": [ "", "", "clear", "" ],
                     "patching_rect": [ 220.0, 263.0, 176.0, 22.0 ],
                     "text": "dk.corpusmatch"
                 }
@@ -444,17 +444,8 @@
         "lines": [
             {
                 "patchline": {
-                    "destination": [ "obj-102", 0 ],
-                    "midpoints": [ 632.5, 557.772807790728, 617.5, 557.772807790728, 617.5, 295.772807790728, 386.5, 295.772807790728 ],
-                    "order": 1,
-                    "source": [ "obj-1", 0 ]
-                }
-            },
-            {
-                "patchline": {
                     "destination": [ "obj-98", 0 ],
                     "midpoints": [ 632.5, 557.0185243943607, 206.0, 557.0185243943607, 206.0, 301.772807790728, 229.5, 301.772807790728 ],
-                    "order": 0,
                     "source": [ "obj-1", 0 ]
                 }
             },
@@ -477,7 +468,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-1", 0 ],
-                    "midpoints": [ 308.0, 294.9676022093063, 632.5, 294.9676022093063 ],
+                    "midpoints": [ 281.8333333333333, 294.9676022093063, 632.5, 294.9676022093063 ],
                     "order": 1,
                     "source": [ "obj-104", 1 ]
                 }
@@ -614,6 +605,14 @@
             "obj-59": [ "live.dial[1]", "lockout", 0 ],
             "obj-8": [ "live.dial[3]", "threshold", 0 ],
             "obj-97::obj-43": [ "live.gain~[1]", "live.gain~[1]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "inherited_shortname": 1
         },
         "autosave": 0,

@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at this article:<br/><a href="https://learn.flucoma.org/reference/kmeans">https://learn.flucoma.org/reference/kmeans</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Buffer and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Dict out for visualization
 </digest>
@@ -53,110 +55,120 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the analyzed data
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the analyzed data
 </digest>
-        <description>Clears the analyzed data.
+            <description>Clears the analyzed data.
 </description>
-    </method>
-    <method name='clearseed'>
-        <arglist>
-        </arglist>
-        <digest>Clears the seed examples
+        </method>
+        <method name='clearseed'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the seed examples
 </digest>
-        <description>Clears the seed examples.
+            <description>Clears the seed examples.
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print dataset contents to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print dataset contents to Max console
 </digest>
-        <description>Prints a summary of the descriptors in the dataset to the Max console.
+            <description>Prints a summary of the descriptors in the dataset to the Max console.
 </description>
-    </method>
-    <method name='resetseed'>
-        <arglist>
-        </arglist>
-        <digest>Resets the seed examples
+        </method>
+        <method name='resetseed'>
+            <arglist>
+                
+            </arglist>
+            <digest>Resets the seed examples
 </digest>
-        <description>Resets the seed examples.
+            <description>Resets the seed examples.
 </description>
-    </method>
-    <method name='seed'>
-        <arglist>
-        </arglist>
-        <digest>Enable cluster seeding
+        </method>
+        <method name='seed'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable cluster seeding
 </digest>
-        <description>Enables the seeding of clusters instead of specifying an amount of cluster.
+            <description>Enables the seeding of clusters instead of specifying an amount of cluster.
 </description>
-    </method>
-    <method name='train'>
-        <arglist>
-        </arglist>
-        <digest>Enable cluster training
+        </method>
+        <method name='train'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable cluster training
 </digest>
-        <description>Enables the training mode for the internal clustering.
+            <description>Enables the training mode for the internal clustering.
 </description>
-    </method>
-    <method name='trainmlp'>
-        <arglist>
-        </arglist>
-        <digest>Sets the training state of the neural network
+        </method>
+        <method name='trainmlp'>
+            <arglist>
+                
+            </arglist>
+            <digest>Sets the training state of the neural network
 </digest>
-        <description>Sets the training state of the neural network. A &#39;1&#39; will begin training the network, and a &#39;0&#39; will complete the training.
+            <description>Sets the training state of the neural network. A &#39;1&#39; will begin training the network, and a &#39;0&#39; will complete the training.
 </description>
-    </method>
-    <method name='write'>
-        <arglist>
-        </arglist>
-        <digest>Write training to disk
+        </method>
+        <method name='write'>
+            <arglist>
+                
+            </arglist>
+            <digest>Write training to disk
 </digest>
-        <description>Write a <strong>.json</strong> file with all the descriptors and cluster labels to disk.
+            <description>Write a <strong>.json</strong> file with all the descriptors and cluster labels to disk.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='clusters'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of clusters to create
+            <digest>Amount of clusters to create
 </digest>
-        <description>The amount of clusters to find in the current training data.
+            <description>The amount of clusters to find in the current training data.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.classcreate' />
         <seealso name='dk.classmatch' />
         <seealso name='dk.mfcc~' />
         <seealso name='dk.mfccframe' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

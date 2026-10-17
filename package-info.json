@@ -1,7 +1,7 @@
 {
 	"name" : "Data Knot",
 	"displayname" : "Data Knot",
-	"version" : "1.0.3",
+	"version" : "1.0.4",
 	"author" : "Rodrigo Constanzo",
 	"authors" : [  ],
 	"description" : "Data Knot is a set of machine learning tools that are optimized for low latency and real-time performance. The tools can be used with any type of audio input, including optimizations for Sensory Percussion sensors and ordinary drum triggers.",

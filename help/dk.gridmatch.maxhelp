@@ -3,16 +3,556 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 128.0, 93.0, 1142.0, 815.0 ],
+        "rect": [ 122.0, 101.0, 1142.0, 815.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-8",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 0,
+                    "patcher": {
+                        "fileversion": 1,
+                        "appversion": {
+                            "major": 9,
+                            "minor": 2,
+                            "revision": 0,
+                            "architecture": "x64",
+                            "modernui": 1
+                        },
+                        "classnamespace": "box",
+                        "rect": [ 0.0, 26.0, 1142.0, 789.0 ],
+                        "showontab": 1,
+                        "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-1",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 10.0, 66.0, 515.0, 47.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "The dimensionality reduction inside dk.gridmatch uses Uniform Manifold Approximation and Projection (UMAP), which has some parameters that allow you to control the distribution of points in the 2d space."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "filename": "helpname.js",
+                                    "id": "obj-192",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "dk.gridmatch" ],
+                                    "maxclass": "jsui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 278.3600158691406, 57.599853515625 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-14",
+                                    "linecount": 5,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 123.0, 659.0, 506.0, 79.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "*Although the projection always remains a \"grid\" here, these parameters control the distribution of the points in the 2d space before it is grid-ified, therefore impacting how the samples are distributed in the space.\n\nIf you want to tweak further have a look at this article:"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-22",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 254.0, 249.0, 72.52890014648438, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "reload corups"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bgcolor": [ 0.301961, 0.301961, 0.301961, 1.0 ],
+                                    "bgcolor2": [ 0.301961, 0.301961, 0.301961, 1.0 ],
+                                    "bgfillcolor_angle": 270.0,
+                                    "bgfillcolor_autogradient": 0.0,
+                                    "bgfillcolor_color": [ 0.2, 0.2, 0.2, 0.0 ],
+                                    "bgfillcolor_color1": [ 0.301961, 0.301961, 0.301961, 1.0 ],
+                                    "bgfillcolor_color2": [ 0.2, 0.2, 0.2, 1.0 ],
+                                    "bgfillcolor_proportion": 0.5,
+                                    "bgfillcolor_type": "color",
+                                    "gradient": 1,
+                                    "id": "obj-59",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 123.0, 733.0, 228.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.live_lcd_control_fg_alt"
+                                        }
+                                    },
+                                    "text": "https://learn.flucoma.org/reference/umap/",
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-20",
+                                    "maxclass": "number",
+                                    "maximum": 99,
+                                    "minimum": 3,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 483.0, 215.0, 50.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 10 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 1,
+                                            "parameter_longname": "number[3]",
+                                            "parameter_mmax": 99.0,
+                                            "parameter_mmin": 3.0,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "number[1]",
+                                            "parameter_type": 3
+                                        }
+                                    },
+                                    "varname": "number[1]"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 483.0, 258.0, 101.0, 22.0 ],
+                                    "text": "numneighbors $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "format": 6,
+                                    "id": "obj-13",
+                                    "maxclass": "flonum",
+                                    "maximum": 1.0,
+                                    "minimum": 0.0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 418.0, 215.0, 50.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 0.5 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_invisible": 1,
+                                            "parameter_longname": "number[4]",
+                                            "parameter_mmax": 1.0,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "number",
+                                            "parameter_type": 3
+                                        }
+                                    },
+                                    "varname": "number"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-8",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 418.0, 258.0, 63.0, 22.0 ],
+                                    "text": "mindist $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-7",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 542.0, 206.0, 96.0, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "adjust parameters*"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-38",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.plotter.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 237.0, 352.0, 235.0, 235.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-191",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 110.0, 258.0, 132.0, 22.0 ],
+                                    "text": "read corpus_voice.json"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-189",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "clear", "" ],
+                                    "patching_rect": [ 110.0, 305.0, 273.0, 22.0 ],
+                                    "text": "dk.gridmatch"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-137",
+                                    "local": 1,
+                                    "maxclass": "ezdac~",
+                                    "numinlets": 2,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 110.0, 406.0, 45.0, 45.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-50",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "signal", "signal" ],
+                                    "patching_rect": [ 110.0, 352.0, 100.0, 22.0 ],
+                                    "text": "dk.corpusplayer~"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-2",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 483.0, 449.0, 78.0, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "navigate UI"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "bubbleside": 2,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-9",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 110.0, 212.0, 133.0, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "load analyzed corpus"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "angle": 270.0,
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
+                                    "id": "obj-16",
+                                    "maxclass": "panel",
+                                    "mode": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 116.0, 653.0, 516.0, 104.0 ],
+                                    "proportion": 0.5,
+                                    "saved_attribute_attributes": {
+                                        "bgfillcolor": {
+                                            "expression": "themecolor.theme_accentcolor"
+                                        }
+                                    }
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bgcolor": [ 0.376470588235294, 0.384313725490196, 0.4, 1.0 ],
+                                    "bgcolor2": [ 0.376470588235294, 0.384313725490196, 0.4, 1.0 ],
+                                    "bgfillcolor_angle": 270.0,
+                                    "bgfillcolor_autogradient": 0.0,
+                                    "bgfillcolor_color": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
+                                    "bgfillcolor_color1": [ 0.376470588235294, 0.384313725490196, 0.4, 1.0 ],
+                                    "bgfillcolor_color2": [ 0.290196078431373, 0.309803921568627, 0.301960784313725, 1.0 ],
+                                    "bgfillcolor_proportion": 0.39,
+                                    "bgfillcolor_type": "color",
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "gradient": 1,
+                                    "hidden": 1,
+                                    "id": "obj-43",
+                                    "linecount": 2,
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 488.0, 718.0, 139.0, 38.0 ],
+                                    "saved_attribute_attributes": {
+                                        "bgfillcolor": {
+                                            "expression": "themecolor.theme_accentcolor"
+                                        }
+                                    },
+                                    "text": ";\rmax launchbrowser $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-3",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 517.0, 424.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "4",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-23",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 331.0, 259.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "3",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-5",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 166.0, 184.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "1",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-10",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 645.0, 216.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "2",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            }
+                        ],
+                        "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-8", 0 ],
+                                    "source": [ "obj-13", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-189", 0 ],
+                                    "midpoints": [ 492.5, 291.9330357053571, 119.5, 291.9330357053571 ],
+                                    "source": [ "obj-15", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-38", 0 ],
+                                    "midpoints": [ 204.16666666666669, 339.5, 246.5, 339.5 ],
+                                    "source": [ "obj-189", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-50", 0 ],
+                                    "source": [ "obj-189", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-189", 0 ],
+                                    "source": [ "obj-191", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-15", 0 ],
+                                    "source": [ "obj-20", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-50", 0 ],
+                                    "midpoints": [ 246.5, 596.8808384736024, 94.25, 596.8808384736024, 94.25, 344.88083847360235, 119.5, 344.88083847360235 ],
+                                    "source": [ "obj-38", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-137", 1 ],
+                                    "order": 0,
+                                    "source": [ "obj-50", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-137", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-50", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-43", 0 ],
+                                    "hidden": 1,
+                                    "source": [ "obj-59", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-189", 0 ],
+                                    "midpoints": [ 427.5, 291.9330357053571, 119.5, 291.9330357053571 ],
+                                    "source": [ "obj-8", 0 ]
+                                }
+                            }
+                        ],
+                        "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
+                    },
+                    "patching_rect": [ 38.0, 534.0, 53.0, 22.0 ],
+                    "text": "p UMAP"
+                }
+            },
             {
                 "box": {
                     "id": "obj-7",
@@ -23,7 +563,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -45,7 +585,6 @@
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "patching_rect": [ 67.0, 622.0, 157.0, 54.0 ],
-                                    "presentation_linecount": 3,
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -159,7 +698,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -533,14 +1072,6 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 117.5, 458.8982375508539, 242.5, 458.8982375508539 ],
-                                    "order": 2,
-                                    "source": [ "obj-189", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-50", 0 ],
                                     "order": 0,
                                     "source": [ "obj-189", 0 ]
@@ -604,7 +1135,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -640,7 +1171,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -709,7 +1240,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -965,7 +1496,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -1297,16 +1828,7 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 53.5, 434.80864871369727, 168.5, 434.80864871369727 ],
-                                    "order": 1,
-                                    "source": [ "obj-189", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "order": 0,
                                     "source": [ "obj-189", 0 ]
                                 }
                             },
@@ -1416,29 +1938,66 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1142.0, 789.0 ],
+                        "rect": [ 122.0, 127.0, 1142.0, 789.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
                                 "box": {
+                                    "id": "obj-12",
+                                    "maxclass": "number",
+                                    "minimum": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 440.0, 200.0, 50.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-11",
+                                    "maxclass": "number",
+                                    "maximum": 1,
+                                    "minimum": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 378.0, 200.0, 50.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-4",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 440.0, 243.0, 58.0, 22.0 ],
+                                    "presentation_linecount": 2,
+                                    "text": "extent $1"
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "obj-1",
-                                    "linecount": 3,
+                                    "linecount": 2,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 66.0, 515.0, 47.0 ],
+                                    "patching_rect": [ 10.0, 66.0, 515.0, 33.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "The dimensionality reduction inside dk.gridmatch uses Uniform Manifold Approximation and Projection (UMAP), which has some parameters that allow you to control the distribution of points in the 2d space."
+                                    "text": "The grid-ification has a few parameters that explose how the space is distributed. This lefts you redefine how the grid is laid out if useful."
                                 }
                             },
                             {
@@ -1465,13 +2024,13 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 123.0, 659.0, 506.0, 79.0 ],
+                                    "patching_rect": [ 123.0, 644.0, 506.0, 79.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "*Although the projection always remains a \"grid\" here, these parameters control the distribution of the points in the 2d space before it is grid-ified, therefore impacting how the samples are distributed in the space.\n\nIf you want to tweak further have a look at this article:"
+                                    "text": "*The axis parameter may not make obvious changes unless you adjust the extent first as it reorients how extent operates. Oversampling also collapses even distribution of the grid, but still quantizes the results to a finer than default grid.\n\nIf you want to tweak further have a look at this article:"
                                 }
                             },
                             {
@@ -1484,7 +2043,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 254.0, 249.0, 72.52890014648438, 40.0 ],
+                                    "patching_rect": [ 254.0, 234.0, 72.52890014648438, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1510,35 +2069,34 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 123.0, 733.0, 228.0, 22.0 ],
+                                    "patching_rect": [ 123.0, 718.0, 218.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.live_lcd_control_fg_alt"
                                         }
                                     },
-                                    "text": "https://learn.flucoma.org/reference/umap/",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "text": "https://learn.flucoma.org/reference/grid/",
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
                                 "box": {
                                     "id": "obj-20",
                                     "maxclass": "number",
-                                    "maximum": 99,
-                                    "minimum": 3,
+                                    "minimum": 1,
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "bang" ],
                                     "parameter_enable": 1,
-                                    "patching_rect": [ 483.0, 215.0, 50.0, 22.0 ],
+                                    "patching_rect": [ 513.0, 200.0, 50.0, 22.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
-                                            "parameter_initial": [ 10 ],
+                                            "parameter_initial": [ 1 ],
                                             "parameter_initial_enable": 1,
                                             "parameter_invisible": 1,
                                             "parameter_longname": "number[1]",
                                             "parameter_mmax": 99.0,
-                                            "parameter_mmin": 3.0,
+                                            "parameter_mmin": 1.0,
                                             "parameter_modmode": 0,
                                             "parameter_shortname": "number[1]",
                                             "parameter_type": 3
@@ -1554,35 +2112,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 483.0, 258.0, 101.0, 22.0 ],
-                                    "text": "numneighbors $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "format": 6,
-                                    "id": "obj-13",
-                                    "maxclass": "flonum",
-                                    "maximum": 1.0,
-                                    "minimum": 0.0,
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "bang" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 418.0, 215.0, 50.0, 22.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ 0.5 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_invisible": 1,
-                                            "parameter_longname": "number",
-                                            "parameter_mmax": 1.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "number",
-                                            "parameter_type": 3
-                                        }
-                                    },
-                                    "varname": "number"
+                                    "patching_rect": [ 513.0, 243.0, 87.0, 22.0 ],
+                                    "text": "oversample $1"
                                 }
                             },
                             {
@@ -1592,8 +2123,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 418.0, 258.0, 63.0, 22.0 ],
-                                    "text": "mindist $1"
+                                    "patching_rect": [ 378.0, 243.0, 47.0, 22.0 ],
+                                    "text": "axis $1"
                                 }
                             },
                             {
@@ -1606,7 +2137,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 542.0, 206.0, 96.0, 40.0 ],
+                                    "patching_rect": [ 572.0, 191.0, 96.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1631,7 +2162,7 @@
                                     "numoutlets": 2,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 237.0, 352.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 237.0, 337.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -1642,7 +2173,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 110.0, 258.0, 132.0, 22.0 ],
+                                    "patching_rect": [ 110.0, 243.0, 132.0, 22.0 ],
                                     "text": "read corpus_voice.json"
                                 }
                             },
@@ -1653,7 +2184,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "clear", "" ],
-                                    "patching_rect": [ 110.0, 305.0, 273.0, 22.0 ],
+                                    "patching_rect": [ 110.0, 290.0, 273.0, 22.0 ],
                                     "text": "dk.gridmatch"
                                 }
                             },
@@ -1664,7 +2195,7 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 110.0, 406.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 110.0, 391.0, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -1674,7 +2205,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 2,
                                     "outlettype": [ "signal", "signal" ],
-                                    "patching_rect": [ 110.0, 352.0, 100.0, 22.0 ],
+                                    "patching_rect": [ 110.0, 337.0, 100.0, 22.0 ],
                                     "text": "dk.corpusplayer~"
                                 }
                             },
@@ -1688,7 +2219,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 483.0, 449.0, 78.0, 40.0 ],
+                                    "patching_rect": [ 483.0, 434.0, 78.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1707,7 +2238,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 110.0, 212.0, 133.0, 40.0 ],
+                                    "patching_rect": [ 110.0, 197.0, 133.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1719,13 +2250,13 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-16",
                                     "maxclass": "panel",
                                     "mode": 0,
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 116.0, 653.0, 516.0, 104.0 ],
+                                    "patching_rect": [ 116.0, 638.0, 516.0, 104.0 ],
                                     "proportion": 0.5,
                                     "saved_attribute_attributes": {
                                         "bgfillcolor": {
@@ -1740,7 +2271,7 @@
                                     "bgcolor2": [ 0.376470588235294, 0.384313725490196, 0.4, 1.0 ],
                                     "bgfillcolor_angle": 270.0,
                                     "bgfillcolor_autogradient": 0.0,
-                                    "bgfillcolor_color": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgfillcolor_color": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "bgfillcolor_color1": [ 0.376470588235294, 0.384313725490196, 0.4, 1.0 ],
                                     "bgfillcolor_color2": [ 0.290196078431373, 0.309803921568627, 0.301960784313725, 1.0 ],
                                     "bgfillcolor_proportion": 0.39,
@@ -1755,7 +2286,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 488.0, 718.0, 139.0, 38.0 ],
+                                    "patching_rect": [ 488.0, 703.0, 139.0, 38.0 ],
                                     "saved_attribute_attributes": {
                                         "bgfillcolor": {
                                             "expression": "themecolor.theme_accentcolor"
@@ -1778,7 +2309,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 517.0, 424.0, 20.0, 20.0 ],
+                                    "patching_rect": [ 517.0, 409.0, 20.0, 20.0 ],
                                     "rounded": 60.0,
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
@@ -1803,7 +2334,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 331.0, 259.0, 20.0, 20.0 ],
+                                    "patching_rect": [ 331.0, 244.0, 20.0, 20.0 ],
                                     "rounded": 60.0,
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
@@ -1828,7 +2359,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 166.0, 184.0, 20.0, 20.0 ],
+                                    "patching_rect": [ 166.0, 169.0, 20.0, 20.0 ],
                                     "rounded": 60.0,
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
@@ -1853,7 +2384,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 645.0, 216.0, 20.0, 20.0 ],
+                                    "patching_rect": [ 675.0, 201.0, 20.0, 20.0 ],
                                     "rounded": 60.0,
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
@@ -1869,35 +2400,32 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-8", 0 ],
-                                    "source": [ "obj-13", 0 ]
+                                    "source": [ "obj-11", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-4", 0 ],
+                                    "source": [ "obj-12", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-189", 0 ],
-                                    "midpoints": [ 492.5, 291.9330357053571, 119.5, 291.9330357053571 ],
+                                    "midpoints": [ 522.5, 276.9330357053571, 119.5, 276.9330357053571 ],
                                     "source": [ "obj-15", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 204.16666666666669, 339.5, 246.5, 339.5 ],
+                                    "midpoints": [ 204.16666666666669, 324.5, 246.5, 324.5 ],
                                     "source": [ "obj-189", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 119.5, 338.8982375508539, 246.5, 338.8982375508539 ],
-                                    "order": 1,
-                                    "source": [ "obj-189", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "order": 0,
                                     "source": [ "obj-189", 0 ]
                                 }
                             },
@@ -1916,8 +2444,15 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "midpoints": [ 246.5, 596.8808384736024, 94.25, 596.8808384736024, 94.25, 344.88083847360235, 119.5, 344.88083847360235 ],
+                                    "midpoints": [ 246.5, 581.8808384736024, 94.25, 581.8808384736024, 94.25, 329.88083847360235, 119.5, 329.88083847360235 ],
                                     "source": [ "obj-38", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-189", 0 ],
+                                    "midpoints": [ 449.5, 277.5, 119.5, 277.5 ],
+                                    "source": [ "obj-4", 0 ]
                                 }
                             },
                             {
@@ -1944,15 +2479,15 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-189", 0 ],
-                                    "midpoints": [ 427.5, 291.9330357053571, 119.5, 291.9330357053571 ],
+                                    "midpoints": [ 387.5, 276.9330357053571, 119.5, 276.9330357053571 ],
                                     "source": [ "obj-8", 0 ]
                                 }
                             }
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 511.0, 53.0, 22.0 ],
-                    "text": "p UMAP"
+                    "patching_rect": [ 38.0, 496.0, 90.0, 22.0 ],
+                    "text": "p oversampling"
                 }
             },
             {
@@ -1965,7 +2500,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1991,7 +2526,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -2113,7 +2648,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -2375,7 +2910,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-43",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2755,7 +3290,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-26",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2773,7 +3308,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-23",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -2944,14 +3479,6 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 53.75, 419.80864871369727, 160.5, 419.80864871369727 ],
-                                    "order": 1,
-                                    "source": [ "obj-189", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-5", 0 ],
                                     "midpoints": [ 307.75, 420.3086487136973, 411.75, 420.3086487136973 ],
                                     "source": [ "obj-189", 3 ]
@@ -2960,7 +3487,6 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-50", 0 ],
-                                    "order": 0,
                                     "source": [ "obj-189", 0 ]
                                 }
                             },
@@ -3047,7 +3573,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3434,7 +3960,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3524,7 +4050,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -3869,7 +4395,7 @@
                             },
                             {
                                 "box": {
-                                    "bgcolor": [ 0.09782765023003, 0.097827613875914, 0.09782762332443, 1.0 ],
+                                    "bgcolor": [ 0.0978276502300302, 0.09782761387591415, 0.09782762332442987, 1.0 ],
                                     "buffername": "chinaCymbal",
                                     "gridcolor": [ 0.325, 0.325, 0.325, 1.0 ],
                                     "id": "obj-52",
@@ -3879,7 +4405,7 @@
                                     "numoutlets": 6,
                                     "outlettype": [ "float", "float", "float", "float", "list", "" ],
                                     "patching_rect": [ 707.5, 605.0366791414144, 399.0, 101.17809458428314 ],
-                                    "reflectioncolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ],
+                                    "reflectioncolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ],
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
                                             "expression": "themecolor.live_contrast_frame"
@@ -3896,7 +4422,7 @@
                                     },
                                     "selectioncolor": [ 0.349019607843137, 0.349019607843137, 0.349019607843137, 0.0 ],
                                     "vticks": 0,
-                                    "waveformcolor": [ 1.0, 0.725490196078431, 0.003921568627451, 1.0 ]
+                                    "waveformcolor": [ 1.0, 0.6784313725490196, 0.33725490196078434, 1.0 ]
                                 }
                             },
                             {
@@ -3986,7 +4512,7 @@
                                 "patchline": {
                                     "destination": [ "obj-17", 0 ],
                                     "midpoints": [ 71.75, 458.232172802949, 453.0, 458.232172802949 ],
-                                    "order": 2,
+                                    "order": 1,
                                     "source": [ "obj-189", 0 ]
                                 }
                             },
@@ -3995,14 +4521,6 @@
                                     "destination": [ "obj-38", 0 ],
                                     "midpoints": [ 160.41666666666669, 458.73217280294904, 204.75, 458.73217280294904 ],
                                     "source": [ "obj-189", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 71.75, 458.232172802949, 204.75, 458.232172802949 ],
-                                    "order": 1,
-                                    "source": [ "obj-189", 0 ]
                                 }
                             },
                             {
@@ -4146,7 +4664,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -4217,7 +4735,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -4672,14 +5190,6 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 117.75, 458.8982375508539, 242.5, 458.8982375508539 ],
-                                    "order": 2,
-                                    "source": [ "obj-189", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-50", 0 ],
                                     "order": 0,
                                     "source": [ "obj-189", 0 ]
@@ -4737,13 +5247,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 128.0, 119.0, 1142.0, 789.0 ],
+                        "rect": [ 0.0, 26.0, 1142.0, 789.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -4845,7 +5355,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -5116,7 +5626,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -5521,7 +6031,7 @@
                                 "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "midpoints": [ 122.75, 461.8982375508539, 477.5, 461.8982375508539 ],
-                                    "order": 2,
+                                    "order": 1,
                                     "source": [ "obj-189", 0 ]
                                 }
                             },
@@ -5530,14 +6040,6 @@
                                     "destination": [ "obj-38", 0 ],
                                     "midpoints": [ 207.41666666666669, 462.39823755085393, 229.5, 462.39823755085393 ],
                                     "source": [ "obj-189", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-38", 0 ],
-                                    "midpoints": [ 122.75, 461.8982375508539, 229.5, 461.8982375508539 ],
-                                    "order": 1,
-                                    "source": [ "obj-189", 0 ]
                                 }
                             },
                             {
@@ -5646,9 +6148,10 @@
         "parameters": {
             "obj-37::obj-11": [ "toggle[1]", "toggle", 0 ],
             "obj-38::obj-13": [ "toggle", "toggle", 0 ],
-            "obj-4::obj-13": [ "number", "number", 0 ],
             "obj-4::obj-20": [ "number[1]", "number[1]", 0 ],
             "obj-6::obj-17": [ "number[2]", "number[1]", 0 ],
+            "obj-8::obj-13": [ "number[4]", "number", 0 ],
+            "obj-8::obj-20": [ "number[3]", "number[1]", 0 ],
             "parameterbanks": {
                 "0": {
                     "index": 0,

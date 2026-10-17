@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/kdtree">https://learn.flucoma.org/reference/kdtree</a><br/><a href="https://learn.flucoma.org/reference/mlpregressor">https://learn.flucoma.org/reference/mlpregressor</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>From <o>dk.corpusmatch</o> and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (left)
 </digest>
@@ -47,44 +49,67 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='jump'>
-        <arglist>
-        </arglist>
-        <digest>Jump to that position in the last played sample
+        
+        <method name='jump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Jump to that position in the last played sample
 </digest>
-        <description>Jump to that position in the last played sample (0.0 to 1.0).
+            <description>Jump to that position in the last played sample (0.0 to 1.0).
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='buffer'
         type='symbol'
         size='1'
         get='1' set='1'
         >
-        <digest>Polybuffer name to use
+            <digest>Polybuffer name to use
 </digest>
-        <description>Polybuffer name to take when being used for non-corpus playback.
+            <description>Polybuffer name to take when being used for non-corpus playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='gain'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Gain of sample playback
+</digest>
+            <description>Output gain of sample playback (in %).
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='in'
@@ -92,20 +117,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Fade in amount
+            <digest>Fade in amount
 </digest>
-        <description>Fade in amount (0-100%).
+            <description>Fade in amount (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='incurve'
@@ -113,20 +137,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for attack fade in
+            <digest>Curve for attack fade in
 </digest>
-        <description>Curve for attack fade in (0% = linear, -100% = exponential, 100% = logarithmic).
+            <description>Curve for attack fade in (0% = linear, -100% = exponential, 100% = logarithmic).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='length'
@@ -134,20 +157,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sample length to play
+            <digest>Sample length to play
 </digest>
-        <description>Sample length to play (0-100%).
+            <description>Sample length to play (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='lengthabsolute'
@@ -155,20 +177,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sample length to play (in ms)
+            <digest>Sample length to play (in ms)
 </digest>
-        <description>Sample length to play (in ms). This will be compared to the relative length and the lesser of the two will be taken as the actual length.
+            <description>Sample length to play (in ms). This will be compared to the relative length and the lesser of the two will be taken as the actual length.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loop'
@@ -176,20 +197,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Enables looping of playback
+            <digest>Enables looping of playback
 </digest>
-        <description>Enables looping of playback. The loop parameter applies globally so if you have dk.corpusplayer~ set to 16 voices (the default) you can quickly end up with a chaotic and polymetric loop.
+            <description>Enables looping of playback. The loop parameter applies globally so if you have dk.corpusplayer~ set to 16 voices (the default) you can quickly end up with a chaotic and polymetric loop.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudnesscomp'
@@ -197,20 +217,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of loudness compensation to apply
+            <digest>Amount of loudness compensation to apply
 </digest>
-        <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
+            <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='out'
@@ -218,20 +237,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Fade out amount
+            <digest>Fade out amount
 </digest>
-        <description>Fade out amount (0-100%).
+            <description>Fade out amount (0-100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='outcurve'
@@ -239,20 +257,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for attack fade out
+            <digest>Curve for attack fade out
 </digest>
-        <description>Curve for fade out (0% = linear, -100% = logarithmic, 100% = exponential).
+            <description>Curve for fade out (0% = linear, -100% = logarithmic, 100% = exponential).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitch'
@@ -260,20 +277,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of half steps to transpose up or down (when in timestretch mode)
+            <digest>Amount of half steps to transpose up or down (when in timestretch mode)
 </digest>
-        <description>Amount of half steps to transpose up or down (when in timestretch mode) (-24-24).
+            <description>Amount of half steps to transpose up or down (when in timestretch mode) (-24-24).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchcomp'
@@ -281,20 +297,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of pitch compensation to apply
+            <digest>Amount of pitch compensation to apply
 </digest>
-        <description>Amount of pitch compensation to apply (in %).
+            <description>Amount of pitch compensation to apply (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='spectralcomp'
@@ -302,20 +317,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of spectral compensation to apply
+            <digest>Amount of spectral compensation to apply
 </digest>
-        <description>Amount of spectral compensation to apply (bewteen -100 and 100%).
+            <description>Amount of spectral compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='speed'
@@ -323,20 +337,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Playback speed
+            <digest>Playback speed
 </digest>
-        <description>Playback speed (-1000 to 1000%).
+            <description>Playback speed (-1000 to 1000%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='start'
@@ -344,20 +357,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sample start offset
+            <digest>Sample start offset
 </digest>
-        <description>Sample start offset (0-50%).
+            <description>Sample start offset (0-50%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='startabsolute'
@@ -365,20 +377,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sample start offset (in ms)
+            <digest>Sample start offset (in ms)
 </digest>
-        <description>Sample start offset (in ms). This will be added to the relative offset to combine the two.
+            <description>Sample start offset (in ms). This will be added to the relative offset to combine the two.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='steal'
@@ -386,20 +397,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Whether poly voice stealing is enabled
+            <digest>Whether poly voice stealing is enabled
 </digest>
-        <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
+            <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='timestretch'
@@ -407,20 +417,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Enables timestretch mode
+            <digest>Enables timestretch mode
 </digest>
-        <description>Enables timestretch mode.
+            <description>Enables timestretch mode.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='timestretchmode'
@@ -428,20 +437,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Timestretch algorithm to use
+            <digest>Timestretch algorithm to use
 </digest>
-        <description>Timestretch algorithm to use (basic, monophonic, rhythmic, general, extremestretch, efficient).
+            <description>Timestretch algorithm to use (basic, monophonic, rhythmic, general, extremestretch, efficient).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='basic'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='basic'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='voices'
@@ -449,26 +457,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of polyphony
+            <digest>Amount of polyphony
 </digest>
-        <description>Sets the amount of polyphony available for sample playback.
+            <description>Sets the amount of polyphony available for sample playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='16'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='16'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.controllermatch' />
         <seealso name='dk.corpusclustermatch' />
         <seealso name='dk.corpusclustersampler~' />
@@ -481,6 +488,6 @@
         <seealso name='dk.plotter' />
         <seealso name='dk.sampler~' />
         <seealso name='dk.setupcreate~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

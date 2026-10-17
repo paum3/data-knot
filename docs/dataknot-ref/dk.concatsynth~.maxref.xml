@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/kdtree">https://learn.flucoma.org/reference/kdtree</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (left)
 </digest>
@@ -53,6 +55,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='default' optional='1' type='symbol'>
             <digest>JSON file to load by default
 </digest>
@@ -62,38 +65,43 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='info'>
-        <arglist>
-        </arglist>
-        <digest>Print summary information about the concat corpus
+        
+        <method name='info'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print summary information about the concat corpus
 </digest>
-        <description>Print summary information about the concat corpus.
+            <description>Print summary information about the concat corpus.
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print summary info to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print summary info to Max console
 </digest>
-        <description>Prints summary info including overall statistics to the Max console.
+            <description>Prints summary info including overall statistics to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Read a pre-trained concat <strong>.json</strong> file
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read a pre-trained concat <strong>.json</strong> file
 </digest>
-        <description>Reads a pre-trained concat <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
+            <description>Reads a pre-trained concat <strong>.json</strong> file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
 </description>
-    </method>
-    <method name='refer'>
-        <arglist>
-        </arglist>
-        <digest>Messages related to <o>buffer~</o> loading
+        </method>
+        <method name='refer'>
+            <arglist>
+                
+            </arglist>
+            <digest>Messages related to <o>buffer~</o> loading
 </digest>
-        <description>Messages related to <o>buffer~</o> loading and referring.<br/>
+            <description>Messages related to <o>buffer~</o> loading and referring.<br/>
 You can point the analysis to an existing <o>buffer~</o> by sending sending a <m>refer</m>
 message followed by a valid <o>buffer~</o> name. This will immediately analyze the named
 <o>buffer~</o> and make it available for playback as soon as the process is done.<br/><br/>
@@ -105,32 +113,32 @@ If two arguments are given these will specify the <strong>start</strong> positio
 Therefore a complete message would look as follows:<br/>
 <code>refer bufferName</code> or <code>refer bufferName 500</code> or <code>refer bufferName 500 1500</code>
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='active'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Enables or disables the matching
+            <digest>Enables or disables the matching
 </digest>
-        <description>Enables or disables the matching.
+            <description>Enables or disables the matching.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loudness'
@@ -138,20 +146,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of loudness compensation to apply
+            <digest>Amount of loudness compensation to apply
 </digest>
-        <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
+            <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='neighbors'
@@ -159,20 +166,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>The number of neighbors to return
+            <digest>The number of neighbors to return
 </digest>
-        <description>The number of neighbors to return.
+            <description>The number of neighbors to return.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='3'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='3'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitch'
@@ -180,20 +186,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of pitch compensation to apply
+            <digest>Amount of pitch compensation to apply
 </digest>
-        <description>Amount of pitch compensation to apply (between -100 and 100%).
+            <description>Amount of pitch compensation to apply (between -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='radius'
@@ -201,20 +206,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Maximum Distance
+            <digest>Maximum Distance
 </digest>
-        <description>The maximum distance (in high dimensional space) that a returned point can be. Any points beyond <a>radius</a> will not be returned (even if they&#39;re within the nearest <a>neighbors</a> points). When <a>radius</a> is 0, it is no longer a constraint and the distance of a nearest neighbor is not taken into account.
+            <description>The maximum distance (in high dimensional space) that a returned point can be. Any points beyond <a>radius</a> will not be returned (even if they&#39;re within the nearest <a>neighbors</a> points). When <a>radius</a> is 0, it is no longer a constraint and the distance of a nearest neighbor is not taken into account.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='12'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='12'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='random'
@@ -222,20 +226,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Enable random rate matching
+            <digest>Enable random rate matching
 </digest>
-        <description>Enable random variation to the matching/concatenation.
+            <description>Enable random variation to the matching/concatenation.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -243,20 +246,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of concatenation
+            <digest>Rate of concatenation
 </digest>
-        <description>Rate of matching/playback in the concatenation engine (in %).
+            <description>Rate of matching/playback in the concatenation engine (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='size'
@@ -264,20 +266,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Size of grain to play back
+            <digest>Size of grain to play back
 </digest>
-        <description>Size of grain to play back, in %.
+            <description>Size of grain to play back, in %.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='150'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='steal'
@@ -285,20 +286,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Whether poly voice stealing is enabled
+            <digest>Whether poly voice stealing is enabled
 </digest>
-        <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
+            <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='speed'
@@ -306,20 +306,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Playback speed
+            <digest>Playback speed
 </digest>
-        <description>Sets the playback speed for each individual grain.
+            <description>Sets the playback speed for each individual grain.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='weights'
@@ -327,9 +326,9 @@ Therefore a complete message would look as follows:<br/>
         size=''
         get='1' set='1'
         >
-        <digest>Messages related to descriptor weighting
+            <digest>Messages related to descriptor weighting
 </digest>
-        <description>Messages related to descriptor weighting.<br/>
+            <description>Messages related to descriptor weighting.<br/>
 After sending the <m>weights</m> message you send a series of
 additional arguments that determine what descriptor is being
 weighted, and how much its weight is being modified by.<br/>
@@ -356,16 +355,15 @@ The descriptors are weighted with a percentage between 0% and 1000%, with 100% b
 Therefore a complete message would look as follows:<br/>
 <code>weights loudness 200</code> or <code>weights pitch 1000</code> or <code>weights flatness 50, weights pitch_confidence 500</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size=''
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size=''
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='width'
@@ -373,20 +371,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Panning width
+            <digest>Panning width
 </digest>
-        <description>Sets the random distribution width for the grain panning.
+            <description>Sets the random distribution width for the grain panning.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='window'
@@ -394,9 +391,9 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Window function for playback
+            <digest>Window function for playback
 </digest>
-        <description>Sets the window function for the grain playback.&quot;
+            <description>Sets the window function for the grain playback.&quot;
 The available options are:
 <strong>sine</strong>
 <strong>hann</strong>
@@ -408,16 +405,15 @@ The available options are:
 <strong>blackman</strong>
 <strong>square</strong>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='sine'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='sine'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='voices'
@@ -425,30 +421,29 @@ The available options are:
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of polyphony
+            <digest>Amount of polyphony
 </digest>
-        <description>Sets the amount of polyphony available for sample playback.
+            <description>Sets the amount of polyphony available for sample playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='64'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='64'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.concatanalysis~' />
         <seealso name='dk.concatcreate' />
         <seealso name='dk.concatmatch' />
         <seealso name='dk.concatplayer~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

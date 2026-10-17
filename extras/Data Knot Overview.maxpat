@@ -9,7 +9,7 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 115.0, 93.0, 861.0, 818.0 ],
+        "rect": [ 115.0, 101.0, 861.0, 818.0 ],
         "openinpresentation": 1,
         "title": "Data Knot Overview",
         "boxes": [
@@ -185,7 +185,7 @@
                             "expression": "themecolor.theme_textcolor"
                         }
                     },
-                    "text": "v1.0.3",
+                    "text": "v1.0.4",
                     "textjustification": 2
                 }
             },
@@ -234,7 +234,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 429.0, 93.0, 1351.0, 1132.0 ],
+                        "rect": [ 429.0, 101.0, 951.0, 1132.0 ],
                         "boxes": [
                             {
                                 "box": {
@@ -1663,7 +1663,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 3943.0, 80.0, 122.0, 22.0 ],
-                                    "text": "random @range 1 30"
+                                    "text": "random @range 1 32"
                                 }
                             },
                             {
@@ -5598,12 +5598,12 @@
                             {
                                 "box": {
                                     "id": "obj-15",
-                                    "linecount": 29,
+                                    "linecount": 30,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 3559.5, 574.0, 22.0, 395.0 ],
-                                    "text": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29"
+                                    "patching_rect": [ 3559.5, 574.0, 22.0, 409.0 ],
+                                    "text": "01\n02\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30"
                                 }
                             },
                             {
@@ -6099,7 +6099,7 @@
                                     "inactivetextoffcolor": [ 0.0, 0.0, 0.0, 1.0 ],
                                     "inactivetextoncolor": [ 0.0, 0.0, 0.0, 1.0 ],
                                     "maxclass": "live.tab",
-                                    "num_lines_patching": 15,
+                                    "num_lines_patching": 16,
                                     "num_lines_presentation": 11,
                                     "numinlets": 1,
                                     "numoutlets": 3,
@@ -6130,9 +6130,9 @@
                                             "expression": "themecolor.live_control_fg_off"
                                         },
                                         "valueof": {
-                                            "parameter_enum": [ "Large sample library playback based on audio analysis", "Large sample library playback based on synth analysis", "Input triggering drum samples and manipulated voice samples", "Concat resynthesis with pitch compensation", "Input resynthesis and detuned toy piano triggering", "Input triggering distorted bass and drum samples", "Input with random convolution on each attack", "Input triggering drum samples based on classification", "Drum machine with constant variations of kick snare hat", "Plumbutter Drum & Drama Machine", "Sample shuffling based on audio analysis", "Sample granularization based on audio analysis", "Fader movement controlling drum samples", "Fader movement playing synth melody", "Fader movement controlling chaotic synth", "Gamepad controlling multiple synths", "Input triggering chaotic synth bounces", "Input triggering synth blips and strums", "Input triggering random FM synthesis", "Input triggering melody and bassline", "Input triggering audio freeze and drums", "Cluster matching triggerering three different processes", "Reactive Karplus-Strong melody with bassline", "Input triggerering melodic samples based on descriptor analysis", "Input triggering percussive Fourses oscillator", "Melodic loop triggering Amen break variations", "Generative drum machine based on tempo analysis", "Input triggering ambient accompaniment", "Quantized buffer shuffling ala monome MLR" ],
+                                            "parameter_enum": [ "Large sample library playback based on audio analysis", "Large sample library playback based on synth analysis", "Input triggering drum samples and manipulated voice samples", "Concat resynthesis with pitch compensation", "Input resynthesis and detuned toy piano triggering", "Input triggering distorted bass and drum samples", "Input with random convolution on each attack", "Input triggering drum samples based on classification", "Drum machine with constant variations of kick snare hat", "Plumbutter Drum & Drama Machine", "Sample shuffling based on audio analysis", "Sample granularization based on audio analysis", "Fader movement controlling drum samples", "Fader movement playing synth melody", "Fader movement controlling chaotic synth", "Gamepad controlling multiple synths", "Input triggering chaotic synth bounces", "Input triggering synth blips and strums", "Input triggering random FM synthesis", "Input triggering melody and bassline", "Input triggering audio freeze and drums", "Cluster matching triggerering three different processes", "Reactive Karplus-Strong melody with bassline", "Input triggerering melodic samples based on descriptor analysis", "Input triggering percussive Fourses oscillator", "Melodic loop triggering Amen break variations", "Generative drum machine based on tempo analysis", "Input triggering ambient accompaniment", "Quantized buffer shuffling ala monome MLR", "Querying multiple sample libraries at once", "Input resynthesis with multiple corpora" ],
                                             "parameter_longname": "live.tab[48]",
-                                            "parameter_mmax": 28,
+                                            "parameter_mmax": 30,
                                             "parameter_modmode": 0,
                                             "parameter_shortname": "live.tab[14]",
                                             "parameter_type": 2,
@@ -16057,12 +16057,12 @@
                             {
                                 "box": {
                                     "id": "obj-90",
-                                    "linecount": 29,
+                                    "linecount": 30,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 3588.0, 574.0, 476.0, 395.0 ],
-                                    "text": "\"Large sample library playback based on audio analysis\"\n\"Large sample library playback based on synth analysis\"\n\"Input triggering drum samples and manipulated voice samples\"\n\"Concat resynthesis with pitch compensation\"\n\"Input resynthesis and detuned toy piano triggering\"\n\"Input triggering distorted bass and drum samples\"\n\"Input with random convolution on each attack\"\n\"Input triggering drum samples based on classification\"\n\"Drum machine with constant variations of kick snare hat\"\n****\"Plumbutter Drum & Drama Machine\"\n\"Sample shuffling based on audio analysis\"\n\"Sample granularization based on audio analysis\"\n****\"Fader movement controlling drum samples\"\n****\"Fader movement playing synth melody\"\n****\"Fader movement controlling chaotic synth\"\n****\"Gamepad controlling multiple synths\"\n\"Input triggering chaotic synth bounces\"\n\"Input triggering synth blips and strums\"\n\"Input triggering random FM synthesis\"\n****\"Input triggering melody and bassline\"\n****\"Input triggering audio freeze and drums\"\n\"Cluster matching triggerering three different processes\"\n\"Reactive Karplus-Strong melody with bassline\"\n\"Input triggerering melodic samples based on descriptor analysis\"\n\"Input triggering percussive Fourses oscillator\"\n\"Melodic loop triggering Amen break variations\"\n\"Generative drum machine based on tempo analysis\"\n\"Input triggering ambient accompaniment\"\n\"Quantized buffer shuffling ala monome MLR\""
+                                    "patching_rect": [ 3588.0, 574.0, 476.0, 409.0 ],
+                                    "text": "\"Large sample library playback based on audio analysis\"\n\"Large sample library playback based on synth analysis\"\n\"Input triggering drum samples and manipulated voice samples\"\n\"Concat resynthesis with pitch compensation\"\n\"Input resynthesis and detuned toy piano triggering\"\n\"Input triggering distorted bass and drum samples\"\n\"Input with random convolution on each attack\"\n\"Input triggering drum samples based on classification\"\n\"Drum machine with constant variations of kick snare hat\"\n****\"Plumbutter Drum & Drama Machine\"\n\"Sample shuffling based on audio analysis\"\n\"Sample granularization based on audio analysis\"\n****\"Fader movement controlling drum samples\"\n****\"Fader movement playing synth melody\"\n****\"Fader movement controlling chaotic synth\"\n****\"Gamepad controlling multiple synths\"\n\"Input triggering chaotic synth bounces\"\n\"Input triggering synth blips and strums\"\n\"Input triggering random FM synthesis\"\n****\"Input triggering melody and bassline\"\n****\"Input triggering audio freeze and drums\"\n\"Cluster matching triggerering three different processes\"\n\"Reactive Karplus-Strong melody with bassline\"\n\"Input triggerering melodic samples based on descriptor analysis\"\n\"Input triggering percussive Fourses oscillator\"\n\"Melodic loop triggering Amen break variations\"\n\"Generative drum machine based on tempo analysis\"\n\"Input triggering ambient accompaniment\"\n\"Quantized buffer shuffling ala monome MLR\"\n\"Querying multiple sample libraries at once\""
                                 }
                             },
                             {
@@ -27349,6 +27349,14 @@
             "obj-153::obj-86": [ "live.text[5]", "live.text", 0 ],
             "obj-153::obj-87": [ "live.text[6]", "live.text", 0 ],
             "obj-153::obj-88": [ "live.text[7]", "live.text", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "inherited_shortname": 1
         },
         "autosave": 0,

@@ -3,16 +3,323 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 87.0, 93.0, 989.0, 827.0 ],
+        "rect": [ 91.0, 101.0, 989.0, 827.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 0,
+                    "patcher": {
+                        "fileversion": 1,
+                        "appversion": {
+                            "major": 9,
+                            "minor": 2,
+                            "revision": 0,
+                            "architecture": "x64",
+                            "modernui": 1
+                        },
+                        "classnamespace": "box",
+                        "rect": [ 0.0, 26.0, 989.0, 801.0 ],
+                        "showontab": 1,
+                        "boxes": [
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "bubblepoint": 0.0,
+                                    "fontname": "Arial",
+                                    "fontsize": 11.0,
+                                    "id": "obj-3",
+                                    "linecount": 3,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 631.0, 500.0, 139.0, 47.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "the xs size will always display only the macro parameters"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 11.0,
+                                    "id": "obj-28",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 450.0, 232.0, 57.0, 35.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "UI mode"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "args": [ "@size", "xs" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-9",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.onsetdisplay~.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 5,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "bang", "signal", "signal", "signal", "" ],
+                                    "patching_rect": [ 585.0, 325.0, 60.0, 169.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "args": [ "@size", "small" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-8",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.onsetdisplay~.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 5,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "bang", "signal", "signal", "signal", "" ],
+                                    "patching_rect": [ 384.0, 325.0, 169.0, 169.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-7",
+                                    "items": [ "none", ",", "basic", ",", "advanced" ],
+                                    "maxclass": "umenu",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "int", "", "" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 343.0, 238.33333333333334, 100.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_enum": [ "none", "basic", "advanced" ],
+                                            "parameter_initial": [ 1.0 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "umenu[9]",
+                                            "parameter_mmax": 2,
+                                            "parameter_modmode": 0,
+                                            "parameter_shortname": "umenu",
+                                            "parameter_type": 2
+                                        }
+                                    },
+                                    "varname": "umenu"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-5",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 384.0, 281.6666666666667, 65.0, 22.0 ],
+                                    "text": "uimode $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontsize": 13.0,
+                                    "id": "obj-26",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 535.0, 771.0, 34.0, 21.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "gate"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontsize": 13.0,
+                                    "id": "obj-24",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 424.0, 771.0, 45.0, 21.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "trigger"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-2",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.onsetdisplay~.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 5,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "bang", "signal", "signal", "signal", "" ],
+                                    "patching_rect": [ 128.0, 325.0, 235.0, 235.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-52",
+                                    "local": 1,
+                                    "maxclass": "ezdac~",
+                                    "numinlets": 2,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 47.0, 365.0, 45.0, 45.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "args": [ "@source", "Constanzo-PreparedSnare.wav" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-33",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.demosound.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 5,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "signal", "signal", "signal", "", "dictionary" ],
+                                    "patching_rect": [ 47.0, 127.0, 343.0, 90.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-6",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 10.0, 66.0, 486.0, 33.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "You can enable the built-in UI elements. By default the basic (macro) parameters are enabled, but you can also enable the advanced controls, or have no UI controls at all."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "filename": "helpname.js",
+                                    "id": "obj-43",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "dk.onsetdisplay~" ],
+                                    "maxclass": "jsui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 357.968017578125, 57.599853515625 ]
+                                }
+                            }
+                        ],
+                        "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-52", 1 ],
+                                    "midpoints": [ 191.5, 570.0, 117.0323486328125, 570.0, 117.0323486328125, 355.0, 82.5, 355.0 ],
+                                    "source": [ "obj-2", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-2", 0 ],
+                                    "source": [ "obj-33", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-52", 0 ],
+                                    "source": [ "obj-33", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-2", 0 ],
+                                    "midpoints": [ 393.5, 314.33333333333337, 137.5, 314.33333333333337 ],
+                                    "order": 2,
+                                    "source": [ "obj-5", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-8", 0 ],
+                                    "order": 1,
+                                    "source": [ "obj-5", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-9", 0 ],
+                                    "midpoints": [ 393.5, 314.33333333333337, 594.5, 314.33333333333337 ],
+                                    "order": 0,
+                                    "source": [ "obj-5", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-5", 0 ],
+                                    "source": [ "obj-7", 1 ]
+                                }
+                            }
+                        ],
+                        "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
+                    },
+                    "patching_rect": [ 38.0, 257.0, 78.0, 22.0 ],
+                    "text": "p \"UI modes\""
+                }
+            },
             {
                 "box": {
                     "id": "obj-2",
@@ -23,7 +330,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -49,7 +356,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -60,110 +367,23 @@
                         "boxes": [
                             {
                                 "box": {
-                                    "id": "obj-16",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 509.0, 224.0, 63.0, 22.0 ],
-                                    "text": "lockout $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-15",
-                                    "maxclass": "live.dial",
+                                    "args": [ "@size", "xs" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-3",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.onsetdisplay~.maxpat",
                                     "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 509.0, 156.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_exponent": 3.0,
-                                            "parameter_initial": [ 30.00000000000001 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[4]",
-                                            "parameter_mmax": 1000.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "lockout",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 2
-                                        }
-                                    },
-                                    "varname": "live.dial[3]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-9",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 584.0, 156.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ -70 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[5]",
-                                            "parameter_mmax": 0.0,
-                                            "parameter_mmin": -99.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "floor",
-                                            "parameter_type": 0,
-                                            "parameter_units": "dB",
-                                            "parameter_unitstyle": 9
-                                        }
-                                    },
-                                    "varname": "live.dial[5]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-19",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 422.0, 156.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ 50 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[6]",
-                                            "parameter_mmax": 100.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "sensitivity",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 5
-                                        }
-                                    },
-                                    "varname": "live.dial[4]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-22",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 584.0, 224.0, 49.0, 22.0 ],
-                                    "text": "floor $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-30",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 422.0, 224.0, 77.0, 22.0 ],
-                                    "text": "sensitivity $1"
+                                    "numoutlets": 5,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "bang", "signal", "signal", "signal", "" ],
+                                    "patching_rect": [ 112.0, 276.0, 60.0, 169.0 ],
+                                    "viewvisibility": 1
                                 }
                             },
                             {
@@ -192,7 +412,7 @@
                                     "numoutlets": 5,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "bang", "signal", "signal", "signal", "" ],
-                                    "patching_rect": [ 115.0, 276.0, 169.0, 169.0 ],
+                                    "patching_rect": [ 186.0, 276.0, 169.0, 169.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -213,7 +433,7 @@
                                     "numoutlets": 5,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "bang", "signal", "signal", "signal", "" ],
-                                    "patching_rect": [ 564.0, 276.0, 350.0, 350.0 ],
+                                    "patching_rect": [ 618.0, 276.0, 350.0, 350.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -233,7 +453,7 @@
                                     "numoutlets": 5,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "bang", "signal", "signal", "signal", "" ],
-                                    "patching_rect": [ 307.0, 276.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 369.0, 276.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -271,7 +491,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "You can resize the UI to be small (169px), medium (235px), large (350px), or xl (600px). This can be set as an attribute or set dynamically."
+                                    "text": "You can resize the UI to be xs (60 x 169px), small (169px), medium (235px), large (350px), or xl (600px). This can be set as an attribute or dynamically."
                                 }
                             },
                             {
@@ -293,118 +513,33 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-16", 0 ],
-                                    "source": [ "obj-15", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 518.5, 261.0, 573.5, 261.0 ],
-                                    "order": 0,
-                                    "source": [ "obj-16", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 518.5, 261.0, 124.5, 261.0 ],
-                                    "order": 2,
-                                    "source": [ "obj-16", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-29", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 518.5, 261.0, 316.5, 261.0 ],
-                                    "order": 1,
-                                    "source": [ "obj-16", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-30", 0 ],
-                                    "source": [ "obj-19", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 593.5, 261.0, 573.5, 261.0 ],
-                                    "order": 0,
-                                    "source": [ "obj-22", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 593.5, 261.0, 124.5, 261.0 ],
-                                    "order": 2,
-                                    "source": [ "obj-22", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-29", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 593.5, 261.0, 316.5, 261.0 ],
-                                    "order": 1,
-                                    "source": [ "obj-22", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 431.5, 261.0, 573.5, 261.0 ],
-                                    "order": 0,
-                                    "source": [ "obj-30", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 431.5, 261.0, 124.5, 261.0 ],
-                                    "order": 2,
-                                    "source": [ "obj-30", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-29", 0 ],
-                                    "hidden": 1,
-                                    "midpoints": [ 431.5, 261.0, 316.5, 261.0 ],
-                                    "order": 1,
-                                    "source": [ "obj-30", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "midpoints": [ 57.5, 261.0, 573.5, 261.0 ],
-                                    "order": 2,
+                                    "midpoints": [ 57.5, 261.0, 627.5, 261.0 ],
+                                    "order": 5,
                                     "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 57.5, 261.0, 124.5, 261.0 ],
+                                    "midpoints": [ 57.5, 261.0, 195.5, 261.0 ],
+                                    "order": 4,
+                                    "source": [ "obj-31", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-29", 0 ],
+                                    "midpoints": [ 57.5, 261.0, 378.5, 261.0 ],
                                     "order": 3,
                                     "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-29", 0 ],
-                                    "midpoints": [ 57.5, 261.0, 316.5, 261.0 ],
-                                    "order": 4,
+                                    "destination": [ "obj-3", 0 ],
+                                    "midpoints": [ 57.5, 261.0, 121.5, 261.0 ],
+                                    "order": 2,
                                     "source": [ "obj-31", 0 ]
                                 }
                             },
@@ -422,17 +557,11 @@
                                     "order": 1,
                                     "source": [ "obj-31", 0 ]
                                 }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-22", 0 ],
-                                    "source": [ "obj-9", 0 ]
-                                }
                             }
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 231.0, 40.0, 22.0 ],
+                    "patching_rect": [ 38.0, 291.0, 40.0, 22.0 ],
                     "text": "p size"
                 }
             },
@@ -446,7 +575,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -457,6 +586,27 @@
                         "boxes": [
                             {
                                 "box": {
+                                    "args": [ "@size", "small" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-1",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.descriptordisplay.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 290.0, 561.0, 169.0, 169.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
                                     "bubble": 1,
                                     "fontname": "Arial",
                                     "fontsize": 11.0,
@@ -465,7 +615,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 535.0, 585.0, 79.0, 35.0 ],
+                                    "patching_rect": [ 535.0, 479.0, 79.0, 35.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -481,7 +631,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 448.0, 592.0, 73.0, 22.0 ]
+                                    "patching_rect": [ 440.0, 485.5, 81.0, 22.0 ]
                                 }
                             },
                             {
@@ -496,14 +646,13 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 90.0, 604.0, 187.0, 54.0 ],
-                                    "presentation_linecount": 7,
+                                    "patching_rect": [ 90.0, 498.0, 191.0, 54.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "you can route these to other instances to control many onset detectors at once"
+                                    "text": "you can route these to other objects to control many onset detectors at once"
                                 }
                             },
                             {
@@ -513,7 +662,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 535.0, 771.0, 34.0, 21.0 ],
+                                    "patching_rect": [ 605.0, 665.0, 34.0, 21.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -529,7 +678,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 424.0, 771.0, 45.0, 21.0 ],
+                                    "patching_rect": [ 494.0, 665.0, 45.0, 21.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -540,28 +689,12 @@
                             },
                             {
                                 "box": {
-                                    "fontsize": 13.0,
-                                    "id": "obj-23",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 284.0, 703.0, 37.0, 21.0 ],
-                                    "saved_attribute_attributes": {
-                                        "textcolor": {
-                                            "expression": "themecolor.theme_textcolor"
-                                        }
-                                    },
-                                    "text": "bang"
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-25",
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 502.0, 667.0, 100.0, 100.0 ],
+                                    "patching_rect": [ 572.0, 561.0, 100.0, 100.0 ],
                                     "range": [ -0.1, 1.1 ],
                                     "samples": 88200.0
                                 }
@@ -573,64 +706,20 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 396.0, 667.0, 100.0, 100.0 ],
+                                    "patching_rect": [ 466.0, 561.0, 100.0, 100.0 ],
                                     "range": [ -0.1, 1.1 ],
                                     "samples": 88200.0
                                 }
                             },
                             {
                                 "box": {
-                                    "id": "obj-22",
-                                    "maxclass": "button",
-                                    "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "bang" ],
-                                    "parameter_enable": 0,
-                                    "patching_rect": [ 290.0, 672.0, 24.0, 24.0 ]
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-37",
                                     "maxclass": "newobj",
-                                    "numinlets": 1,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "bang", "signal", "signal" ],
-                                    "patching_rect": [ 290.0, 627.0, 231.0, 22.0 ],
-                                    "text": "dk.onset~"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-31",
-                                    "maxclass": "message",
                                     "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 247.0, 298.0, 63.0, 22.0 ],
-                                    "text": "lockout $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-34",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 322.0, 298.0, 49.0, 22.0 ],
-                                    "text": "floor $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-1",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 160.0, 298.0, 77.0, 22.0 ],
-                                    "text": "sensitivity $1"
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "signal", "signal" ],
+                                    "patching_rect": [ 290.0, 521.0, 283.0, 22.0 ],
+                                    "text": "dk.descriptors~"
                                 }
                             },
                             {
@@ -649,83 +738,8 @@
                                     "numoutlets": 5,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "bang", "signal", "signal", "signal", "" ],
-                                    "patching_rect": [ 128.0, 343.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 128.0, 237.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-3",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 322.0, 237.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ -70 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[7]",
-                                            "parameter_mmax": 0.0,
-                                            "parameter_mmin": -99.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "floor",
-                                            "parameter_type": 0,
-                                            "parameter_units": "dB",
-                                            "parameter_unitstyle": 9
-                                        }
-                                    },
-                                    "varname": "live.dial[2]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-59",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 247.0, 237.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_exponent": 3.0,
-                                            "parameter_initial": [ 30.00000000000001 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[8]",
-                                            "parameter_mmax": 1000.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "lockout",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 2
-                                        }
-                                    },
-                                    "varname": "live.dial[1]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-58",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 160.0, 237.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ 50.0 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[9]",
-                                            "parameter_mmax": 100.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "sensitivity",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 5
-                                        }
-                                    },
-                                    "varname": "live.dial"
                                 }
                             },
                             {
@@ -735,7 +749,7 @@
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 47.0, 383.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 47.0, 277.0, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -772,7 +786,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "text": "The final two outlets of dk.onsetdisplay~ can be used to pass incoming signal and parameters to other instances of dk.onset~ in order to use dk.onsetdisplay~ as a purely UI object."
+                                    "text": "The final two outlets of dk.onsetdisplay~ can be used to pass incoming signal and parameters to other instances of onset-based processing in order to use dk.onsetdisplay~ as a purely UI object."
                                 }
                             },
                             {
@@ -794,15 +808,8 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 169.5, 331.5, 137.5, 331.5 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-14", 1 ],
-                                    "midpoints": [ 353.5, 584.75, 511.5, 584.75 ],
+                                    "midpoints": [ 353.5, 478.75, 511.5, 478.75 ],
                                     "order": 0,
                                     "source": [ "obj-2", 4 ]
                                 }
@@ -823,21 +830,8 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-52", 1 ],
-                                    "midpoints": [ 191.5, 588.0, 117.0323486328125, 588.0, 117.0323486328125, 373.0, 82.5, 373.0 ],
+                                    "midpoints": [ 191.5, 482.0, 117.0323486328125, 482.0, 117.0323486328125, 267.0, 82.5, 267.0 ],
                                     "source": [ "obj-2", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-34", 0 ],
-                                    "source": [ "obj-3", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 256.5, 331.5, 137.5, 331.5 ],
-                                    "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
@@ -854,45 +848,26 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-2", 0 ],
-                                    "midpoints": [ 331.5, 331.5, 137.5, 331.5 ],
-                                    "source": [ "obj-34", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-22", 0 ],
+                                    "destination": [ "obj-1", 0 ],
                                     "source": [ "obj-37", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-25", 0 ],
-                                    "source": [ "obj-37", 2 ]
+                                    "source": [ "obj-37", 3 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-27", 0 ],
-                                    "source": [ "obj-37", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "source": [ "obj-58", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-31", 0 ],
-                                    "source": [ "obj-59", 0 ]
+                                    "source": [ "obj-37", 2 ]
                                 }
                             }
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 179.0, 90.0, 22.0 ],
+                    "patching_rect": [ 38.0, 220.0, 90.0, 22.0 ],
                     "text": "p \"thru outputs\""
                 }
             },
@@ -906,13 +881,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 87.0, 119.0, 989.0, 801.0 ],
+                        "rect": [ 91.0, 127.0, 989.0, 801.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -976,7 +951,6 @@
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "patching_rect": [ 624.0, 25.0, 249.0, 33.0 ],
-                                    "presentation_linecount": 2,
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -988,7 +962,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -1013,7 +987,6 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
                                     "patching_rect": [ 619.0, 43.0, 129.0, 35.0 ],
-                                    "presentation_linecount": 2,
                                     "text": ";\rmax launchbrowser $1"
                                 }
                             },
@@ -1084,7 +1057,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 310.0, 752.0, 34.0, 21.0 ],
+                                    "patching_rect": [ 310.0, 646.0, 34.0, 21.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1100,7 +1073,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 199.0, 752.0, 45.0, 21.0 ],
+                                    "patching_rect": [ 199.0, 646.0, 45.0, 21.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1116,7 +1089,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 111.0, 679.0, 37.0, 21.0 ],
+                                    "patching_rect": [ 111.0, 573.0, 37.0, 21.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -1132,7 +1105,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 277.0, 648.0, 100.0, 100.0 ],
+                                    "patching_rect": [ 277.0, 542.0, 100.0, 100.0 ],
                                     "range": [ -0.1, 1.1 ],
                                     "samples": 88200.0
                                 }
@@ -1144,7 +1117,7 @@
                                     "numinlets": 2,
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
-                                    "patching_rect": [ 171.0, 648.0, 100.0, 100.0 ],
+                                    "patching_rect": [ 171.0, 542.0, 100.0, 100.0 ],
                                     "range": [ -0.1, 1.1 ],
                                     "samples": 88200.0
                                 }
@@ -1157,7 +1130,7 @@
                                     "numoutlets": 1,
                                     "outlettype": [ "bang" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 117.0, 648.0, 24.0, 24.0 ]
+                                    "patching_rect": [ 117.0, 542.0, 24.0, 24.0 ]
                                 }
                             },
                             {
@@ -1171,46 +1144,12 @@
                                     "numinlets": 1,
                                     "numoutlets": 0,
                                     "patching_rect": [ 797.0, 379.0, 166.0, 35.0 ],
-                                    "presentation_linecount": 3,
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
                                     "text": "dk.onset~ is a non-UI-based counterpart"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-31",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 236.0, 345.0, 63.0, 22.0 ],
-                                    "text": "lockout $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-34",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 311.0, 345.0, 49.0, 22.0 ],
-                                    "text": "floor $1"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-1",
-                                    "maxclass": "message",
-                                    "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 149.0, 345.0, 77.0, 22.0 ],
-                                    "text": "sensitivity $1"
                                 }
                             },
                             {
@@ -1229,7 +1168,7 @@
                                     "numoutlets": 5,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "bang", "signal", "signal", "signal", "" ],
-                                    "patching_rect": [ 117.0, 390.0, 235.0, 235.0 ],
+                                    "patching_rect": [ 117.0, 284.0, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -1321,87 +1260,12 @@
                             },
                             {
                                 "box": {
-                                    "id": "obj-2",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 311.0, 284.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ -70 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[3]",
-                                            "parameter_mmax": 0.0,
-                                            "parameter_mmin": -99.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "floor",
-                                            "parameter_type": 0,
-                                            "parameter_units": "dB",
-                                            "parameter_unitstyle": 9
-                                        }
-                                    },
-                                    "varname": "live.dial[2]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-59",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 236.0, 284.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_exponent": 3.0,
-                                            "parameter_initial": [ 30.00000000000001 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial[1]",
-                                            "parameter_mmax": 1000.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "lockout",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 2
-                                        }
-                                    },
-                                    "varname": "live.dial[1]"
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-58",
-                                    "maxclass": "live.dial",
-                                    "numinlets": 1,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "", "float" ],
-                                    "parameter_enable": 1,
-                                    "patching_rect": [ 149.0, 284.0, 47.0, 48.0 ],
-                                    "saved_attribute_attributes": {
-                                        "valueof": {
-                                            "parameter_initial": [ 50.0 ],
-                                            "parameter_initial_enable": 1,
-                                            "parameter_longname": "live.dial",
-                                            "parameter_mmax": 100.0,
-                                            "parameter_modmode": 0,
-                                            "parameter_shortname": "sensitivity",
-                                            "parameter_type": 0,
-                                            "parameter_unitstyle": 5
-                                        }
-                                    },
-                                    "varname": "live.dial"
-                                }
-                            },
-                            {
-                                "box": {
                                     "id": "obj-52",
                                     "local": 1,
                                     "maxclass": "ezdac~",
                                     "numinlets": 2,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 36.0, 430.0, 45.0, 45.0 ]
+                                    "patching_rect": [ 36.0, 324.0, 45.0, 45.0 ]
                                 }
                             },
                             {
@@ -1591,13 +1455,6 @@
                         "lines": [
                             {
                                 "patchline": {
-                                    "destination": [ "obj-6", 0 ],
-                                    "midpoints": [ 158.5, 378.5, 126.5, 378.5 ],
-                                    "source": [ "obj-1", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-78", 0 ],
                                     "hidden": 1,
                                     "source": [ "obj-10", 0 ]
@@ -1637,22 +1494,9 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-34", 0 ],
-                                    "source": [ "obj-2", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-37", 0 ],
                                     "midpoints": [ 614.5, 374.25, 561.5, 374.25 ],
                                     "source": [ "obj-30", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-6", 0 ],
-                                    "midpoints": [ 245.5, 378.5, 126.5, 378.5 ],
-                                    "source": [ "obj-31", 0 ]
                                 }
                             },
                             {
@@ -1665,13 +1509,6 @@
                                 "patchline": {
                                     "destination": [ "obj-6", 0 ],
                                     "source": [ "obj-33", 1 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-6", 0 ],
-                                    "midpoints": [ 320.5, 378.5, 126.5, 378.5 ],
-                                    "source": [ "obj-34", 0 ]
                                 }
                             },
                             {
@@ -1724,20 +1561,8 @@
                             },
                             {
                                 "patchline": {
-                                    "destination": [ "obj-1", 0 ],
-                                    "source": [ "obj-58", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
-                                    "destination": [ "obj-31", 0 ],
-                                    "source": [ "obj-59", 0 ]
-                                }
-                            },
-                            {
-                                "patchline": {
                                     "destination": [ "obj-41", 0 ],
-                                    "midpoints": [ 234.5, 636.5, 286.5, 636.5 ],
+                                    "midpoints": [ 234.5, 530.5, 286.5, 530.5 ],
                                     "source": [ "obj-6", 2 ]
                                 }
                             },
@@ -1757,7 +1582,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-52", 1 ],
-                                    "midpoints": [ 180.5, 635.0, 106.0323486328125, 635.0, 106.0323486328125, 420.0, 71.5, 420.0 ],
+                                    "midpoints": [ 180.5, 529.0, 106.0323486328125, 529.0, 106.0323486328125, 314.0, 71.5, 314.0 ],
                                     "order": 1,
                                     "source": [ "obj-6", 1 ]
                                 }
@@ -1798,33 +1623,305 @@
         ],
         "lines": [],
         "parameters": {
+            "obj-1::obj-2::obj-2::obj-116": [ "live.button[8]", "live.button", 0 ],
+            "obj-1::obj-2::obj-2::obj-117": [ "Floor[6]", "Floor", 0 ],
+            "obj-1::obj-2::obj-2::obj-118": [ "Lockout[6]", "Lockout", 0 ],
+            "obj-1::obj-2::obj-2::obj-119": [ "Sensitivity[6]", "Sensitivity", 0 ],
+            "obj-1::obj-2::obj-46::obj-30": [ "offthreshold[12]", "offthreshold", 0 ],
+            "obj-1::obj-2::obj-46::obj-4": [ "onthreshold[12]", "onthreshold", 0 ],
+            "obj-1::obj-2::obj-46::obj-43": [ "highpassfreq[12]", "highpassfreq", 0 ],
+            "obj-1::obj-2::obj-46::obj-78": [ "envelope[12]", "envelope", 0 ],
+            "obj-1::obj-33::obj-43": [ "live.gain~[5]", "live.gain~[1]", 0 ],
+            "obj-1::obj-7": [ "umenu[9]", "umenu", 0 ],
+            "obj-1::obj-8::obj-2::obj-116": [ "live.button[9]", "live.button", 0 ],
+            "obj-1::obj-8::obj-2::obj-117": [ "Floor[7]", "Floor", 0 ],
+            "obj-1::obj-8::obj-2::obj-118": [ "Lockout[7]", "Lockout", 0 ],
+            "obj-1::obj-8::obj-2::obj-119": [ "Sensitivity[7]", "Sensitivity", 0 ],
+            "obj-1::obj-8::obj-46::obj-30": [ "offthreshold[14]", "offthreshold", 0 ],
+            "obj-1::obj-8::obj-46::obj-4": [ "onthreshold[14]", "onthreshold", 0 ],
+            "obj-1::obj-8::obj-46::obj-43": [ "highpassfreq[14]", "highpassfreq", 0 ],
+            "obj-1::obj-8::obj-46::obj-78": [ "envelope[14]", "envelope", 0 ],
+            "obj-1::obj-9::obj-2::obj-116": [ "live.button[10]", "live.button", 0 ],
+            "obj-1::obj-9::obj-2::obj-117": [ "Floor[8]", "Floor", 0 ],
+            "obj-1::obj-9::obj-2::obj-118": [ "Lockout[8]", "Lockout", 0 ],
+            "obj-1::obj-9::obj-2::obj-119": [ "Sensitivity[8]", "Sensitivity", 0 ],
+            "obj-1::obj-9::obj-46::obj-30": [ "offthreshold[16]", "offthreshold", 0 ],
+            "obj-1::obj-9::obj-46::obj-4": [ "onthreshold[16]", "onthreshold", 0 ],
+            "obj-1::obj-9::obj-46::obj-43": [ "highpassfreq[16]", "highpassfreq", 0 ],
+            "obj-1::obj-9::obj-46::obj-78": [ "envelope[16]", "envelope", 0 ],
             "obj-37::obj-13": [ "live.dial[13]", "sensitivity", 0 ],
             "obj-37::obj-14": [ "live.dial[14]", "floor", 0 ],
             "obj-37::obj-15": [ "live.dial[16]", "lockout", 0 ],
-            "obj-37::obj-2": [ "live.dial[3]", "floor", 0 ],
             "obj-37::obj-33::obj-43": [ "live.gain~[3]", "live.gain~[1]", 0 ],
             "obj-37::obj-47": [ "live.text[4]", "live.text", 0 ],
-            "obj-37::obj-58": [ "live.dial", "sensitivity", 0 ],
-            "obj-37::obj-59": [ "live.dial[1]", "lockout", 0 ],
+            "obj-37::obj-6::obj-2::obj-116": [ "live.button[2]", "live.button", 0 ],
+            "obj-37::obj-6::obj-2::obj-117": [ "Floor", "Floor", 0 ],
+            "obj-37::obj-6::obj-2::obj-118": [ "Lockout", "Lockout", 0 ],
+            "obj-37::obj-6::obj-2::obj-119": [ "Sensitivity", "Sensitivity", 0 ],
+            "obj-37::obj-6::obj-46::obj-30": [ "offthreshold", "offthreshold", 0 ],
+            "obj-37::obj-6::obj-46::obj-4": [ "onthreshold", "onthreshold", 0 ],
+            "obj-37::obj-6::obj-46::obj-43": [ "highpassfreq", "highpassfreq", 0 ],
+            "obj-37::obj-6::obj-46::obj-78": [ "envelope", "envelope", 0 ],
             "obj-37::obj-7::obj-43": [ "live.gain~[2]", "live.gain~[1]", 0 ],
             "obj-37::obj-81": [ "live.text[5]", "live.text", 0 ],
-            "obj-38::obj-3": [ "live.dial[7]", "floor", 0 ],
+            "obj-38::obj-1::obj-61": [ "live.numbox[4]", "live.numbox", 0 ],
+            "obj-38::obj-1::obj-64": [ "live.numbox[5]", "live.numbox", 0 ],
+            "obj-38::obj-1::obj-67": [ "live.numbox[6]", "live.numbox", 0 ],
+            "obj-38::obj-1::obj-68": [ "live.numbox[7]", "live.numbox", 0 ],
+            "obj-38::obj-2::obj-2::obj-116": [ "live.button[3]", "live.button", 0 ],
+            "obj-38::obj-2::obj-2::obj-117": [ "Floor[1]", "Floor", 0 ],
+            "obj-38::obj-2::obj-2::obj-118": [ "Lockout[1]", "Lockout", 0 ],
+            "obj-38::obj-2::obj-2::obj-119": [ "Sensitivity[1]", "Sensitivity", 0 ],
+            "obj-38::obj-2::obj-46::obj-30": [ "offthreshold[2]", "offthreshold", 0 ],
+            "obj-38::obj-2::obj-46::obj-4": [ "onthreshold[2]", "onthreshold", 0 ],
+            "obj-38::obj-2::obj-46::obj-43": [ "highpassfreq[2]", "highpassfreq", 0 ],
+            "obj-38::obj-2::obj-46::obj-78": [ "envelope[2]", "envelope", 0 ],
             "obj-38::obj-33::obj-43": [ "live.gain~[4]", "live.gain~[1]", 0 ],
-            "obj-38::obj-58": [ "live.dial[9]", "sensitivity", 0 ],
-            "obj-38::obj-59": [ "live.dial[8]", "lockout", 0 ],
-            "obj-89::obj-15": [ "live.dial[4]", "lockout", 0 ],
-            "obj-89::obj-19": [ "live.dial[6]", "sensitivity", 0 ],
+            "obj-89::obj-1::obj-2::obj-116": [ "live.button[5]", "live.button", 0 ],
+            "obj-89::obj-1::obj-2::obj-117": [ "Floor[3]", "Floor", 0 ],
+            "obj-89::obj-1::obj-2::obj-118": [ "Lockout[3]", "Lockout", 0 ],
+            "obj-89::obj-1::obj-2::obj-119": [ "Sensitivity[3]", "Sensitivity", 0 ],
+            "obj-89::obj-1::obj-46::obj-30": [ "offthreshold[6]", "offthreshold", 0 ],
+            "obj-89::obj-1::obj-46::obj-4": [ "onthreshold[6]", "onthreshold", 0 ],
+            "obj-89::obj-1::obj-46::obj-43": [ "highpassfreq[6]", "highpassfreq", 0 ],
+            "obj-89::obj-1::obj-46::obj-78": [ "envelope[6]", "envelope", 0 ],
+            "obj-89::obj-29::obj-2::obj-116": [ "live.button[4]", "live.button", 0 ],
+            "obj-89::obj-29::obj-2::obj-117": [ "Floor[2]", "Floor", 0 ],
+            "obj-89::obj-29::obj-2::obj-118": [ "Lockout[2]", "Lockout", 0 ],
+            "obj-89::obj-29::obj-2::obj-119": [ "Sensitivity[2]", "Sensitivity", 0 ],
+            "obj-89::obj-29::obj-46::obj-30": [ "offthreshold[4]", "offthreshold", 0 ],
+            "obj-89::obj-29::obj-46::obj-4": [ "onthreshold[4]", "onthreshold", 0 ],
+            "obj-89::obj-29::obj-46::obj-43": [ "highpassfreq[4]", "highpassfreq", 0 ],
+            "obj-89::obj-29::obj-46::obj-78": [ "envelope[4]", "envelope", 0 ],
+            "obj-89::obj-2::obj-2::obj-116": [ "live.button[6]", "live.button", 0 ],
+            "obj-89::obj-2::obj-2::obj-117": [ "Floor[4]", "Floor", 0 ],
+            "obj-89::obj-2::obj-2::obj-118": [ "Lockout[4]", "Lockout", 0 ],
+            "obj-89::obj-2::obj-2::obj-119": [ "Sensitivity[4]", "Sensitivity", 0 ],
+            "obj-89::obj-2::obj-46::obj-30": [ "offthreshold[8]", "offthreshold", 0 ],
+            "obj-89::obj-2::obj-46::obj-4": [ "onthreshold[8]", "onthreshold", 0 ],
+            "obj-89::obj-2::obj-46::obj-43": [ "highpassfreq[8]", "highpassfreq", 0 ],
+            "obj-89::obj-2::obj-46::obj-78": [ "envelope[8]", "envelope", 0 ],
             "obj-89::obj-31::obj-43": [ "live.gain~[1]", "live.gain~[1]", 0 ],
-            "obj-89::obj-9": [ "live.dial[5]", "floor", 0 ],
+            "obj-89::obj-3::obj-2::obj-116": [ "live.button[7]", "live.button", 0 ],
+            "obj-89::obj-3::obj-2::obj-117": [ "Floor[5]", "Floor", 0 ],
+            "obj-89::obj-3::obj-2::obj-118": [ "Lockout[5]", "Lockout", 0 ],
+            "obj-89::obj-3::obj-2::obj-119": [ "Sensitivity[5]", "Sensitivity", 0 ],
+            "obj-89::obj-3::obj-46::obj-30": [ "offthreshold[10]", "offthreshold", 0 ],
+            "obj-89::obj-3::obj-46::obj-4": [ "onthreshold[10]", "onthreshold", 0 ],
+            "obj-89::obj-3::obj-46::obj-43": [ "highpassfreq[10]", "highpassfreq", 0 ],
+            "obj-89::obj-3::obj-46::obj-78": [ "envelope[10]", "envelope", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
+                "obj-1::obj-2::obj-2::obj-116": {
+                    "parameter_longname": "live.button[8]"
+                },
+                "obj-1::obj-2::obj-2::obj-117": {
+                    "parameter_longname": "Floor[6]"
+                },
+                "obj-1::obj-2::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[6]"
+                },
+                "obj-1::obj-2::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[6]"
+                },
+                "obj-1::obj-2::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[12]"
+                },
+                "obj-1::obj-2::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[12]"
+                },
+                "obj-1::obj-2::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[12]"
+                },
+                "obj-1::obj-2::obj-46::obj-78": {
+                    "parameter_longname": "envelope[12]"
+                },
+                "obj-1::obj-33::obj-43": {
+                    "parameter_longname": "live.gain~[5]"
+                },
+                "obj-1::obj-8::obj-2::obj-116": {
+                    "parameter_longname": "live.button[9]"
+                },
+                "obj-1::obj-8::obj-2::obj-117": {
+                    "parameter_longname": "Floor[7]"
+                },
+                "obj-1::obj-8::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[7]"
+                },
+                "obj-1::obj-8::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[7]"
+                },
+                "obj-1::obj-8::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[14]"
+                },
+                "obj-1::obj-8::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[14]"
+                },
+                "obj-1::obj-8::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[14]"
+                },
+                "obj-1::obj-8::obj-46::obj-78": {
+                    "parameter_longname": "envelope[14]"
+                },
+                "obj-1::obj-9::obj-2::obj-116": {
+                    "parameter_longname": "live.button[10]"
+                },
+                "obj-1::obj-9::obj-2::obj-117": {
+                    "parameter_longname": "Floor[8]"
+                },
+                "obj-1::obj-9::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[8]"
+                },
+                "obj-1::obj-9::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[8]"
+                },
+                "obj-1::obj-9::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[16]"
+                },
+                "obj-1::obj-9::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[16]"
+                },
+                "obj-1::obj-9::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[16]"
+                },
+                "obj-1::obj-9::obj-46::obj-78": {
+                    "parameter_longname": "envelope[16]"
+                },
                 "obj-37::obj-33::obj-43": {
                     "parameter_longname": "live.gain~[3]"
                 },
                 "obj-37::obj-7::obj-43": {
                     "parameter_longname": "live.gain~[2]"
                 },
+                "obj-38::obj-2::obj-2::obj-116": {
+                    "parameter_longname": "live.button[3]"
+                },
+                "obj-38::obj-2::obj-2::obj-117": {
+                    "parameter_longname": "Floor[1]"
+                },
+                "obj-38::obj-2::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[1]"
+                },
+                "obj-38::obj-2::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[1]"
+                },
+                "obj-38::obj-2::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[2]"
+                },
+                "obj-38::obj-2::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[2]"
+                },
+                "obj-38::obj-2::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[2]"
+                },
+                "obj-38::obj-2::obj-46::obj-78": {
+                    "parameter_longname": "envelope[2]"
+                },
                 "obj-38::obj-33::obj-43": {
                     "parameter_longname": "live.gain~[4]"
+                },
+                "obj-89::obj-1::obj-2::obj-116": {
+                    "parameter_longname": "live.button[5]"
+                },
+                "obj-89::obj-1::obj-2::obj-117": {
+                    "parameter_longname": "Floor[3]"
+                },
+                "obj-89::obj-1::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[3]"
+                },
+                "obj-89::obj-1::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[3]"
+                },
+                "obj-89::obj-1::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[6]"
+                },
+                "obj-89::obj-1::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[6]"
+                },
+                "obj-89::obj-1::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[6]"
+                },
+                "obj-89::obj-1::obj-46::obj-78": {
+                    "parameter_longname": "envelope[6]"
+                },
+                "obj-89::obj-29::obj-2::obj-116": {
+                    "parameter_longname": "live.button[4]"
+                },
+                "obj-89::obj-29::obj-2::obj-117": {
+                    "parameter_longname": "Floor[2]"
+                },
+                "obj-89::obj-29::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[2]"
+                },
+                "obj-89::obj-29::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[2]"
+                },
+                "obj-89::obj-29::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[4]"
+                },
+                "obj-89::obj-29::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[4]"
+                },
+                "obj-89::obj-29::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[4]"
+                },
+                "obj-89::obj-29::obj-46::obj-78": {
+                    "parameter_longname": "envelope[4]"
+                },
+                "obj-89::obj-2::obj-2::obj-116": {
+                    "parameter_longname": "live.button[6]"
+                },
+                "obj-89::obj-2::obj-2::obj-117": {
+                    "parameter_longname": "Floor[4]"
+                },
+                "obj-89::obj-2::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[4]"
+                },
+                "obj-89::obj-2::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[4]"
+                },
+                "obj-89::obj-2::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[8]"
+                },
+                "obj-89::obj-2::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[8]"
+                },
+                "obj-89::obj-2::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[8]"
+                },
+                "obj-89::obj-2::obj-46::obj-78": {
+                    "parameter_longname": "envelope[8]"
+                },
+                "obj-89::obj-3::obj-2::obj-116": {
+                    "parameter_longname": "live.button[7]"
+                },
+                "obj-89::obj-3::obj-2::obj-117": {
+                    "parameter_longname": "Floor[5]"
+                },
+                "obj-89::obj-3::obj-2::obj-118": {
+                    "parameter_longname": "Lockout[5]"
+                },
+                "obj-89::obj-3::obj-2::obj-119": {
+                    "parameter_longname": "Sensitivity[5]"
+                },
+                "obj-89::obj-3::obj-46::obj-30": {
+                    "parameter_longname": "offthreshold[10]"
+                },
+                "obj-89::obj-3::obj-46::obj-4": {
+                    "parameter_longname": "onthreshold[10]"
+                },
+                "obj-89::obj-3::obj-46::obj-43": {
+                    "parameter_longname": "highpassfreq[10]"
+                },
+                "obj-89::obj-3::obj-46::obj-78": {
+                    "parameter_longname": "envelope[10]"
                 }
             },
             "inherited_shortname": 1

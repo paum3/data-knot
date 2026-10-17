@@ -9,16 +9,17 @@
     <discussion>In order to use the <o>function</o> object you need to send a <m>listdump</m> message and connect the third outlet from <o>function</o> to <o>dk.ramp~</o>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Onset and control input
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Forwards ramp output
 </digest>
@@ -59,60 +61,65 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='jump'>
-        <arglist>
-        </arglist>
-        <digest>Jump to this position in the ramp immediately
+        
+        <method name='jump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Jump to this position in the ramp immediately
 </digest>
-        <description>Jump to this position in the ramp immediately
+            <description>Jump to this position in the ramp immediately
 </description>
-    </method>
-    <method name='pause'>
-        <arglist>
-        </arglist>
-        <digest>Pause movement through the ramp (0/1)
+        </method>
+        <method name='pause'>
+            <arglist>
+                
+            </arglist>
+            <digest>Pause movement through the ramp (0/1)
 </digest>
-        <description>Pause movement through the ramp (0/1).
+            <description>Pause movement through the ramp (0/1).
 </description>
-    </method>
-    <method name='reset'>
-        <arglist>
-        </arglist>
-        <digest>Resets the progress and position of the ramp
+        </method>
+        <method name='reset'>
+            <arglist>
+                
+            </arglist>
+            <digest>Resets the progress and position of the ramp
 </digest>
-        <description>Resets the progress and position of the ramp.
+            <description>Resets the progress and position of the ramp.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='duration'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Duration of each ramp (in ms)
+            <digest>Duration of each ramp (in ms)
 </digest>
-        <description>Duration of each ramp (in ms).
+            <description>Duration of each ramp (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='5000'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='5000'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='loop'
@@ -120,20 +127,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Whether looping is enabled (0/1)
+            <digest>Whether looping is enabled (0/1)
 </digest>
-        <description>Whether looping is enabled(0/1).
+            <description>Whether looping is enabled(0/1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='retrigger'
@@ -141,20 +147,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Wether you can retrigger the ramp before it has finished (has no impact when looping is enabled)
+            <digest>Wether you can retrigger the ramp before it has finished (has no impact when looping is enabled)
 </digest>
-        <description>Wether you can retrigger the ramp before it has finished (has no impact when looping is enabled).
+            <description>Wether you can retrigger the ramp before it has finished (has no impact when looping is enabled).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='speed'
@@ -162,32 +167,31 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate at which to move through events (0 to 500%)
+            <digest>Rate at which to move through events (0 to 500%)
 </digest>
-        <description>Rate at which to move through events (0 to 500%).
+            <description>Rate at which to move through events (0 to 500%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.datalooper~' />
         <seealso name='dk.quantizetime~' />
         <seealso name='dk.ramp' />
         <seealso name='dk.sequenceclock~' />
         <seealso name='dk.sequencedata~' />
         <seealso name='dk.metro~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

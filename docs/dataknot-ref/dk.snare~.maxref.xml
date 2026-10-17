@@ -9,16 +9,17 @@
     <discussion>Based on the ciat-lonbarde Plumbutter drum and drama machine. For more information visit <a href="https://ciat-lonbarde.net/ciat-lonbarde/plumbutter/index.html">https://ciat-lonbarde.net/ciat-lonbarde/plumbutter/index.html</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Note input and optional audio input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (L)
 </digest>
@@ -65,60 +67,65 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='bang'>
-        <arglist>
-        </arglist>
-        <digest>Equivalent of sending a trigger when sent into right inlet
+        
+        <method name='bang'>
+            <arglist>
+                
+            </arglist>
+            <digest>Equivalent of sending a trigger when sent into right inlet
 </digest>
-        <description>Equivalent of sending a trigger when sent into right inlet.
+            <description>Equivalent of sending a trigger when sent into right inlet.
 </description>
-    </method>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        </method>
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dump parameter names, ranges, and values
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>Dumps parameter names, ranges, and values out of the right-most outlet.
 </description>
-    </method>
-    <method name='randomize'>
-        <arglist>
-        </arglist>
-        <digest>Randomize parameters
+        </method>
+        <method name='randomize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Randomize parameters
 </digest>
-        <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
+            <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='attack'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Attack time of CV output
+            <digest>Attack time of CV output
 </digest>
-        <description>Attack time of CV output (in ms).
+            <description>Attack time of CV output (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='decay'
@@ -126,20 +133,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Decay time of snare sound (-1 to 1)
+            <digest>Decay time of snare sound (-1 to 1)
 </digest>
-        <description>Decay time of snare sound (-1 to 1).
+            <description>Decay time of snare sound (-1 to 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='gain'
@@ -147,20 +153,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output gain
+            <digest>Output gain
 </digest>
-        <description>Output gain (in %).
+            <description>Output gain (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offset'
@@ -168,20 +173,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Offset of CV output (in %)
+            <digest>Offset of CV output (in %)
 </digest>
-        <description>Offset of CV output (in %).
+            <description>Offset of CV output (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='release'
@@ -189,20 +193,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Release time of CV output
+            <digest>Release time of CV output
 </digest>
-        <description>Release time of CV output (in ms).
+            <description>Release time of CV output (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='ramptime'
@@ -210,20 +213,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Ramp time for smoothing of each parameter
+            <digest>Ramp time for smoothing of each parameter
 </digest>
-        <description>Ramp time for smoothing each parameter (in ms).
+            <description>Ramp time for smoothing each parameter (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='35'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='35'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -231,26 +233,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale of CV output (in %)
+            <digest>Scale of CV output (in %)
 </digest>
-        <description>Scale of CV output (in %).
+            <description>Scale of CV output (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.avdog~' />
         <seealso name='dk.fourses~' />
         <seealso name='dk.gongue~' />
@@ -260,6 +261,6 @@
         <seealso name='dk.rungler~' />
         <seealso name='dk.ultrasound~' />
         <seealso name='dk.waveguidesnare~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

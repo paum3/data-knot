@@ -9,16 +9,17 @@
     <discussion>When the data coming in a <o>buffer~</o> it is unpacked as data and tagged as a <o>buffer~</o> and then packed back into a <o>buffer~</o> when being recalled. The actual <o>buffer~</o> name will change in the process, but the data will remain the same.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Sequence and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Sequence data out
 </digest>
@@ -59,6 +61,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='default' optional='1' type='symbol'>
             <digest>JSON file to load by default
 </digest>
@@ -68,129 +71,142 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears all sequence and probability data
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears all sequence and probability data
 </digest>
-        <description>Clears all sequence and probability data.
+            <description>Clears all sequence and probability data.
 </description>
-    </method>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dumps rest and skip probability lists out the dump outlet
+        </method>
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dumps rest and skip probability lists out the dump outlet
 </digest>
-        <description>Dumps rest and skip probability lists out the dump outlet for displaying loaded sequences.
+            <description>Dumps rest and skip probability lists out the dump outlet for displaying loaded sequences.
 </description>
-    </method>
-    <method name='float'>
-        <arglist>
-        </arglist>
-        <digest>Immediately jump to that sequence phase position
+        </method>
+        <method name='float'>
+            <arglist>
+                
+            </arglist>
+            <digest>Immediately jump to that sequence phase position
 </digest>
-        <description>Immediately jump to that sequence phase position (between 0. and 1.).
+            <description>Immediately jump to that sequence phase position (between 0. and 1.).
 </description>
-    </method>
-    <method name='int'>
-        <arglist>
-        </arglist>
-        <digest>Immediately jump to that sequence step position
+        </method>
+        <method name='int'>
+            <arglist>
+                
+            </arglist>
+            <digest>Immediately jump to that sequence step position
 </digest>
-        <description>Immediately jump to that sequence step position.
+            <description>Immediately jump to that sequence step position.
 </description>
-    </method>
-    <method name='jump'>
-        <arglist>
-        </arglist>
-        <digest>Jump to this position in the ramp immediately
+        </method>
+        <method name='jump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Jump to this position in the ramp immediately
 </digest>
-        <description>Jump to this position in the ramp immediately
+            <description>Jump to this position in the ramp immediately
 </description>
-    </method>
-    <method name='pause'>
-        <arglist>
-        </arglist>
-        <digest>Pause movement through the ramp (0/1)
+        </method>
+        <method name='pause'>
+            <arglist>
+                
+            </arglist>
+            <digest>Pause movement through the ramp (0/1)
 </digest>
-        <description>Pause movement through the ramp (0/1).
+            <description>Pause movement through the ramp (0/1).
 </description>
-    </method>
-    <method name='point'>
-        <arglist>
-        </arglist>
-        <digest>Add a single point to the sequence
+        </method>
+        <method name='point'>
+            <arglist>
+                
+            </arglist>
+            <digest>Add a single point to the sequence
 </digest>
-        <description>Add a single point to the sequence (for adding lists/buffers/etc...).
+            <description>Add a single point to the sequence (for adding lists/buffers/etc...).
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Prints summary info to the Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Prints summary info to the Max console
 </digest>
-        <description>Prints summary info to the Max console.
+            <description>Prints summary info to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Reads a pre-created sequence file
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Reads a pre-created sequence file
 </digest>
-        <description>Reads a pre-created sequence file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a file.
+            <description>Reads a pre-created sequence file directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a file.
 </description>
-    </method>
-    <method name='record'>
-        <arglist>
-        </arglist>
-        <digest>Enable recording of rhythmic pattern to use as a sequence
+        </method>
+        <method name='record'>
+            <arglist>
+                
+            </arglist>
+            <digest>Enable recording of rhythmic pattern to use as a sequence
 </digest>
-        <description>Enable recording of rhythmic pattern to use as a sequence.
+            <description>Enable recording of rhythmic pattern to use as a sequence.
 </description>
-    </method>
-    <method name='reset'>
-        <arglist>
-        </arglist>
-        <digest>Resets the position of the internal counter to zero
+        </method>
+        <method name='reset'>
+            <arglist>
+                
+            </arglist>
+            <digest>Resets the position of the internal counter to zero
 </digest>
-        <description>Resets the position of the internal counter to zero.
+            <description>Resets the position of the internal counter to zero.
 </description>
-    </method>
-    <method name='write'>
-        <arglist>
-        </arglist>
-        <digest>Write a file with all the sequence and probability data to disk
+        </method>
+        <method name='write'>
+            <arglist>
+                
+            </arglist>
+            <digest>Write a file with all the sequence and probability data to disk
 </digest>
-        <description>Write a file with all the sequence and probability data to disk.
+            <description>Write a file with all the sequence and probability data to disk.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='direction'
         type='list'
         size='1'
         get='1' set='1'
         >
-        <digest>Direction of step direction
+            <digest>Direction of step direction
 </digest>
-        <description>Direction of step direction (forward, reverse, random)
+            <description>Direction of step direction (forward, reverse, random)
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value='forward'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value='forward'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='restprob'
@@ -198,20 +214,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>List of probabilities of remaining silent for a step
+            <digest>List of probabilities of remaining silent for a step
 </digest>
-        <description>List of probabilities of remaining silent for a step. List length should be equal to your sequence length.
+            <description>List of probabilities of remaining silent for a step. List length should be equal to your sequence length.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='sequence'
@@ -219,20 +234,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>The contents of the sequence
+            <digest>The contents of the sequence
 </digest>
-        <description>The contents of the sequence where each value represents a value to store and recall later.
+            <description>The contents of the sequence where each value represents a value to store and recall later.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='skipprob'
@@ -240,31 +254,30 @@
         size='1'
         get='1' set='1'
         >
-        <digest>List of probabilities for skipping a step entirely
+            <digest>List of probabilities for skipping a step entirely
 </digest>
-        <description>List of probabilities for skipping a step entirely. List length should be equal to your sequence length.
+            <description>List of probabilities for skipping a step entirely. List length should be equal to your sequence length.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.datalooper~' />
         <seealso name='dk.quantizetime~' />
         <seealso name='dk.ramp' />
         <seealso name='dk.ramp~' />
         <seealso name='dk.sequenceclock~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

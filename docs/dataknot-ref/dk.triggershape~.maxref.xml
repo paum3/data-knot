@@ -9,16 +9,17 @@
     <discussion>The <at>offset</at> and <at>scale</at> attributes can be used to create dynamic processes like compressors, sidechains, and expanders as well as more conventional AHR envelopes.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Trigger/gate in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>AHR output
 </digest>
@@ -41,44 +43,47 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='bang'>
-        <arglist>
-        </arglist>
-        <digest>Equivalent of sending a trigger
+        
+        <method name='bang'>
+            <arglist>
+                
+            </arglist>
+            <digest>Equivalent of sending a trigger
 </digest>
-        <description>Equivalent of sending a trigger.
+            <description>Equivalent of sending a trigger.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='attack'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Ramp up time for the AHR envelope
+            <digest>Ramp up time for the AHR envelope
 </digest>
-        <description>Ramp up time for the AHR envelope (in ms).
+            <description>Ramp up time for the AHR envelope (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='attackcurve'
@@ -86,20 +91,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for attack of envelope
+            <digest>Curve for attack of envelope
 </digest>
-        <description>Curve for attack of envelope
+            <description>Curve for attack of envelope
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='curve'
@@ -107,20 +111,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for both attack and release
+            <digest>Curve for both attack and release
 </digest>
-        <description>Curve for both attack and release
+            <description>Curve for both attack and release
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='75'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='75'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='hold'
@@ -128,20 +131,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Hold time for AHR envelope
+            <digest>Hold time for AHR envelope
 </digest>
-        <description>Hold time for AHR envelope (in ms).
+            <description>Hold time for AHR envelope (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='offset'
@@ -149,20 +151,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Offset of generated envelope
+            <digest>Offset of generated envelope
 </digest>
-        <description>Offset of generated envelope
+            <description>Offset of generated envelope
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='release'
@@ -170,20 +171,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Release time for the AHR envelope
+            <digest>Release time for the AHR envelope
 </digest>
-        <description>Release time for the AHR envelope (in ms).
+            <description>Release time for the AHR envelope (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='releasecurve'
@@ -191,20 +191,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Curve for release of envelope
+            <digest>Curve for release of envelope
 </digest>
-        <description>Curve for release of envelope.
+            <description>Curve for release of envelope.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -212,26 +211,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Scale of generated envelope
+            <digest>Scale of generated envelope
 </digest>
-        <description>Scale of generated envelope (in %).
+            <description>Scale of generated envelope (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.lpg~' />
         <seealso name='dk.novelty~' />
         <seealso name='dk.onset~' />
@@ -240,6 +238,6 @@
         <seealso name='dk.triggerbounce~' />
         <seealso name='dk.triggercloud~' />
         <seealso name='dk.triggerlength~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

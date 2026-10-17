@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/mlpregressor">https://learn.flucoma.org/reference/mlpregressor</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Buffer and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Matched class
 </digest>
@@ -53,6 +55,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='default' optional='1' type='symbol'>
             <digest>JSON file to load by default
 </digest>
@@ -62,77 +65,82 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the loaded regressor
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the loaded regressor
 </digest>
-        <description>Clears the loaded regressor.
+            <description>Clears the loaded regressor.
 </description>
-    </method>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dumps regressor summary out the right-most outlet
+        </method>
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dumps regressor summary out the right-most outlet
 </digest>
-        <description>Dumps regressor summary out the right-most outlet.
+            <description>Dumps regressor summary out the right-most outlet.
 </description>
-    </method>
-    <method name='info'>
-        <arglist>
-        </arglist>
-        <digest>Print regressor metatdata/info to Max console
+        </method>
+        <method name='info'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print regressor metatdata/info to Max console
 </digest>
-        <description>Prints a summary of the regressor metatdata/info to the Max console.
+            <description>Prints a summary of the regressor metatdata/info to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Read a pre-trained regressor
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read a pre-trained regressor
 </digest>
-        <description>Reads a pre-trained regressor directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
+            <description>Reads a pre-trained regressor directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a <strong>.json</strong> file.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='outputmode'
         type='symbol'
         size=''
         get='1' set='1'
         >
-        <digest>Sets how the output values are returned
+            <digest>Sets how the output values are returned
 </digest>
-        <description>Sets how the output values are returned. The available options are:<br/>
+            <description>Sets how the output values are returned. The available options are:<br/>
 <ul>
 <li><strong>iterated</strong> = sends out pairs formatted as key-value pairs for sending directly to a synth algorithm (e.g. param1 0.0, param2, 0.5, param3, 1.0)</li>
 <li><strong>lacedlist</strong> = single list with all the key-value pairs combined into a single laced list (e.g. param1 0.0 param2 0.5 param3 1.0)</li>
 <li><strong>rawlist</strong> = single list with only the values (e.g. 0.0 0.5 1.0)</li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size=''
-            value='iterated'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size=''
+                value='iterated'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.regressorcreate~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

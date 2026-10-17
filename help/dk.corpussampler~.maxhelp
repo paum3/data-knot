@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 103.0, 93.0, 1189.0, 788.0 ],
+        "rect": [ 133.0, 101.0, 1189.0, 788.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
@@ -23,13 +23,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 103.0, 119.0, 1189.0, 762.0 ],
+                        "rect": [ 0.0, 26.0, 1189.0, 762.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -224,7 +224,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 66.0, 491.0, 33.0 ],
+                                    "patching_rect": [ 10.0, 66.0, 493.0, 33.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -434,7 +434,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -562,7 +562,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 1,
+                                            "minor": 2,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -1103,7 +1103,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1663,7 +1663,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1689,7 +1689,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -2750,7 +2750,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3279,7 +3279,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3973,7 +3973,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -3982,6 +3982,29 @@
                         "rect": [ 0.0, 26.0, 1189.0, 762.0 ],
                         "showontab": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "format": 6,
+                                    "id": "obj-23",
+                                    "maxclass": "flonum",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 526.0, 412.8312334885302, 68.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-31",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 526.0, 369.83123348853013, 104.0, 22.0 ],
+                                    "text": "route knearestdist"
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-6",
@@ -4332,8 +4355,8 @@
                                     "numinlets": 2,
                                     "numoutlets": 6,
                                     "outlettype": [ "signal", "signal", "", "signal", "signal", "" ],
-                                    "patching_rect": [ 206.5, 326.22082232568675, 194.0, 22.0 ],
-                                    "text": "dk.corpussampler~ @sensitivity 70"
+                                    "patching_rect": [ 207.0, 326.22082232568675, 338.0, 22.0 ],
+                                    "text": "dk.corpussampler~ @sensitivity 70 @knearestdist 1"
                                 }
                             },
                             {
@@ -4362,7 +4385,7 @@
                                     "numoutlets": 2,
                                     "offset": [ 0.0, 0.0 ],
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 276.5, 369.83123348853013, 235.0, 235.0 ],
+                                    "patching_rect": [ 276.0, 369.83123348853013, 235.0, 235.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -4700,21 +4723,21 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 686.5, 542.5761274099942, 659.25, 542.5761274099942, 659.25, 314.11041116284343, 216.0, 314.11041116284343 ],
+                                    "midpoints": [ 686.5, 542.5761274099942, 659.25, 542.5761274099942, 659.25, 314.11041116284343, 216.5, 314.11041116284343 ],
                                     "source": [ "obj-101", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 686.5, 640.6104111628433, 659.25, 640.6104111628433, 659.25, 314.11041116284343, 216.0, 314.11041116284343 ],
+                                    "midpoints": [ 686.5, 640.6104111628433, 659.25, 640.6104111628433, 659.25, 314.11041116284343, 216.5, 314.11041116284343 ],
                                     "source": [ "obj-11", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 686.5, 395.9665389293195, 659.25, 395.9665389293195, 659.25, 314.11041116284343, 216.0, 314.11041116284343 ],
+                                    "midpoints": [ 686.5, 395.9665389293195, 659.25, 395.9665389293195, 659.25, 314.11041116284343, 216.5, 314.11041116284343 ],
                                     "source": [ "obj-12", 0 ]
                                 }
                             },
@@ -4734,7 +4757,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 686.5, 726.0, 659.25, 726.0, 659.25, 314.22082232568675, 216.0, 314.22082232568675 ],
+                                    "midpoints": [ 686.5, 726.0, 659.25, 726.0, 659.25, 314.22082232568675, 216.5, 314.22082232568675 ],
                                     "source": [ "obj-27", 0 ]
                                 }
                             },
@@ -4760,6 +4783,12 @@
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-23", 0 ],
+                                    "source": [ "obj-31", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-101", 0 ],
                                     "source": [ "obj-4", 0 ]
                                 }
@@ -4767,7 +4796,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 380.5, 314.36041116284343, 216.0, 314.36041116284343 ],
+                                    "midpoints": [ 380.5, 314.36041116284343, 216.5, 314.36041116284343 ],
                                     "source": [ "obj-7", 0 ]
                                 }
                             },
@@ -4787,7 +4816,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-98", 0 ],
-                                    "midpoints": [ 860.958435, 395.9665389293195, 659.4792175, 395.9665389293195, 659.4792175, 314.11041116284343, 216.0, 314.11041116284343 ],
+                                    "midpoints": [ 860.958435, 395.9665389293195, 659.4792175, 395.9665389293195, 659.4792175, 314.11041116284343, 216.5, 314.11041116284343 ],
                                     "source": [ "obj-83", 0 ]
                                 }
                             },
@@ -4806,7 +4835,14 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-102", 0 ],
+                                    "midpoints": [ 344.1, 359.0260279071084, 285.5, 359.0260279071084 ],
                                     "source": [ "obj-98", 2 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-31", 0 ],
+                                    "source": [ "obj-98", 5 ]
                                 }
                             },
                             {
@@ -4838,7 +4874,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -5251,13 +5287,13 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1189.0, 762.0 ],
+                        "rect": [ 133.0, 127.0, 1189.0, 762.0 ],
                         "showontab": 1,
                         "boxes": [
                             {

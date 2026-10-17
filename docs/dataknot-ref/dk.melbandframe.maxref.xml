@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/loudness">https://learn.flucoma.org/reference/loudness</a><br/><a href="https://learn.flucoma.org/reference/melbands">https://learn.flucoma.org/reference/melbands</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Frame to analyze
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Melbands as list
 </digest>
@@ -47,25 +49,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='blocking'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Choose which thread to use for processing
+            <digest>Choose which thread to use for processing
 </digest>
-        <description>By default non-realtime objects use the Max main thread.<br/><br/>
+            <description>By default non-realtime objects use the Max main thread.<br/><br/>
 The available options are:<br/>
 <ul>
 <li><strong>0: Non-blocking</strong> = Use a dedicated worker thread (for longer jobs)
@@ -76,16 +81,15 @@ The available options are:<br/>
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='fftsettings'
@@ -93,9 +97,9 @@ The available options are:<br/>
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -115,16 +119,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='256 64 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='256 64 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='maxfreq'
@@ -132,20 +135,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The upper bound of the frequency band to use in analysis
+            <digest>The upper bound of the frequency band to use in analysis
 </digest>
-        <description>The upper bound of the frequency band to use in analysis, in Hz.
+            <description>The upper bound of the frequency band to use in analysis, in Hz.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='10000'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='10000'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='minfreq'
@@ -153,20 +155,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The lower bound of the frequency band to use in analysis
+            <digest>The lower bound of the frequency band to use in analysis
 </digest>
-        <description>The lower bound of the frequency band to use in analysis, in Hz.
+            <description>The lower bound of the frequency band to use in analysis, in Hz.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='numframes'
@@ -174,20 +175,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>How many samples to analyze
+            <digest>How many samples to analyze
 </digest>
-        <description>How many samples to analyse. The default of -1 indicates to analyse through to the end of the <o>buffer~.</o>
+            <description>How many samples to analyse. The default of -1 indicates to analyse through to the end of the <o>buffer~.</o>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='256'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='256'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='realtime'
@@ -195,20 +195,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Runs in high-priority thread for realtime performance
+            <digest>Runs in high-priority thread for realtime performance
 </digest>
-        <description>Runs in high-priority thread when fast realtime performance is required.
+            <description>Runs in high-priority thread when fast realtime performance is required.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='scale'
@@ -216,20 +215,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Scaling of the output value
+            <digest>Scaling of the output value
 </digest>
-        <description>This flag sets the scaling of the output value. It is either linear (0, by default) or in dB (1).
+            <description>This flag sets the scaling of the output value. It is either linear (0, by default) or in dB (1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='source'
@@ -237,20 +235,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The buffer to use as source material
+            <digest>The buffer to use as source material
 </digest>
-        <description>The <o>buffer~</o> to use as the source material to be pitch-tracked. The different channels of multichannel buffers will be processed sequentially.
+            <description>The <o>buffer~</o> to use as the source material to be pitch-tracked. The different channels of multichannel buffers will be processed sequentially.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='startframe'
@@ -258,26 +255,25 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Where in the <m>source</m> to start analysis.
+            <digest>Where in the <m>source</m> to start analysis.
 </digest>
-        <description>Where in <m>source</m> to start the analysis, in samples. The default is 0.
+            <description>Where in <m>source</m> to start the analysis, in samples. The default is 0.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.melbands~' />
         <seealso name='dk.mfccframe' />
@@ -285,6 +281,6 @@ windowssize 1000 also =&gt; fftsize 1024)
         <seealso name='dk.sineframe' />
         <seealso name='dk.spectralshapeframe' />
         <seealso name='dk.triggerframe~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

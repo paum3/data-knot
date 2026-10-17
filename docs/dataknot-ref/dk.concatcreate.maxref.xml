@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/kdtree">https://learn.flucoma.org/reference/kdtree</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='float'>
             <digest>Completion amount
 </digest>
@@ -47,65 +49,73 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the datasets
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the datasets
 </digest>
-        <description>Clears the internal datasets.
+            <description>Clears the internal datasets.
 </description>
-    </method>
-    <method name='print'>
-        <arglist>
-        </arglist>
-        <digest>Print summary info to Max console
+        </method>
+        <method name='print'>
+            <arglist>
+                
+            </arglist>
+            <digest>Print summary info to Max console
 </digest>
-        <description>Prints summary info including overall statistics to the Max console.
+            <description>Prints summary info including overall statistics to the Max console.
 </description>
-    </method>
-    <method name='read'>
-        <arglist>
-        </arglist>
-        <digest>Read an audio file for analysis
+        </method>
+        <method name='read'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read an audio file for analysis
 </digest>
-        <description>Reads a single audio file for analysis directly from an absolute path. With no additional argument, a file dialog will appear to choose a file.
+            <description>Reads a single audio file for analysis directly from an absolute path. With no additional argument, a file dialog will appear to choose a file.
 </description>
-    </method>
-    <method name='readfolder'>
-        <arglist>
-        </arglist>
-        <digest>Read an audio folder for analysis
+        </method>
+        <method name='readfolder'>
+            <arglist>
+                
+            </arglist>
+            <digest>Read an audio folder for analysis
 </digest>
-        <description>Reads an audio folder directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a folder.
+            <description>Reads an audio folder directly from a relative or absolute path. With no additional argument, a file dialog will appear to choose a folder.
 </description>
-    </method>
-    <method name='write'>
-        <arglist>
-        </arglist>
-        <digest>Write corpus to disk
+        </method>
+        <method name='write'>
+            <arglist>
+                
+            </arglist>
+            <digest>Write corpus to disk
 </digest>
-        <description>Write a <strong>.json</strong> file with all the descriptors and required metadata to disk.
+            <description>Write a <strong>.json</strong> file with all the descriptors and required metadata to disk.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.concatanalysis~' />
         <seealso name='dk.concatmatch' />
         <seealso name='dk.concatplayer~' />
         <seealso name='dk.concatsynth~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

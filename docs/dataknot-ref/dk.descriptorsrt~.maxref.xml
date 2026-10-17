@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithms have a look at these articles:<br/><a href="https://learn.flucoma.org/reference/loudness">https://learn.flucoma.org/reference/loudness</a><br/><a href="https://learn.flucoma.org/reference/spectralshape">https://learn.flucoma.org/reference/spectralshape</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptors as list
 </digest>
@@ -47,25 +49,28 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='fftsettings'
         type='list'
         size='3'
         get='1' set='1'
         >
-        <digest>FFT settings for analysis
+            <digest>FFT settings for analysis
 </digest>
-        <description>FFT settings consist of three numbers representing the window size,
+            <description>FFT settings consist of three numbers representing the window size,
 hop size and FFT size in samples:<br/><br/>
 The hop size and fft size can both be set to -1 (and are by
 default), with slightly different meanings:<br/>
@@ -85,16 +90,15 @@ windowssize 1000 also =&gt; fftsize 1024)
 </li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3'
-            value='512 128 512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3'
+                value='512 128 512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='history'
@@ -102,20 +106,19 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>The size of the history window for smoothing
+            <digest>The size of the history window for smoothing
 </digest>
-        <description>The size of the history window for smoothing.
+            <description>The size of the history window for smoothing.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='6'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='6'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='inputfilter'
@@ -123,9 +126,9 @@ windowssize 1000 also =&gt; fftsize 1024)
         size='1'
         get='1' set='1'
         >
-        <digest>Messages related to descriptor filtering
+            <digest>Messages related to descriptor filtering
 </digest>
-        <description>Messages related to descriptor filtering.<br/><br/>
+            <description>Messages related to descriptor filtering.<br/><br/>
 After sending the <m>filter</m> message you send a series of
 additional arguments that determine what descriptor is being
 filtered, how it is being filtered, as well as further filtering
@@ -174,16 +177,15 @@ You can join multiple queries using:<br/>
 Therefore a complete message would look as follows:<br/>
 <code>inputfilter loudness &lt; -45</code> or <code>inputfilter centroid &gt; 60 and flatness &lt; -80</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -191,20 +193,19 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Rate at which the frame is output (also sets the delay to make sure the window is analyzed)
+            <digest>Rate at which the frame is output (also sets the delay to make sure the window is analyzed)
 </digest>
-        <description>Rate at which the frame is output (also sets the delay to make sure the window is analyzed).
+            <description>Rate at which the frame is output (also sets the delay to make sure the window is analyzed).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='512'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='512'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='select'
@@ -212,20 +213,19 @@ Therefore a complete message would look as follows:<br/>
         size='8'
         get='1' set='1'
         >
-        <digest>Select a subset of descriptors to pass through
+            <digest>Select a subset of descriptors to pass through
 </digest>
-        <description>Allow only a subset of the descriptors to come out of the list output (<o>buffer~</o> output is unaffected).
+            <description>Allow only a subset of the descriptors to come out of the list output (<o>buffer~</o> output is unaffected).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='8'
-            value='loudness, loudness_derivative, centroid, centroid_derivative, flatness, flatness_derivative, pitch, pitch_confidence'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='8'
+                value='loudness, loudness_derivative, centroid, centroid_derivative, flatness, flatness_derivative, pitch, pitch_confidence'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='threshold'
@@ -233,32 +233,31 @@ Therefore a complete message would look as follows:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Loudness threshold below which no descriptors will be output
+            <digest>Loudness threshold below which no descriptors will be output
 </digest>
-        <description>Loudness threshold below which no descriptors will be output (in dB).
+            <description>Loudness threshold below which no descriptors will be output (in dB).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='-120'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='-120'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.concatanalysis~' />
         <seealso name='dk.kitchensinkrt~' />
         <seealso name='dk.melbandsrt~' />
         <seealso name='dk.mfccrt~' />
         <seealso name='dk.sinesrt~' />
         <seealso name='dk.spectralshapert~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

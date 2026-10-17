@@ -9,16 +9,17 @@
     <discussion>When working with hardware instruments it may be required to use <o>dk.triggerlength~</o> to make the single sample triggers from MSP register correctly. A trigger length of 5-10ms works fairly well across all equipment I have tested.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Trigger/gate and control in
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Trigger/gate output
 </digest>
@@ -47,44 +49,47 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='bang'>
-        <arglist>
-        </arglist>
-        <digest>Equivalent to sending a trigger
+        
+        <method name='bang'>
+            <arglist>
+                
+            </arglist>
+            <digest>Equivalent to sending a trigger
 </digest>
-        <description>Equivalent of sending a trigger to the inlet.
+            <description>Equivalent of sending a trigger to the inlet.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='activity'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Overall density of output (in %)
+            <digest>Overall density of output (in %)
 </digest>
-        <description>Overall density of output (in %).
+            <description>Overall density of output (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='40'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='40'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -92,26 +97,25 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Maximum delay time between outputs (in ms)
+            <digest>Maximum delay time between outputs (in ms)
 </digest>
-        <description>Maximum delay time between outputs (in ms).
+            <description>Maximum delay time between outputs (in ms).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='200'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='200'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.cvcontrollers~' />
         <seealso name='dk.cvcross~' />
         <seealso name='dk.cvgate~' />
@@ -125,6 +129,6 @@
         <seealso name='dk.triggerdelay~' />
         <seealso name='dk.triggerlength~' />
         <seealso name='dk.triggershape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

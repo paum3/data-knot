@@ -3,13 +3,13 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 1,
+            "minor": 2,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 117.0, 93.0, 917.0, 432.0 ],
+        "rect": [ 111.0, 104.0, 917.0, 432.0 ],
         "boxes": [
             {
                 "box": {
@@ -54,7 +54,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 1,
+                            "minor": 2,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -586,11 +586,11 @@
                 "box": {
                     "id": "obj-3",
                     "maxclass": "newobj",
-                    "numinlets": 5,
-                    "numoutlets": 5,
-                    "outlettype": [ "", "", "", "", "" ],
+                    "numinlets": 6,
+                    "numoutlets": 6,
+                    "outlettype": [ "", "", "", "", "", "" ],
                     "patching_rect": [ 63.0, 83.0, 345.0, 22.0 ],
-                    "text": "route signal int active done"
+                    "text": "route signal int active name done"
                 }
             },
             {
@@ -718,7 +718,7 @@
                     "destination": [ "obj-104", 0 ],
                     "hidden": 1,
                     "order": 2,
-                    "source": [ "obj-3", 4 ]
+                    "source": [ "obj-3", 5 ]
                 }
             },
             {
@@ -726,13 +726,13 @@
                     "destination": [ "obj-11", 0 ],
                     "hidden": 1,
                     "order": 0,
-                    "source": [ "obj-3", 4 ]
+                    "source": [ "obj-3", 5 ]
                 }
             },
             {
                 "patchline": {
                     "destination": [ "obj-12", 0 ],
-                    "midpoints": [ 235.5, 118.5, 39.5, 118.5 ],
+                    "midpoints": [ 202.9, 118.5, 39.5, 118.5 ],
                     "source": [ "obj-3", 2 ]
                 }
             },
@@ -747,7 +747,7 @@
                     "destination": [ "obj-98", 0 ],
                     "hidden": 1,
                     "order": 1,
-                    "source": [ "obj-3", 4 ]
+                    "source": [ "obj-3", 5 ]
                 }
             },
             {

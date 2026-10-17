@@ -9,16 +9,17 @@
     <discussion>The object also contains <at>random</at> and <at>glitch</at> based variations to the given <at>rate</at>, as well as a <at>weight</at> attribute for further adjusting how much variation is applied.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>From <o>dk.corpusmatch</o>
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Selected sample
 </digest>
@@ -41,56 +43,157 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
-        <objarg name='probability' optional='1' type='number'>
-            <digest>Probability of input passing through (in %)
+        
+        <objarg name='interval' optional='1' type='number'>
+            <digest>Rate of the metro timing
 </digest>
-            <description>Probability of input passing through (in %).
+            <description>The optional first argument sets an initial value for the time interval at which <o>dk.metro~</o> sends its output.
 </description>
         </objarg>
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        
+        <method name='bang'>
+            <arglist>
+                
+            </arglist>
+            <digest>Start the clock
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>A bang starts the <o>dk.metro~</o> object
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+        <method name='float'>
+            <arglist>
+                
+            </arglist>
+            <digest>Turn metro on/off or set the time interval
+</digest>
+            <description>Any number other than 0 starts the <o>dk.metro~</o> object. At regular intervals, <o>dk.metro~</o> sends a bang out the outlet. 0 stops <o>dk.metro~.</o>
+</description>
+        </method>
+        <method name='int'>
+            <arglist>
+                
+            </arglist>
+            <digest>Turn metro on/off or set the time interval
+</digest>
+            <description>Any number other than 0 starts the <o>dk.metro~</o> object. At regular intervals, <o>dk.metro~</o> sends a bang out the outlet. 0 stops <o>dk.metro~.</o>
+</description>
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
-        name='every'
+        name='active'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Lets every nth message through
+            <digest>Starts/stops metronome
 </digest>
-        <description>Lets every nth message through (minimum 1).
+            <description>Starts/stops the metronome.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+        <attribute
+        name='glitch'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Enable glitch timing in the rate
+</digest>
+            <description>When enabled, <at>glitch</at> varies the timing of the metronome using a look up table of skipping CD timing variation.
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='random'
+        type='int'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Enable random timing in the rate
+</digest>
+            <description>When enabled, <at>random</at> varies the timing of the metronome randomly.
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='rate'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>Rate of the metro timing (ms)
+</digest>
+            <description>Sets the value for the time interval (in ms) at which <o>dk.metro~</o> sends its output.
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='140'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+        <attribute
+        name='weight'
+        type='float'
+        size='1'
+        get='1' set='1'
+        >
+            <digest>How much variation from random/glitch is added
+</digest>
+            <description>The <at>weight</at> parameter impacts how much variation the <at>random</at> and <at>glitch</at> parameters apply. Setting the <at>weight</at> to zero essentially bypasses the random/glitch modes. Set in %.
+</description>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
+        </attribute>
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk' />
         <seealso name='metro~' />
         <seealso name='dk.datalooper~' />
@@ -99,6 +202,6 @@
         <seealso name='dk.ramp~' />
         <seealso name='dk.sequenceclock~' />
         <seealso name='dk.sequencedata~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

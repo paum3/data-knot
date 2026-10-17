@@ -9,16 +9,17 @@
     <discussion>In order to use this abstaction wtih your Erae Touch you must create a full-sized &quot;API Zone&quot; on your Touch using EraeLab and set it to &quot;Zone 0&quot;.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Dataset and control in
 </digest>
@@ -48,6 +49,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>XYZ position
 </digest>
@@ -83,25 +85,29 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clear LEDs
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clear LEDs
 </digest>
-        <description>Clear all LEDs. Applies to all the zones.
+            <description>Clear all LEDs. Applies to all the zones.
 </description>
-    </method>
-    <method name='color'>
-        <arglist>
-        </arglist>
-        <digest>Set the color mapping for the LEDs
+        </method>
+        <method name='color'>
+            <arglist>
+                
+            </arglist>
+            <digest>Set the color mapping for the LEDs
 </digest>
-        <description>Set the color mapping for the LEDs. The color is based on the 3rd dimension of the analyzed dataset and then is projected onto the Erae Touch&#39;s LEDs using one of several color maps.
+            <description>Set the color mapping for the LEDs. The color is based on the 3rd dimension of the analyzed dataset and then is projected onto the Erae Touch&#39;s LEDs using one of several color maps.
 The available options are:
 <strong>linear</strong> = Black - Blue - Green - Orange - Yellow map. The most perceptually accurate mapping.
 <strong>rainbow</strong> = Vivid rainbow colour map from blue to red with a small perceptual blind spot at yellow. Beware, the vivid colours may make you segment regions in your data on the basis of the colours in the map rather than the structure in your data.
@@ -111,36 +117,39 @@ The available options are:
 <strong>hsl</strong> = Even distribution based on Hue, Lightness, and Saturation. Offers wide visual contrast at the cost of distance accuracy in the data.
 As a rule of thumb linear offers the most accurate display and hsl offers the most visual contrast.
 </description>
-    </method>
-    <method name='initialize'>
-        <arglist>
-        </arglist>
-        <digest>Initialize and connect Erae Touch
+        </method>
+        <method name='initialize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Initialize and connect Erae Touch
 </digest>
-        <description>Initialize and connect Erae Touch. It should connect automatically but if it has not you can force it with this.
+            <description>Initialize and connect Erae Touch. It should connect automatically but if it has not you can force it with this.
 </description>
-    </method>
-    <method name='zones'>
-        <arglist>
-        </arglist>
-        <digest>Sets the amount of available zones
+        </method>
+        <method name='zones'>
+            <arglist>
+                
+            </arglist>
+            <digest>Sets the amount of available zones
 </digest>
-        <description>Sets the amount of available zones. Sets how the corpora are drawn to the available LEDs internally.
+            <description>Sets the amount of available zones. Sets how the corpora are drawn to the available LEDs internally.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.boppad' />
         <seealso name='dk.gridmatch' />
         <seealso name='dk.gridscale' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/datasetquery">https://learn.flucoma.org/reference/datasetquery</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Descriptor in
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Descriptor output if conditions are met
 </digest>
@@ -53,6 +55,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='filter' optional='1' type='symbol'>
             <digest>Messages related to descriptor filtering
 </digest>
@@ -62,22 +65,24 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='filter'
         type=''
         size='1'
         get='1' set='1'
         >
-        <digest>Messages related to descriptor filtering
+            <digest>Messages related to descriptor filtering
 </digest>
-        <description>Messages related to descriptor filtering.<br/><br/>
+            <description>Messages related to descriptor filtering.<br/><br/>
 After sending the <m>filter</m> message you send a series of
 additional arguments that determine what descriptor is being
 filtered, how it is being filtered, as well as further filtering
@@ -149,22 +154,21 @@ Therefore a complete message would look as follows:<br/>
 To reset the filtering you can send the following message:
 <code>filter reset</code>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.descriptorframe' />
         <seealso name='dk.descriptors~' />
         <seealso name='dk.descriptorsrt~' />
@@ -173,6 +177,6 @@ To reset the filtering you can send the following message:
         <seealso name='dk.gridscale' />
         <seealso name='dk.quantizepitch' />
         <seealso name='dk.schmitt' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

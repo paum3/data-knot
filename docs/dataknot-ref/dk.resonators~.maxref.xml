@@ -9,16 +9,17 @@
     <discussion>Based on the approach taken in CNMAT&#39;s <o>resonators~</o> algorithm. For more information visit <a href="https://cycling74.com/packages/cnmat-externals">https://cycling74.com/packages/cnmat-externals</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Audio and contron input
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (L)
 </digest>
@@ -65,68 +67,74 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-    <method name='clear'>
-        <arglist>
-        </arglist>
-        <digest>Clears the model settings
+        
+        <method name='clear'>
+            <arglist>
+                
+            </arglist>
+            <digest>Clears the model settings
 </digest>
-        <description>Clears the model settings
+            <description>Clears the model settings
 </description>
-    </method>
-    <method name='bang'>
-        <arglist>
-        </arglist>
-        <digest>Equivalent of sending a trigger when sent into right inlet
+        </method>
+        <method name='bang'>
+            <arglist>
+                
+            </arglist>
+            <digest>Equivalent of sending a trigger when sent into right inlet
 </digest>
-        <description>Equivalent of sending a trigger when sent into right inlet.
+            <description>Equivalent of sending a trigger when sent into right inlet.
 </description>
-    </method>
-    <method name='dump'>
-        <arglist>
-        </arglist>
-        <digest>Dump parameter names, ranges, and values
+        </method>
+        <method name='dump'>
+            <arglist>
+                
+            </arglist>
+            <digest>Dump parameter names, ranges, and values
 </digest>
-        <description>Dumps parameter names, ranges, and values out of the right-most outlet.
+            <description>Dumps parameter names, ranges, and values out of the right-most outlet.
 </description>
-    </method>
-    <method name='randomize'>
-        <arglist>
-        </arglist>
-        <digest>Randomize parameters
+        </method>
+        <method name='randomize'>
+            <arglist>
+                
+            </arglist>
+            <digest>Randomize parameters
 </digest>
-        <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
+            <description>Randomize parameters defined by the preset dictionary. An additional optional argument will randomize by a certain percentage.
 </description>
-    </method>
-	</methodlist>
-	<!--MESSAGES-->
+        </method>
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='duration'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Decay of resonant model (in %)
+            <digest>Decay of resonant model (in %)
 </digest>
-        <description>Decay of resonant model (in %).
+            <description>Decay of resonant model (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='gain'
@@ -134,20 +142,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Output gain
+            <digest>Output gain
 </digest>
-        <description>Output gain (in %).
+            <description>Output gain (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='model'
@@ -155,20 +162,19 @@
         size='3080'
         get='1' set='1'
         >
-        <digest>Select resonator model or submit list formated as frequency, gain, and decaryrate triples
+            <digest>Select resonator model or submit list formated as frequency, gain, and decaryrate triples
 </digest>
-        <description>Select resonator model or submit list formated as frequency, gain, and decaryrate triples.
+            <description>Select resonator model or submit list formated as frequency, gain, and decaryrate triples.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='3080'
-            value='bass'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='3080'
+                value='bass'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='impulse'
@@ -176,20 +182,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of impulse signal sent to algorithm
+            <digest>Amount of impulse signal sent to algorithm
 </digest>
-        <description>Amount of impulse signal sent to algorithm.
+            <description>Amount of impulse signal sent to algorithm.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='input'
@@ -197,20 +202,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of input signal sent to algorithm
+            <digest>Amount of input signal sent to algorithm
 </digest>
-        <description>Amount of input signal sent to algorithm.
+            <description>Amount of input signal sent to algorithm.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='35'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='35'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='inputgain'
@@ -218,20 +222,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of input sent directly to model when in realtime/combined modes
+            <digest>Amount of input sent directly to model when in realtime/combined modes
 </digest>
-        <description>Amount of input sent directly to model when in realtime/combined modes.
+            <description>Amount of input sent directly to model when in realtime/combined modes.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='mode'
@@ -239,9 +242,9 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Sets the actuation mode for audio input
+            <digest>Sets the actuation mode for audio input
 </digest>
-        <description>Sets the actuation mode for audio input.<br/>
+            <description>Sets the actuation mode for audio input.<br/>
 The available options are:<br/>
 <ul>
 <li><strong>0</strong> = no direct audio, triggers only</li>
@@ -249,16 +252,15 @@ The available options are:<br/>
 <li><strong>2</strong> = both direct and trigger audio)</li>
 </ul>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='list'
-            size='1'
-            value=''
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='list'
+                size='1'
+                value=''
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='noise'
@@ -266,20 +268,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of noise added to the impulse signal
+            <digest>Amount of noise added to the impulse signal
 </digest>
-        <description>Amount of noise added to the impulse signal.
+            <description>Amount of noise added to the impulse signal.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='10'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='10'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pickup'
@@ -287,20 +288,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Pickup parameter in impulse generator algorithm
+            <digest>Pickup parameter in impulse generator algorithm
 </digest>
-        <description>Pickup parameter in impulse generator algorithm.
+            <description>Pickup parameter in impulse generator algorithm.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='33'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='33'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='position'
@@ -308,20 +308,19 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Position parameter in impulse generator algorithm
+            <digest>Position parameter in impulse generator algorithm
 </digest>
-        <description>Position parameter in impulse generator algorithm.
+            <description>Position parameter in impulse generator algorithm.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='20'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='20'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='width'
@@ -329,26 +328,25 @@ The available options are:<br/>
         size='1'
         get='1' set='1'
         >
-        <digest>Width of the stereo spread of the model
+            <digest>Width of the stereo spread of the model
 </digest>
-        <description>Width of the stereo spread of the model.
+            <description>Width of the stereo spread of the model.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.convolver~' />
         <seealso name='dk.justfriends~' />
         <seealso name='dk.karplus~' />
@@ -359,6 +357,6 @@ The available options are:<br/>
         <seealso name='dk.sinusoids~' />
         <seealso name='dk.waveguidemesh~' />
         <seealso name='dk.waveguidesnare~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

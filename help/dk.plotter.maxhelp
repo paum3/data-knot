@@ -9,10 +9,343 @@
             "modernui": 1
         },
         "classnamespace": "box",
-        "rect": [ 134.0, 92.0, 891.0, 755.0 ],
+        "rect": [ 264.0, 108.0, 887.0, 755.0 ],
         "showrootpatcherontab": 0,
         "showontab": 0,
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 0,
+                    "patcher": {
+                        "fileversion": 1,
+                        "appversion": {
+                            "major": 9,
+                            "minor": 2,
+                            "revision": 0,
+                            "architecture": "x64",
+                            "modernui": 1
+                        },
+                        "classnamespace": "box",
+                        "rect": [ 264.0, 134.0, 887.0, 729.0 ],
+                        "showontab": 1,
+                        "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-8",
+                                    "maxclass": "number",
+                                    "minimum": 0,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 517.0, 189.0, 50.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 0 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "number[4]",
+                                            "parameter_mmax": 4.0,
+                                            "parameter_modmode": 3,
+                                            "parameter_shortname": "number[2]",
+                                            "parameter_type": 0
+                                        }
+                                    },
+                                    "varname": "number[1]"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-9",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 517.0, 231.0, 56.0, 22.0 ],
+                                    "text": "rotate $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-33",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 37.0, 680.0, 89.0, 21.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "selected point"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-18",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 47.0, 652.0, 68.0, 22.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-25",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 59.0, 187.0, 160.0, 22.0 ],
+                                    "text": "read corpus_plumbutter.json"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-10",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 4,
+                                    "outlettype": [ "", "", "clear", "" ],
+                                    "patching_rect": [ 59.0, 231.0, 129.99999999999997, 22.0 ],
+                                    "text": "dk.corpusmatch"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-32",
+                                    "maxclass": "number",
+                                    "maximum": 4,
+                                    "minimum": 2,
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "bang" ],
+                                    "parameter_enable": 1,
+                                    "patching_rect": [ 398.0, 189.0, 50.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "valueof": {
+                                            "parameter_initial": [ 4.0 ],
+                                            "parameter_initial_enable": 1,
+                                            "parameter_longname": "number[3]",
+                                            "parameter_mmax": 4.0,
+                                            "parameter_mmin": 2.0,
+                                            "parameter_modmode": 3,
+                                            "parameter_shortname": "number[2]",
+                                            "parameter_type": 0
+                                        }
+                                    },
+                                    "varname": "number[2]"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-29",
+                                    "maxclass": "message",
+                                    "numinlets": 2,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 398.0, 231.0, 109.0, 22.0 ],
+                                    "text": "numdimensions $1"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-6",
+                                    "linecount": 4,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 10.0, 66.0, 486.0, 60.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "You can rotate the dataset so that you can view the same data in a different orientation. A two dimensional dataset rotates 90 degrees so XY becomes YX. For >2 dimensional data you can rotate such that different dimensions correspond to color and size giving you a different perspective on the same exact data."
+                                }
+                            },
+                            {
+                                "box": {
+                                    "border": 0,
+                                    "filename": "helpname.js",
+                                    "id": "obj-60",
+                                    "ignoreclick": 1,
+                                    "jsarguments": [ "dk.plotter" ],
+                                    "maxclass": "jsui",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 10.0, 10.0, 209.83999633789062, 57.599853515625 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-4",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 584.0, 180.0, 94.0, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "adjust parameters"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-11",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 224.0, 178.0, 72.52890014648438, 40.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "load corpus"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "args": [ "@size", "large" ],
+                                    "bgmode": 0,
+                                    "border": 0,
+                                    "clickthrough": 0,
+                                    "enablehscroll": 0,
+                                    "enablevscroll": 0,
+                                    "id": "obj-19",
+                                    "lockeddragscroll": 0,
+                                    "lockedsize": 0,
+                                    "maxclass": "bpatcher",
+                                    "name": "dk.plotter.maxpat",
+                                    "numinlets": 1,
+                                    "numoutlets": 2,
+                                    "offset": [ 0.0, 0.0 ],
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 96.0, 278.0, 350.0, 350.0 ],
+                                    "viewvisibility": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-5",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 301.0, 188.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "1",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
+                                    "fontface": 1,
+                                    "hint": "",
+                                    "id": "obj-3",
+                                    "ignoreclick": 1,
+                                    "legacytextcolor": 1,
+                                    "maxclass": "textbutton",
+                                    "numinlets": 1,
+                                    "numoutlets": 3,
+                                    "outlettype": [ "", "", "int" ],
+                                    "parameter_enable": 0,
+                                    "patching_rect": [ 681.0, 190.0, 20.0, 20.0 ],
+                                    "rounded": 60.0,
+                                    "saved_attribute_attributes": {
+                                        "bgcolor": {
+                                            "expression": "themecolor.lesson_step_circle"
+                                        }
+                                    },
+                                    "text": "2",
+                                    "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
+                                }
+                            }
+                        ],
+                        "lines": [
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-19", 0 ],
+                                    "source": [ "obj-10", 1 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-18", 1 ],
+                                    "source": [ "obj-19", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-10", 0 ],
+                                    "source": [ "obj-25", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-19", 0 ],
+                                    "midpoints": [ 407.5, 265.5, 105.5, 265.5 ],
+                                    "source": [ "obj-29", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-29", 0 ],
+                                    "source": [ "obj-32", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-9", 0 ],
+                                    "source": [ "obj-8", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
+                                    "destination": [ "obj-19", 0 ],
+                                    "midpoints": [ 526.5, 265.5, 105.5, 265.5 ],
+                                    "source": [ "obj-9", 0 ]
+                                }
+                            }
+                        ],
+                        "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
+                    },
+                    "patching_rect": [ 38.0, 357.0, 49.0, 22.0 ],
+                    "text": "p rotate"
+                }
+            },
             {
                 "box": {
                     "id": "obj-4",
@@ -29,7 +362,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -53,7 +386,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-2",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -86,7 +419,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "clear", "" ],
-                                    "patching_rect": [ 31.0, 281.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 31.0, 281.0, 130.0, 22.0 ],
                                     "text": "dk.corpusmatch"
                                 }
                             },
@@ -398,7 +731,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-18", 0 ],
-                                    "midpoints": [ 65.16666666666667, 315.5, 260.5, 315.5 ],
+                                    "midpoints": [ 77.5, 315.5, 260.5, 315.5 ],
                                     "order": 2,
                                     "source": [ "obj-10", 1 ]
                                 }
@@ -413,7 +746,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-20", 0 ],
-                                    "midpoints": [ 65.16666666666667, 315.5, 515.5, 315.5 ],
+                                    "midpoints": [ 77.5, 315.5, 515.5, 315.5 ],
                                     "order": 0,
                                     "source": [ "obj-10", 1 ]
                                 }
@@ -505,7 +838,7 @@
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 303.0, 89.0, 22.0 ],
+                    "patching_rect": [ 38.0, 314.0, 89.0, 22.0 ],
                     "text": "p \"color & size\""
                 }
             },
@@ -525,7 +858,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -665,7 +998,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 4,
                                     "outlettype": [ "", "", "clear", "" ],
-                                    "patching_rect": [ 59.0, 231.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 59.0, 231.0, 129.99999999999997, 22.0 ],
                                     "text": "dk.corpusmatch"
                                 }
                             },
@@ -693,7 +1026,7 @@
                                         }
                                     },
                                     "text": "https://learn.flucoma.org/reference/pca/",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -799,7 +1132,7 @@
                                         }
                                     },
                                     "text": "https://learn.flucoma.org/reference/umap/",
-                                    "textcolor": [ 0.618934978328545, 0.744701397656435, 0.953750108255376, 1.0 ]
+                                    "textcolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ]
                                 }
                             },
                             {
@@ -879,7 +1212,7 @@
                             {
                                 "box": {
                                     "angle": 270.0,
-                                    "bgcolor": [ 0.458595350062755, 0.458595237564901, 0.458595266962388, 1.0 ],
+                                    "bgcolor": [ 0.4585953500627549, 0.4585952375649011, 0.45859526696238767, 1.0 ],
                                     "id": "obj-54",
                                     "maxclass": "panel",
                                     "mode": 0,
@@ -1061,7 +1394,7 @@
                         ],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 336.0, 156.0, 22.0 ],
+                    "patching_rect": [ 38.0, 396.0, 156.0, 22.0 ],
                     "text": "p \"dimensionality reduction\""
                 }
             },
@@ -1081,13 +1414,13 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [],
                         "lines": [],
                         "toolbaradditions": [ "Data Knot", "data_knot", "dataknot" ]
                     },
-                    "patching_rect": [ 38.0, 380.0, 25.0, 22.0 ],
+                    "patching_rect": [ 38.0, 440.0, 25.0, 22.0 ],
                     "text": "p ?"
                 }
             },
@@ -1107,7 +1440,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -1454,7 +1787,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -1755,7 +2088,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -2160,7 +2493,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 134.0, 118.0, 891.0, 729.0 ],
+                        "rect": [ 0.0, 26.0, 887.0, 729.0 ],
                         "showontab": 1,
                         "boxes": [
                             {
@@ -2173,8 +2506,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 666.0, 392.0, 99.0, 40.0 ],
-                                    "presentation_linecount": 2,
+                                    "patching_rect": [ 666.0, 392.0, 101.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -2233,7 +2565,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 534.0, 265.0, 99.0, 40.0 ],
+                                    "patching_rect": [ 534.0, 265.0, 101.0, 40.0 ],
                                     "saved_attribute_attributes": {
                                         "textcolor": {
                                             "expression": "themecolor.theme_textcolor"
@@ -2559,6 +2891,16 @@
             "obj-38::obj-2::obj-32::obj-80::obj-26::obj-17::obj-70": [ "live.text[2]", "live.text", 0 ],
             "obj-38::obj-39": [ "live.numbox", "live.numbox", 0 ],
             "obj-3::obj-32": [ "number[2]", "number[2]", 0 ],
+            "obj-5::obj-32": [ "number[3]", "number[2]", 0 ],
+            "obj-5::obj-8": [ "number[4]", "number[2]", 0 ],
+            "parameterbanks": {
+                "0": {
+                    "index": 0,
+                    "name": "",
+                    "parameters": [ "-", "-", "-", "-", "-", "-", "-", "-" ],
+                    "buttons": [ "-", "-", "-", "-", "-", "-", "-", "-" ]
+                }
+            },
             "parameter_overrides": {
                 "obj-38::obj-2::obj-32::obj-80::obj-26::obj-17::obj-69": {
                     "parameter_longname": "live.text[3]"

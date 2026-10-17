@@ -9,16 +9,17 @@
     <discussion>If you want to learn more about the underlying algorithm have a look at this article:<br/><a href="https://learn.flucoma.org/reference/kdtree">https://learn.flucoma.org/reference/kdtree</a>
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='list'>
             <digest>Position and <o>buffer~</o> to play from
 </digest>
@@ -30,6 +31,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='signal'>
             <digest>Audio output (left)
 </digest>
@@ -47,36 +49,38 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='loudnesscomp'
         type='float'
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of loudness compensation to apply
+            <digest>Amount of loudness compensation to apply
 </digest>
-        <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
+            <description>Amount of loudness compensation to apply (bewteen -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='50'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='50'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='pitchcomp'
@@ -84,20 +88,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of pitch compensation to apply
+            <digest>Amount of pitch compensation to apply
 </digest>
-        <description>Amount of pitch compensation to apply (between -100 and 100%).
+            <description>Amount of pitch compensation to apply (between -100 and 100%).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='0'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='0'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='rate'
@@ -105,20 +108,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Rate of concatenation
+            <digest>Rate of concatenation
 </digest>
-        <description>Rate of matching/playback in the concatenation engine (in %).
+            <description>Rate of matching/playback in the concatenation engine (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='size'
@@ -126,20 +128,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Size of grain to play back
+            <digest>Size of grain to play back
 </digest>
-        <description>Size of grain to play back, in %.
+            <description>Size of grain to play back, in %.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='150'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='speed'
@@ -147,20 +148,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Playback speed
+            <digest>Playback speed
 </digest>
-        <description>Sets the playback speed for each individual grain.
+            <description>Sets the playback speed for each individual grain.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='steal'
@@ -168,20 +168,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Whether poly voice stealing is enabled
+            <digest>Whether poly voice stealing is enabled
 </digest>
-        <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
+            <description>Sets whether voice stealing is enabled, which allows new samples to start when previous ones are still sounding.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='width'
@@ -189,20 +188,19 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Panning width
+            <digest>Panning width
 </digest>
-        <description>Sets the random distribution width for the grain panning.
+            <description>Sets the random distribution width for the grain panning.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='window'
@@ -210,9 +208,9 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Window function for playback
+            <digest>Window function for playback
 </digest>
-        <description>Sets the window function for the grain playback.&quot;
+            <description>Sets the window function for the grain playback.&quot;
 The available options are:
 <strong>sine</strong>
 <strong>hann</strong>
@@ -224,16 +222,15 @@ The available options are:
 <strong>blackman</strong>
 <strong>square</strong>
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='symbol'
-            size='1'
-            value='sine'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='symbol'
+                size='1'
+                value='sine'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='voices'
@@ -241,30 +238,29 @@ The available options are:
         size='1'
         get='1' set='1'
         >
-        <digest>Amount of polyphony
+            <digest>Amount of polyphony
 </digest>
-        <description>Sets the amount of polyphony available for sample playback.
+            <description>Sets the amount of polyphony available for sample playback.
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='64'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='64'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.concatanalysis~' />
         <seealso name='dk.concatcreate' />
         <seealso name='dk.concatmatch' />
         <seealso name='dk.concatsynth~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>

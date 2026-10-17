@@ -9,16 +9,17 @@
     <discussion>Although you can send in bangs as well as triggers/gates, when sending in a bang, only a bang will come out and not a trigger/gate as well.
 </discussion>
 
-	<metadatalist>
-		<metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
-		<metadata name='tag'>Machine Learning</metadata>
-		<metadata name='tag'>Audio Analysis</metadata>
-		<metadata name='tag'>Onset Detection</metadata>
-		<metadata name='tag'>Corpus Playback</metadata>
-	</metadatalist>
+    <metadatalist>
+        <metadata name='author'>Rodrigo Constanzo, FluCoMa Project</metadata>
+        <metadata name='tag'>Machine Learning</metadata>
+        <metadata name='tag'>Audio Analysis</metadata>
+        <metadata name='tag'>Onset Detection</metadata>
+        <metadata name='tag'>Corpus Playback</metadata>
+    </metadatalist>
 
     <!-- INLETS -->
     <inletlist>
+        
         <inlet id='0' type='signal'>
             <digest>Input to filter
 </digest>
@@ -36,6 +37,7 @@
 
     <!-- OUTLETS -->
     <outletlist>
+        
         <outlet id='0' type='list'>
             <digest>Bangs/lists/buffer output
 </digest>
@@ -65,6 +67,7 @@
 
     <!-- ARGUMENTS -->
     <objarglist>
+        
         <objarg name='probability' optional='1' type='number'>
             <digest>Probability of input passing through (in %)
 </digest>
@@ -74,33 +77,34 @@
     </objarglist>
     <!-- ARGUMENTS -->
 
-    <!--MESSAGES-->
+    <!-- MESSAGES -->
     <methodlist>
-	</methodlist>
-	<!--MESSAGES-->
+        
+    </methodlist>
+    <!-- MESSAGES -->
 
-	<!--ATTRIBUTES-->
-	<attributelist>
+    <!-- ATTRIBUTES -->
+    <attributelist>
+        
         <attribute
         name='every'
         type='int'
         size='1'
         get='1' set='1'
         >
-        <digest>Lets every nth message through
+            <digest>Lets every nth message through
 </digest>
-        <description>Lets every nth message through (minimum 1).
+            <description>Lets every nth message through (minimum 1).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='int'
-            size='1'
-            value='1'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='int'
+                size='1'
+                value='1'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
         <attribute
         name='probability'
@@ -108,32 +112,31 @@
         size='1'
         get='1' set='1'
         >
-        <digest>Probability of input passing through (in %)
+            <digest>Probability of input passing through (in %)
 </digest>
-        <description>Probability of input passing through (in %).
+            <description>Probability of input passing through (in %).
 </description>
-
-        <attributelist>
-            <attribute
-            name='default'
-            type='float'
-            size='1'
-            value='100'
-            get='1' set='1'
-            />
-        </attributelist>
+            <attributelist>
+                <attribute
+                name='default'
+                type='float'
+                size='1'
+                value='100'
+                get='1' set='1'
+                />
+            </attributelist>
         </attribute>
-	</attributelist>
-	<!--ATTRIBUTES-->
+    </attributelist>
+    <!-- ATTRIBUTES -->
 
-	<!-- SEEALSO -->
-	<seealsolist>
+    <!-- SEEALSO -->
+    <seealsolist>
         <seealso name='dk.novelty~' />
         <seealso name='dk.onset~' />
         <seealso name='dk.spectralonset~' />
         <seealso name='dk.triggerbounce~' />
         <seealso name='dk.triggercloud~' />
         <seealso name='dk.triggershape~' />
-	</seealsolist>
-	<!-- SEEALSO -->
+    </seealsolist>
+    <!-- SEEALSO -->
 </c74object>
