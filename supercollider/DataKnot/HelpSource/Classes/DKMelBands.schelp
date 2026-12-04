@@ -1,0 +1,14 @@
+class:: DKMelBands
+summary:: Onset based realtime mel band analysis (dk.melbands~)
+categories:: Libraries>DataKnot
+related:: Classes/DKDescriptors, Classes/DKMFCC
+
+description::
+Same as link::Classes/DKDescriptors:: (see there for all the methods) but returns 40 mel bands (200 Hz - 10 kHz), loudness weighted mean.
+
+examples::
+code::
+s.boot;
+b = DKMelBands(s, action: { |v| v.round(0.001).postln });
+b.free;
+::

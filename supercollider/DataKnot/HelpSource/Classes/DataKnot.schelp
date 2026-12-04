@@ -1,0 +1,36 @@
+class:: DataKnot
+summary:: Shared settings and helpers of Data Knot for SuperCollider
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot
+
+description::
+Constants and helpers used by the DK classes. See link::Guides/DataKnot:: for an overview.
+
+classmethods::
+
+method:: version
+method:: descriptorNames
+The names of the 8 descriptors, in order.
+
+method:: packagePath
+Root of the Data Knot repository. By default this is two folders above the quark, i.e. it assumes the quark is used from code::data-knot/supercollider/DataKnot::.
+
+method:: maxPackagePath
+Set this to the Data Knot (Max) package folder if the quark lives somewhere else, so corpora saved with an code::EXAMPLE/:: path and code::DataKnot.corporaPath:: still work.
+
+method:: corporaPath
+The folder of the example corpora.
+
+method:: miscPath
+The folder of the example classifiers / regressors.
+
+method:: quarkPath
+
+method:: srMultiplier
+The factor Data Knot uses to keep analysis windows the same length at all sample rates (1 at 44.1/48k, 2 at 88.2/96k...).
+
+method:: sensitivityToThresholds
+The on/off thresholds (dB) for a sensitivity value (0-100).
+
+method:: hiddenLayersFor
+The default hidden layers of the neural networks.

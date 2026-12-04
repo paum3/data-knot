@@ -1,0 +1,131 @@
+class:: DKCorpus
+summary:: Create, read, write and match Data Knot corpora (dk.corpuscreate, dk.corpusmatch)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/DKCorpusSampler, Classes/DKDescriptors
+
+description::
+A corpus is a collection of one-shot samples together with their analysis. DKCorpus reads and writes the same .json format as Data Knot for Max ("Corpus Sampler Analysis"), so the corpora in code::media/Corpora:: and those you made in Max can be used directly, and corpora made here can be used in Max.
+
+Entries have 1-based ids, in alphabetical file order (as in Max). Every entry is analyzed at 3 time scales: code::\short:: (first 256 samples), code::\medium:: (first 4410 samples) and code::\all:: (whole file), with 8 descriptors (see link::Classes/DKDescriptors::), 40 mel bands and 13 MFCCs + stats.
+
+For matching, the descriptors are robust scaled (median / inter quartile range) and put into a link::Classes/FluidKDTree::. You can choose which descriptors to match on, how much each one weighs, and filter the entries.
+
+classmethods::
+
+method:: read
+Read a corpus .json file. The samples are looked for in the path saved in the file, then next to the .json file (see link::#-samplesFolder::), and loaded into 2 channel Buffers.
+argument:: server
+argument:: path
+argument:: action
+Called with the corpus when everything is loaded and ready for matching.
+argument:: loadBuffers
+Load the samples (default true).
+
+method:: analyze
+Analyze a folder of sound files into a new corpus.
+argument:: server
+argument:: folder
+A folder (all sound files in it) or a single sound file.
+argument:: action
+Called with the corpus when done.
+argument:: savePath
+Optional: write the .json file there.
+argument:: info
+Optional Event with code::title, artist, description, dateCreated, url, comment::.
+argument:: progress
+Optional function called with code::(amount 0-1, index, file):: after each file.
+
+method:: new
+An empty corpus.
+
+instancemethods::
+
+method:: write
+Write the corpus as a Data Knot .json file.
+
+method:: size
+Number of entries.
+
+method:: ids
+The entry ids (Strings).
+
+method:: entry
+All the information about an entry as an Event (file, buffer, loudness, duration, descriptors at each time scale...).
+
+method:: descriptorsFor
+The 8 descriptors of an entry at a time scale.
+
+method:: play
+Play an entry. Returns the Synth.
+
+method:: buffers
+The sample Buffers (always 2 channels), in id order.
+
+method:: files
+The sample paths, in id order.
+
+method:: samplesFolder
+Get or set the folder of the samples (setting it reloads the buffers).
+
+method:: datasets
+All the analysis datasets: a Dictionary of name (e.g. code::"descriptors_256"::, code::"mfccs_all"::) -> Dictionary of id -> values.
+
+method:: coll
+Per entry information, as in Max: 40 mel bands, loudness, channels, duration (ms), time centroid (ms), pitch.
+
+method:: meta
+The metadata of the corpus.
+
+method:: prepare
+Set all the matching settings at once and rebuild the tree.
+argument:: timescale
+code::\short::, code::\medium:: or code::\all::.
+argument:: selection
+Descriptors to match on, as indices or names, e.g. code::[\loudness, \centroid, \flatness]::.
+argument:: weights
+One weight per selected descriptor.
+argument:: filter
+A function code::{ |descriptors, id| ... }:: returning true for the entries to keep.
+argument:: action
+
+method:: timescale
+method:: selection
+method:: weights
+method:: filter
+Change one matching setting (rebuilds the tree).
+
+method:: clearFilter
+Use all the entries again.
+
+method:: match
+Language side matching.
+argument:: values
+8 descriptors, e.g. from link::Classes/DKDescriptors::.
+argument:: action
+Called with an Array of ids, nearest first.
+argument:: k
+Number of neighbours.
+
+method:: tree
+method:: lookupSet
+The link::Classes/FluidKDTree:: and the lookup link::Classes/FluidDataSet:: (id, bufnum, loudness, channels, duration of every entry) used for server side matching.
+
+method:: print
+Post a summary.
+
+method:: free
+Free the buffers and the FluCoMa objects.
+
+examples::
+code::
+s.options.memSize = 2 ** 16;
+s.boot;
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json", { |c| c.print });
+c.entry(3);
+c.play(3);
+c.match(c.descriptorsFor(3), { |ids| ids.postln }, 5);
+
+// match only on loudness and centroid, centroid 2x more important, only loud samples
+c.prepare(\short, [\loudness, \centroid], [1, 2], { |d| d.loudness > -20 });
+c.free;
+::

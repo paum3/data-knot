@@ -1,0 +1,81 @@
+class:: DKCorpusSampler
+summary:: Low latency corpus based sampler (dk.corpussampler~)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/DKCorpus, Classes/DKDescriptors
+
+description::
+For every onset of the input, plays the sample of a link::Classes/DKCorpus:: whose descriptors are the closest to the input's. Combines link::Classes/DKDescriptors::, the matching of link::Classes/DKCorpus:: and a polyphonic sample player, all inside a single synth: onset detection, analysis, scaling, link::Classes/FluidKDTree:: query and playback happen on the server, the language is only notified afterwards.
+
+classmethods::
+
+method:: new
+argument:: server
+argument:: corpus
+A link::Classes/DKCorpus:: (it can still be loading).
+argument:: in
+Input bus. Default: the first hardware input.
+argument:: out
+Output bus (stereo).
+argument:: action
+Called with code::(id, descriptors (Event), sampler):: every time a sample is played.
+argument:: sensitivity
+argument:: floor
+argument:: lockout
+argument:: inputMode
+argument:: in2
+Onset detection settings, see link::Classes/DKDescriptors::.
+argument:: numNeighbours
+How many neighbours are fetched (used by round robin).
+argument:: roundRobin
+1 = never play the same sample twice in a row (picks one of the other neighbours instead).
+argument:: loudnessComp
+0-100 %: how much the sample's loudness is moved to the loudness of the input.
+argument:: amp
+argument:: rate
+Playback rate.
+argument:: numVoices
+Polyphony.
+argument:: target
+argument:: addAction
+argument:: autoStart
+
+instancemethods::
+
+method:: timescale
+method:: selection
+method:: weights
+method:: filter
+method:: clearFilter
+Matching settings, forwarded to the corpus (see link::Classes/DKCorpus#-prepare::).
+
+method:: sensitivity
+method:: floor
+method:: lockout
+method:: inputMode
+method:: active
+method:: roundRobin
+method:: loudnessComp
+method:: amp
+method:: rate
+Set parameters while running.
+
+method:: lastMatch
+Id of the last played entry.
+
+method:: onsetBus
+method:: gateBus
+method:: playBus
+Audio buses with the onset trigger, the onset gate, and a trigger when a sample starts playing.
+
+method:: free
+
+examples::
+code::
+s.options.memSize = 2 ** 16;
+s.boot;
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+p = DKCorpusSampler(s, c, action: { |id, d| [id, d.loudness].postln });
+p.selection = [\loudness, \centroid];
+p.loudnessComp = 100;
+p.free; c.free;
+::

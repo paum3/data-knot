@@ -1,0 +1,14 @@
+class:: DKMFCC
+summary:: Onset based realtime MFCC analysis (dk.mfcc~)
+categories:: Libraries>DataKnot
+related:: Classes/DKDescriptors, Classes/DKClassifier
+
+description::
+Same as link::Classes/DKDescriptors:: (see there for all the methods) but analyzes 13 MFCCs (coefficients 1-13, 200 Hz - 12 kHz) and returns their loudness weighted mean, standard deviation, low and high, plus the same 4 stats of their derivative: 104 values, ordered stat by stat (13 coefficients each). This is the analysis Data Knot uses for classification, see link::Classes/DKClassifier::.
+
+examples::
+code::
+s.boot;
+m = DKMFCC(s, action: { |v| v[0..12].round(0.1).postln });
+m.free;
+::

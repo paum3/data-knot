@@ -1,0 +1,105 @@
+class:: DKDescriptors
+summary:: Onset based realtime descriptor analysis (dk.descriptors~)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/DKMFCC, Classes/DKMelBands, Classes/DKOnset, Classes/DKCorpusSampler
+
+description::
+Listens to an audio bus and, for every onset, analyzes the first 256 samples (relative to 44.1k, so 512 at 96k etc.) with the same settings as Data Knot:
+
+numberedlist::
+## loudness (dB, mean)
+## loudness derivative
+## spectral centroid (MIDI, loudness weighted mean)
+## centroid derivative
+## spectral flatness (dB, loudness weighted mean)
+## flatness derivative
+## pitch (MIDI, loudness weighted median; 27.487 = no pitch)
+## pitch confidence (0-1)
+::
+
+The input is recorded continuously into a rolling buffer on the server. When link::Classes/DKOnset:: fires, a chain of FluCoMa buffer processes (loudness, spectral shape, pitch, stats) is triggered from inside the synth, so nothing goes through the language until the result is ready. The result is written to link::#-outBuffer::, a trigger is written to link::#-readyBus:: and link::#-action:: is called.
+
+link::Classes/DKMFCC:: and link::Classes/DKMelBands:: work exactly the same way, with other analyses. All three inherit from DKAnalyzer.
+
+classmethods::
+
+method:: new
+argument:: server
+The server (must be booted).
+argument:: in
+Audio bus (index or link::Classes/Bus::) to analyze. Default: the first hardware input.
+argument:: action
+Function called with code::(values, analyzer):: after every analysis.
+argument:: sensitivity
+Onset sensitivity, 0-100 %.
+argument:: floor
+Onset noise floor in dB.
+argument:: lockout
+Minimum time between onsets in ms.
+argument:: inputMode
+0 = mic, 1 = Sensory Percussion sensor, 2 = contact mic, 3 = SP sensor onsets + code::in2:: analysis, 4 = contact mic onsets + code::in2:: analysis, 5 = code::in:: onsets + code::in2:: analysis.
+argument:: in2
+Secondary input for input modes 3-5 (default: the bus after code::in::).
+argument:: numFrames
+Analysis window in samples, relative to 44.1k (default 256).
+argument:: target
+Target for the analysis synth.
+argument:: addAction
+Add action for the analysis synth (default code::\addToTail::, after the sources).
+argument:: autoStart
+Start immediately.
+
+instancemethods::
+
+method:: action
+Function called with code::(values, analyzer):: after every analysis.
+
+method:: values
+The last analysis result.
+
+method:: asEvent
+The last (or the given) values as an Event: code::(loudness: -20, centroid: 70, ...)::.
+
+method:: outBuffer
+A Buffer (one frame per value) always holding the latest result, for use on the server.
+
+method:: onsetBus
+Audio bus with the onset trigger.
+
+method:: gateBus
+Audio bus with the onset gate.
+
+method:: readyBus
+Audio bus with a trigger every time a new result is in link::#-outBuffer::.
+
+method:: sensitivity
+method:: floor
+method:: lockout
+method:: inputMode
+method:: active
+Set the parameters while running.
+
+method:: start
+Start (if created with code::autoStart: false::).
+
+method:: free
+Stop and free all the resources.
+
+examples::
+code::
+s.boot;
+d = DKDescriptors(s, action: { |values, analyzer| analyzer.asEvent(values).postln });
+d.sensitivity = 70;
+d.free;
+
+// on the server
+d = DKDescriptors(s);
+(
+x = {
+	var ready = In.ar(d.readyBus);
+	var vals = BufRd.kr(1, d.outBuffer, (0..7), 0, 1);
+	SinOsc.ar(Latch.ar(K2A.ar(vals[2].midicps), ready)) * Decay2.ar(ready, 0.002, 0.3) * 0.2 ! 2
+}.play(addAction: \addToTail);
+)
+x.free; d.free;
+::

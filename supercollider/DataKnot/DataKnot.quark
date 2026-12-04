@@ -1,0 +1,11 @@
+(
+	name: "DataKnot",
+	summary: "Machine learning tools for low latency real-time performance: onset detection, onset based descriptor analysis, corpus analysis/matching/playback, classification and regression. A SuperCollider port of Data Knot for Max, built on FluCoMa.",
+	author: "Rodrigo Constanzo (Data Knot), SuperCollider port",
+	version: "0.1.0",
+	license: "BSD 3-Clause",
+	url: "https://github.com/rconstanzo/data-knot",
+	schelp: "Guides/DataKnot",
+	dependencies: [],
+	since: "2026",
+)

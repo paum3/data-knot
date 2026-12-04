@@ -1,0 +1,322 @@
+/*
+DKAnalyzer and subclasses: onset based, low latency, realtime analysis of an audio bus.
+Ports of dk.descriptors~ (DKDescriptors), dk.mfcc~ (DKMFCC) and dk.melbands~ (DKMelBands).
+
+How it works (same strategy as the Max version):
+- the input is recorded continuously into a "double" rolling buffer (every sample is written twice,
+  at position p and p + N) so an analysis window never wraps around
+- DKOnset detects an onset, the position is latched and after numFrames samples have been recorded
+  a chain of FluCoMa buffer processes runs on the server, triggered from inside the synth
+  (FluidBuf*.kr with blocking: 1), each stage firing the next one with Done.kr
+- the result is written into outBuffer (so other synths can use it straight away), sent to the
+  language (action), and a "ready" trigger is written to the trigger bus
+
+Nothing goes through the language between the onset and the result, so latency is roughly
+numFrames + a few control blocks (smaller hardware buffer sizes = lower latency).
+*/
+
+DKAnalyzer {
+	classvar <defCache;
+
+	var <server, <in, <in2, <>action;
+	var <sensitivity, <floor, <lockout, <inputMode, <active = 1;
+	var <numFrames, <target, <addAction;
+	var <synth, <recBuffer, <outBuffer, <trigBus, <buffers, <values, <uid;
+	var oscFunc, <isRunning = false, <sampleRate, <mult;
+
+	*initClass { defCache = IdentitySet.new; }
+
+	*new { |server, in, action, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, in2, numFrames = 256, target, addAction = \addToTail, autoStart = true|
+		^super.new.init(server, in, action, sensitivity, floor, lockout, inputMode, in2, numFrames, target, addAction, autoStart)
+	}
+
+	init { |argServer, argIn, argAction, argSens, argFloor, argLockout, argMode, argIn2, argNumFrames, argTarget, argAddAction, autoStart|
+		server = argServer ? Server.default;
+		in = argIn;
+		in2 = argIn2;
+		action = argAction;
+		sensitivity = argSens;
+		floor = argFloor;
+		lockout = argLockout;
+		inputMode = argMode;
+		numFrames = argNumFrames;
+		target = argTarget;
+		addAction = argAddAction;
+		uid = UniqueID.next;
+		if(autoStart) { this.start };
+	}
+
+	// --- subclass interface ---------------------------------------------------------
+	type { ^this.subclassResponsibility(thisMethod) }
+	numValues { ^this.subclassResponsibility(thisMethod) }
+	valueNames { ^(0..this.numValues - 1) }
+	*bufferSpecs { ^this.subclassResponsibility(thisMethod) }
+	*bufferKeys { ^this.bufferSpecs.clump(2).collect(_[0]) }
+
+	*allocBuffers { |server|
+		var d = Dictionary.new;
+		this.bufferSpecs.pairsDo { |k, spec|
+			d[k] = if(spec.isNil) { Buffer.new(server) } { Buffer.alloc(server, spec[0], spec[1]) }
+		};
+		^d
+	}
+	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true| ^this.subclassResponsibility(thisMethod) }
+
+	// FFT settings Data Knot uses for an analysis window of numFrames (relative to 44.1k)
+	*fftSettings { |numFrames, mult = 1|
+		var s = case
+		{ numFrames <= 256 } { (spectral: [256, 64, 512], pitch: [256, 64, 256]) }
+		{ numFrames <= 4410 } { (spectral: [512, 64, 1024], pitch: [512, 64, 512]) }
+		{ (spectral: [2048, 128, 2048], pitch: [2048, 128, 2048]) };
+		s.keysValuesChange { |k, v| (v * mult).asInteger };
+		^s
+	}
+
+	// recording + onset detection: returns [recordSignal, onsetTrigger, gate]
+	*buildFront { |in, in2, inputMode, sensitivity, floor, lockout, active|
+		var mode = inputMode.clip(0, 5);
+		var filterMode = Select.kr(mode, [0, 1, 2, 1, 2, 0]);
+		var useSecondary = mode >= 3;
+		var recSig = Select.ar(useSecondary, [in, in2]);
+		var onset = DKOnset.ar(in, sensitivity, floor, lockout, filterMode);
+		^[recSig, onset[0] * (active > 0), onset[1]]
+	}
+
+	// records into the "double" rolling buffer and returns [analysis start frame, analysis trigger] (kr)
+	// the trigger fires once numFrames samples have been recorded after the onset
+	*buildRecorder { |recSig, trig, rec, numFrames|
+		var half = BufFrames.ir(rec) * 0.5;
+		var phase = Phasor.ar(0, 1, 0, half);
+		var pos, go;
+		BufWr.ar(recSig, rec, phase, 0);
+		BufWr.ar(recSig, rec, phase + half, 0);
+		pos = Latch.ar(phase, trig);
+		go = DelayN.ar(trig, 1, numFrames * SampleDur.ir);
+		^[A2K.kr(pos), T2K.kr(go)]
+	}
+
+	// a single trigger per analysis: only the first time the chain reports "done" after it was started
+	// (the Done flags of the FluCoMa jobs can flicker after completion)
+	*once { |done, trig|
+		var rising = (done - Delay1.kr(done)) > 0;
+		var armed = SetResetFF.kr(trig, rising);
+		^rising * Delay1.kr(armed)
+	}
+
+	defName { ^"dk_%_%_%".format(this.type, numFrames, mult).asSymbol }
+
+	makeDef {
+		var cls = this.class;
+		var keys = cls.bufferKeys;
+		var nF = numFrames * mult;
+		var fft = cls.fftSettings(numFrames, mult);
+		^SynthDef(this.defName, { |in = 0, in2 = 0, rec, out, trigOut, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1, replyID = 0|
+			var bufs = Dictionary.new;
+			var sig, sig2, recSig, trig, gate, goK, startK, result, vals, done;
+			keys.do { |k| bufs[k] = NamedControl.kr(k, 0) };
+			sig = InFeedback.ar(in);
+			sig2 = InFeedback.ar(in2);
+			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active);
+
+			#startK, goK = cls.buildRecorder(recSig, trig, rec, nF);
+
+			result = cls.buildChain(rec, startK, nF, goK, bufs, fft);
+			vals = result[0];
+			done = result[1];
+
+			vals.do { |v, i| BufWr.kr(v, out, i, 0) };
+			SendReply.kr(done, '/dk/analysis', vals, replyID);
+			Out.ar(trigOut, [trig, gate, T2A.ar(done)]);
+		})
+	}
+
+	start {
+		if(isRunning) { ^this };
+		server.serverRunning.not.if {
+			"%: server not running, boot it first".format(this.class.name).warn; ^this
+		};
+		isRunning = true;
+		forkIfNeeded {
+			var def;
+			sampleRate = server.sampleRate;
+			mult = DataKnot.srMultiplier(sampleRate);
+			recBuffer = Buffer.alloc(server, (sampleRate * 5).asInteger * 2, 1);
+			outBuffer = Buffer.alloc(server, this.numValues, 1);
+			buffers = this.class.allocBuffers(server);
+			trigBus = Bus.audio(server, 3);
+			def = this.makeDef;
+			def.add;
+			server.sync;
+			in = in ?? { server.options.numOutputBusChannels };
+			in2 = in2 ?? { in.asBus.index + 1 };
+			oscFunc = OSCFunc({ |msg|
+				if(msg[2] == uid) {
+					values = msg[3..];
+					action.value(this.prFormat(values), this);
+				}
+			}, '/dk/analysis', server.addr);
+			synth = Synth(def.name, [
+				in: in.asBus.index, in2: in2.asBus.index, rec: recBuffer, out: outBuffer, trigOut: trigBus,
+				sensitivity: sensitivity, floor: floor, lockout: lockout, inputMode: inputMode,
+				active: active, replyID: uid
+			] ++ buffers.asKeyValuePairs.collect(_.asUGenInput), target ? server.defaultGroup, addAction);
+		}
+	}
+
+	prFormat { |v| ^v }
+
+	set { |...args|
+		args.pairsDo { |k, v|
+			switch(k,
+				\sensitivity, { sensitivity = v },
+				\floor, { floor = v },
+				\lockout, { lockout = v },
+				\inputMode, { inputMode = v },
+				\active, { active = v.asInteger }
+			);
+		};
+		synth !? { synth.set(*args) };
+	}
+
+	sensitivity_ { |v| this.set(\sensitivity, v) }
+	floor_ { |v| this.set(\floor, v) }
+	lockout_ { |v| this.set(\lockout, v) }
+	inputMode_ { |v| this.set(\inputMode, v) }
+	active_ { |v| this.set(\active, v) }
+
+	// bus channels: onset trigger, gate, result ready trigger
+	onsetBus { ^trigBus !? { Bus(\audio, trigBus.index, 1, server) } }
+	gateBus { ^trigBus !? { Bus(\audio, trigBus.index + 1, 1, server) } }
+	readyBus { ^trigBus !? { Bus(\audio, trigBus.index + 2, 1, server) } }
+
+	free {
+		isRunning = false;
+		oscFunc !? { oscFunc.free; oscFunc = nil };
+		synth !? { synth.free; synth = nil };
+		[recBuffer, outBuffer].do { |b| b !? { b.free } };
+		buffers !? { buffers.do(_.free) };
+		trigBus !? { trigBus.free };
+		recBuffer = outBuffer = buffers = trigBus = nil;
+	}
+}
+
+
+// 8 descriptors: loudness, loudness derivative, centroid, centroid derivative,
+// flatness, flatness derivative, pitch, pitch confidence (dk.descriptors~)
+DKDescriptors : DKAnalyzer {
+
+	type { ^\descriptors }
+	numValues { ^8 }
+	valueNames { ^DataKnot.descriptorNames }
+
+	// buffer name -> [frames, channels] to preallocate (nil: FluCoMa sizes it)
+	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \shapeBuf, nil, \pitchBuf, nil,
+		\loudStats, [2, 1], \shapeStats, [2, 2], \pitchStats, [1, 2]] }
+
+	// returns [values (8 kr UGens), done trigger]
+	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true|
+		var sw = fft[\spectral], pw = fft[\pitch];
+		var loud, weights, shape, pitch, loudStats, shapeStats, pitchStats, done;
+		var l, s, p, pitchVals;
+
+		// analysis (in parallel)
+		loud = FluidBufLoudness.kr(rec, start, numFrames, 0, 1, bufs[\loudBuf], select: [\loudness],
+			kWeighting: 1, truePeak: 0, windowSize: sw[0], hopSize: sw[1], padding: 2, trig: trig, blocking: 1);
+		shape = FluidBufSpectralShape.kr(rec, start, numFrames, 0, 1, bufs[\shapeBuf], select: [\centroid, \flatness],
+			minFreq: 0, maxFreq: 20000, unit: 1, power: 1,
+			windowSize: sw[0], hopSize: sw[1], fftSize: sw[2], padding: 2, trig: trig, blocking: 1);
+		pitch = FluidBufPitch.kr(rec, start, numFrames, 0, 1, bufs[\pitchBuf],
+			minFreq: 40, maxFreq: 10000, unit: 1,
+			windowSize: pw[0], hopSize: pw[1], fftSize: pw[2], padding: 2, trig: trig, blocking: 1);
+
+		// loudness weights (-100..0 dB -> 0..1) and loudness stats
+		weights = FluidBufScale.kr(bufs[\loudBuf], destination: bufs[\weightBuf],
+			inputLow: -100, inputHigh: 0, clipping: 3, trig: Done.kr(loud), blocking: 1);
+		loudStats = FluidBufStats.kr(bufs[\loudBuf], stats: bufs[\loudStats], select: [\mean],
+			numDerivs: 1, trig: Done.kr(loud), blocking: 1);
+
+		// loudness weighted spectral stats and pitch (median with outlier rejection)
+		shapeStats = FluidBufStats.kr(bufs[\shapeBuf], stats: bufs[\shapeStats], select: [\mean],
+			numDerivs: 1, weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(shape), blocking: 1);
+		pitchStats = FluidBufStats.kr(bufs[\pitchBuf], stats: bufs[\pitchStats], select: [\mid],
+			outliersCutoff: 1.5, weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(pitch), blocking: 1);
+
+		done = this.once(Done.kr(loudStats) * Done.kr(shapeStats) * Done.kr(pitchStats), trig);
+
+		// stats buffers: one frame per stat (mean, mean of derivative), one channel per feature
+		l = BufRd.kr(1, bufs[\loudStats], [0, 1], 0, 1);
+		s = [BufRd.kr(2, bufs[\shapeStats], 0, 0, 1), BufRd.kr(2, bufs[\shapeStats], 1, 0, 1)];
+		pitchVals = BufRd.kr(2, bufs[\pitchStats], 0, 0, 1);
+		p = [Select.kr(pitchVals[0] < 0, [pitchVals[0], DataKnot.pitchFloor]), pitchVals[1]];
+
+		^[[l[0], l[1], s[0][0], s[1][0], s[0][1], s[1][1], p[0], p[1]], done]
+	}
+
+	prFormat { |v| ^v }
+
+	// values as an Event: (loudness: -20, centroid: 70, ...)
+	asEvent { |vals|
+		vals = vals ? values;
+		^vals !? { DataKnot.descriptorNames.collect { |n, i| [n, vals[i]] }.flatten.asEvent }
+	}
+}
+
+
+// 13 MFCCs (1-13) + stats (mean, std, low, high of the coefficients and their derivative) = 104 values
+// (dk.mfcc~ / the analysis used by dk.classcreate / dk.classmatch)
+DKMFCC : DKAnalyzer {
+
+	type { ^\mfcc }
+	numValues { ^104 }
+
+	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \mfccBuf, nil, \mfccStats, [8, 13]] }
+
+	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true|
+		var sw = fft[\spectral];
+		var loud, weights, mfcc, stats, done, vals;
+		loud = FluidBufLoudness.kr(rec, start, numFrames, 0, 1, bufs[\loudBuf], select: [\loudness],
+			kWeighting: 1, truePeak: 0, windowSize: sw[0], hopSize: sw[1], padding: 2, trig: trig, blocking: 1);
+		mfcc = FluidBufMFCC.kr(rec, start, numFrames, 0, 1, bufs[\mfccBuf], numCoeffs: 13, numBands: 40,
+			startCoeff: 1, minFreq: 200, maxFreq: 12000,
+			windowSize: sw[0], hopSize: sw[1], fftSize: sw[2], padding: 2, trig: trig, blocking: 1);
+		weights = FluidBufScale.kr(bufs[\loudBuf], destination: bufs[\weightBuf],
+			inputLow: -100, inputHigh: 0, clipping: 3, trig: Done.kr(loud), blocking: 1);
+		// like dk.mfccframe: loudness weighted stats in realtime, unweighted when analyzing a corpus
+		stats = if(realtime) {
+			FluidBufStats.kr(bufs[\mfccBuf], stats: bufs[\mfccStats], select: [\mean, \std, \low, \high],
+				numDerivs: 1, weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(mfcc), blocking: 1)
+		} {
+			FluidBufStats.kr(bufs[\mfccBuf], stats: bufs[\mfccStats], select: [\mean, \std, \low, \high],
+				numDerivs: 1, trig: Done.kr(mfcc), blocking: 1)
+		};
+		done = this.once(Done.kr(stats), trig);
+		// same order as fluid.bufflatten~ (axis 1): stat by stat, 13 coefficients each
+		vals = 8.collect { |f| BufRd.kr(13, bufs[\mfccStats], f, 0, 1) }.flatten;
+		^[vals, done]
+	}
+}
+
+
+// 40 mel bands (200 Hz - 10 kHz), loudness weighted mean (dk.melbands~)
+DKMelBands : DKAnalyzer {
+
+	type { ^\melbands }
+	numValues { ^40 }
+
+	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \melBuf, nil, \melStats, [1, 40]] }
+
+	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true|
+		var sw = fft[\spectral];
+		var loud, weights, mel, stats;
+		loud = FluidBufLoudness.kr(rec, start, numFrames, 0, 1, bufs[\loudBuf], select: [\loudness],
+			kWeighting: 1, truePeak: 0, windowSize: sw[0], hopSize: sw[1], padding: 2, trig: trig, blocking: 1);
+		mel = FluidBufMelBands.kr(rec, start, numFrames, 0, 1, bufs[\melBuf], numBands: 40,
+			minFreq: 200, maxFreq: 10000,
+			windowSize: sw[0], hopSize: sw[1], fftSize: sw[2], padding: 2, trig: trig, blocking: 1);
+		weights = FluidBufScale.kr(bufs[\loudBuf], destination: bufs[\weightBuf],
+			inputLow: -100, inputHigh: 0, clipping: 3, trig: Done.kr(loud), blocking: 1);
+		stats = FluidBufStats.kr(bufs[\melBuf], stats: bufs[\melStats], select: [\mean],
+			weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(mel), blocking: 1);
+		^[BufRd.kr(40, bufs[\melStats], 0, 0, 1), this.once(Done.kr(stats), trig)]
+	}
+}

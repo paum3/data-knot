@@ -1,0 +1,47 @@
+class:: DKOnset
+summary:: Low latency amplitude based onset detection (dk.onset~)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/DKDescriptors, Classes/FluidAmpFeature, Classes/DKInputFilter
+
+description::
+A port of Data Knot's code::dk.onset~::. A pseudo UGen that compares a fast and a slow envelope follower (link::Classes/FluidAmpFeature::) and triggers when their difference crosses a threshold, with hysteresis and a lockout time. All the internal settings are the ones used by Data Knot, scaled to the sample rate, and the thresholds are controlled by a single "sensitivity" macro.
+
+classmethods::
+
+method:: ar
+argument:: in
+Audio input.
+argument:: sensitivity
+0-100 %. Higher values detect softer / more onsets. Can be modulated.
+argument:: floor
+Absolute noise floor in dB, nothing below this level triggers.
+argument:: lockout
+Time in ms before the detector can trigger again.
+argument:: inputMode
+0 = unfiltered (microphone), 1 = 5k bump for a Sensory Percussion sensor, 2 = 2k band for a contact mic or drum trigger. See link::Classes/DKInputFilter::.
+argument:: highPassFreq
+Frequency of the high pass filter applied before the envelope followers.
+argument:: onThreshold
+Optional: overrides the on threshold (in dB of the differential envelope) given by sensitivity.
+argument:: offThreshold
+Optional: overrides the off threshold given by sensitivity.
+returns:: code::[trigger, gate]:: as audio rate signals. The trigger is a single sample impulse.
+
+method:: trig
+Same as link::#*ar:: but only returns the trigger.
+
+method:: feature
+The differential envelope used for detection (in dB).
+
+examples::
+code::
+s.boot;
+(
+{
+	var in = SoundIn.ar(0);
+	var trig, gate;
+	#trig, gate = DKOnset.ar(in, sensitivity: 60, floor: -60);
+	SinOsc.ar(1500) * Decay2.ar(trig, 0.001, 0.05) * 0.2 ! 2
+}.play;
+)
+::

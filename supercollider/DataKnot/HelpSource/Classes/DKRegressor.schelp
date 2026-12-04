@@ -1,0 +1,57 @@
+class:: DKRegressor
+summary:: Neural network parameter mapping (dk.regressorcreate~, dk.regressor)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/FluidMLPRegressor
+
+description::
+Map any number of inputs (controllers, descriptors, positions...) to any number of synth parameters: add input -> output examples, train a link::Classes/FluidMLPRegressor::, predict. Reads and writes the Data Knot "Regressor Analysis" .json format (the trained network, its output normalization and the parameter names).
+
+classmethods::
+method:: new
+argument:: server
+argument:: inDims
+argument:: outDims
+argument:: outputNames
+Names of the outputs (Symbols), used by the Event passed to the predict action.
+argument:: hiddenLayers
+Default: 5 layers interpolated between inDims and outDims (as in Data Knot).
+
+method:: read
+Read a regressor .json.
+
+instancemethods::
+
+method:: addPoint
+argument:: input
+argument:: output
+
+method:: train
+argument:: action
+Called with the loss.
+argument:: iterations
+Rounds of training (100 epochs each). Call again to keep training.
+
+method:: predict
+argument:: input
+argument:: action
+Called with code::(values, namedValues (Event), regressor)::.
+
+method:: removePoint
+method:: clear
+method:: outputNames
+method:: size
+method:: write
+method:: print
+method:: free
+
+examples::
+code::
+s.boot;
+r = DKRegressor(s, 2, 3, [\freq, \cutoff, \amp]);
+r.addPoint([0, 0], [0.1, 0.2, 0.5]);
+r.addPoint([1, 0], [0.9, 0.3, 0.2]);
+r.addPoint([0, 1], [0.4, 0.9, 0.9]);
+r.addPoint([1, 1], [0.6, 0.6, 0.1]);
+r.train({ |loss| loss.postln }, 20);
+r.predict([0.5, 0.5], { |vals, named| named.postln });
+::

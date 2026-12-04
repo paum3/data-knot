@@ -1,0 +1,76 @@
+# Data Knot for SuperCollider
+
+A SuperCollider port of the core of Data Knot. Like the Max version, it is built on the
+[FluCoMa Toolkit](https://www.flucoma.org).
+
+It uses the same analysis settings and the same `.json` files as Data Knot for Max. You can use corpora,
+classifiers and regressors in both Max and SuperCollider, and the corpora in `media/Corpora` work as they are.
+
+## Requirements
+- SuperCollider 3.12 or higher (tested with 3.13)
+- FluCoMa for SuperCollider v1.0.9 or higher ([download](https://www.flucoma.org/download/))
+
+## Installation
+1. Clone or download this repository.
+2. In SuperCollider, run:
+   ```supercollider
+   Quarks.install("/path/to/data-knot/supercollider/DataKnot");
+   ```
+3. Recompile the class library and open the `Data Knot` guide in the help browser.
+
+Keep the quark inside the repository to use the example corpora and classifiers. If you move it somewhere
+else, set `DataKnot.maxPackagePath = "/path/to/data-knot"`.
+
+## What is included
+
+| SuperCollider | Max | |
+|---|---|---|
+| `DKOnset` | `dk.onset~` | amplitude based onset detection (pseudo UGen) with sensitivity, floor, lockout and input modes |
+| `DKInputFilter` | (input modes) | Sensory Percussion sensor / contact mic filters |
+| `DKDescriptors` | `dk.descriptors~` | loudness, centroid, flatness, pitch (+ derivatives / confidence) of 256 samples after each onset |
+| `DKMFCC` | `dk.mfcc~` | 13 MFCCs + stats (104 values) after each onset |
+| `DKMelBands` | `dk.melbands~` | 40 mel bands after each onset |
+| `DKCorpus` | `dk.corpuscreate`, `dk.corpusmatch` | analyze folders into corpora, read/write corpus `.json`, KD-tree matching with descriptor selection, weights and filters |
+| `DKCorpusSampler` | `dk.corpussampler~` | onset → analysis → match → polyphonic playback with loudness compensation and round robin |
+| `DKClassifier` | `dk.classcreate`, `dk.classmatch` | KNN / MLP classification, reads/writes Data Knot classifier `.json` |
+| `DKRegressor` | `dk.regressorcreate~`, `dk.regressor` | MLP regression, reads/writes Data Knot regressor `.json` |
+
+All the realtime analysis runs on the server. The input goes into a rolling buffer. When an onset is detected,
+the synth itself triggers a chain of FluCoMa buffer processes (`FluidBuf*.kr`, chained with `Done.kr`).
+The language is never in the audio path. `DKCorpusSampler` also does the KD-tree query (`FluidKDTree.kr`) and
+the playback in the same synth.
+
+## Quick start
+```supercollider
+s.options.memSize = 2 ** 16;
+s.boot;
+
+// descriptors of every onset on the first input
+d = DKDescriptors(s, action: { |values, analyzer| analyzer.asEvent(values).postln });
+d.free;
+
+// play the closest drum sample for every hit
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+p = DKCorpusSampler(s, c, action: { |id| id.postln });
+p.selection = [\loudness, \centroid];
+p.loudnessComp = 100;
+p.free;
+```
+
+You can find more in `DataKnot/Examples` and in the help files.
+
+## Compatibility with Max
+- Corpus, classifier and regressor `.json` files work in both directions. Entry ids follow the same
+  (case-insensitive alphabetical) file order.
+- When a corpus is analyzed, the `short` time scale (256 samples) gives the same values as Max for the 8
+  descriptors, the 40 mel bands and the MFCCs. The realtime input is matched against this time scale. The
+  `medium`/`all` time scales and the time centroid are close to the Max values but not identical.
+- Latency: the analysis chain needs a few round trips through the server's non-realtime thread. Use a small
+  hardware buffer (`s.options.hardwareBufferSize`). With a 128 sample buffer it takes about 17 ms from onset to
+  sample playback.
+
+## Not ported (yet)
+- The synthesis, CV, data processing and UI abstractions (`dk.fourses~`, `dk.karplus~`, `dk.cv*`, `dk.plotter`…).
+- From the Max objects that were ported: `@select`, descriptor filtering of the input, spectral compensation, the
+  MLP-predicted matching for longer time scales, the zero-crossing lookback, input mode 6 (SP mic correction),
+  and corpus creation from a single long file (slicing).

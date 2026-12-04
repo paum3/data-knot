@@ -1,0 +1,20 @@
+class:: DKInputFilter
+summary:: Data Knot input filters for drum sensors and contact mics
+categories:: Libraries>DataKnot
+related:: Classes/DKOnset
+
+description::
+The filters Data Knot applies before onset detection, with per sample rate coefficients copied from the Max patches.
+
+classmethods::
+method:: ar
+argument:: in
+Audio input.
+argument:: mode
+0 = unfiltered, 1 = Sensory Percussion sensor (5k bump), 2 = contact mic / drum trigger (high shelf boost and high pass). Can be a number (only that filter is built) or a control.
+
+method:: sensor
+The Sensory Percussion sensor filter.
+
+method:: contactMic
+The contact mic filter.

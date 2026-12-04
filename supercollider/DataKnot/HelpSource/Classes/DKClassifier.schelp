@@ -1,0 +1,69 @@
+class:: DKClassifier
+summary:: Train and match classes (dk.classcreate, dk.classmatch)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Classes/DKMFCC, Classes/FluidKNNClassifier, Classes/FluidMLPClassifier
+
+description::
+Add labelled examples (usually the 104 values of link::Classes/DKMFCC::), train, and classify new ones with a K nearest neighbours classifier or a neural network. Reads and writes the Data Knot "Classifier Training Analysis" .json format, so classifiers trained in Max can be used here (e.g. code::misc/snaretrainingcomplete.json::).
+
+classmethods::
+method:: new
+argument:: server
+argument:: type
+code::\knn:: or code::\mlp::.
+argument:: numNeighbours
+For KNN.
+
+method:: read
+Read a classifier .json. If it contains a trained neural network, it is used (unless a type is given).
+
+instancemethods::
+
+method:: addPoint
+Add an example.
+argument:: label
+Class name.
+argument:: values
+
+method:: train
+Fit the KNN classifier and, for code::\mlp::, train the network.
+argument:: action
+Called with the training loss (MLP) and the classifier.
+argument:: iterations
+Rounds of training for the MLP (100 epochs each). Call again to keep training.
+
+method:: predict
+argument:: values
+argument:: action
+Called with code::(className, classIndex, classifier)::.
+
+method:: listen
+Classify everything an analyzer produces.
+argument:: analyzer
+A link::Classes/DKMFCC:: (or any DKAnalyzer).
+argument:: action
+As in link::#-predict::.
+
+method:: classNames
+method:: size
+method:: classMeans
+method:: removeClass
+method:: clear
+method:: type
+method:: hiddenLayers
+Hidden layers of the MLP (default: 5 layers interpolated between the input size and the number of classes).
+
+method:: write
+Write as a Data Knot .json file.
+
+method:: print
+method:: free
+
+examples::
+code::
+s.boot;
+k = DKClassifier.read(s, DataKnot.miscPath +/+ "snaretrainingcomplete.json");
+k.print;
+a = k.listen(DKMFCC(s), { |label| label.postln });
+a.free; k.free;
+::

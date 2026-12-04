@@ -1,0 +1,63 @@
+title:: Data Knot
+summary:: Machine learning tools for low latency real-time performance (SuperCollider port)
+categories:: Libraries>DataKnot, Libraries>FluidCorpusManipulation
+related:: Classes/DKOnset, Classes/DKDescriptors, Classes/DKCorpus, Classes/DKCorpusSampler, Classes/DKClassifier, Classes/DKRegressor
+
+description::
+Data Knot is a set of machine learning tools optimized for low latency and real-time performance, made by Rodrigo Constanzo for Max (link::https://github.com/rconstanzo/data-knot::). This is a port of its core to SuperCollider, built, like the original, on top of the FluCoMa toolkit (link::https://www.flucoma.org::).
+
+It covers the main Data Knot workflow: low latency onset detection, onset based descriptor analysis, corpus analysis, matching and playback, classification and regression. It uses the same analysis settings and the same .json files as the Max version, so corpora, classifiers and regressors can go back and forth between Max and SuperCollider, and the corpora that ship with Data Knot (code::media/Corpora::) can be used directly.
+
+section:: Requirements
+list::
+## SuperCollider 3.12 or newer
+## FluCoMa for SuperCollider 1.0.9 or newer (link::https://www.flucoma.org/download/::)
+::
+
+section:: Installation
+Clone or download the Data Knot repository and install the quark from its code::supercollider/DataKnot:: folder:
+code::
+Quarks.install("/path/to/data-knot/supercollider/DataKnot");
+// then recompile the class library
+::
+Keep the quark inside the repository if you want to use the example corpora: corpora saved with an code::EXAMPLE/...:: path are resolved relative to the repository (see link::Classes/DataKnot#*maxPackagePath::).
+
+section:: Overview
+table::
+## strong::SuperCollider:: || strong::Max:: || strong::What it does::
+## link::Classes/DKOnset:: || dk.onset~ || amplitude based onset detection (pseudo UGen)
+## link::Classes/DKDescriptors:: || dk.descriptors~ || 8 descriptors of the first 256 samples after every onset
+## link::Classes/DKMFCC:: || dk.mfcc~ || 13 MFCCs + stats (104 values) after every onset
+## link::Classes/DKMelBands:: || dk.melbands~ || 40 mel bands after every onset
+## link::Classes/DKCorpus:: || dk.corpuscreate, dk.corpusmatch || create / read / write corpora, nearest neighbour matching
+## link::Classes/DKCorpusSampler:: || dk.corpussampler~ || onset -> analysis -> match -> playback, all on the server
+## link::Classes/DKClassifier:: || dk.classcreate, dk.classmatch || KNN / MLP classification
+## link::Classes/DKRegressor:: || dk.regressorcreate~, dk.regressor || MLP regression
+::
+
+section:: Latency
+All the analysis happens on the server: the input is recorded into a rolling buffer, and when an onset is detected a chain of FluCoMa buffer processes is triggered from inside the synth. The language is never in the audio path. The total latency is the analysis window (256 samples at 44.1/48k = about 5.5 ms) plus a few hardware buffers, so use a small hardware buffer size (code::s.options.hardwareBufferSize::) for the best results.
+
+section:: Differences with the Max version
+list::
+## Only the core of Data Knot is ported for now (onsets, descriptors, corpus, classification, regression). The synthesis, CV and data processing abstractions are not.
+## The descriptor list options (code::@select::), input filtering of descriptors, spectral compensation, the MLP-predicted "medium/long" matching and the zero-crossing lookback are not implemented. Matching against code::\medium:: and code::\all:: uses the 256 sample input analysis directly.
+## Input mode 6 (Sensory Percussion mic correction) is not implemented.
+## Corpus creation works on folders of one-shot samples (not on slicing a single long file).
+## Corpus analysis gives the same values as Max for the code::\short:: (256 samples) time scale (descriptors, mel bands and MFCCs), which is what the realtime input is matched against. The code::\medium:: and code::\all:: time scales and the time centroid are close but not identical.
+## The analysis chain needs a few round trips through the server's non realtime thread, so the latency depends on the hardware buffer size more than in Max (about 17 ms from onset to playback at a 128 sample buffer, less with smaller buffers).
+::
+
+section:: Examples
+See the code::Examples:: folder of the quark:
+code::
+(DataKnot.quarkPath +/+ "Examples").openOS;
+::
+
+code::
+s.boot;
+// play the closest drum sample for every hit on your first input
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+p = DKCorpusSampler(s, c, action: { |id| id.postln });
+p.free; c.free;
+::
