@@ -1,0 +1,29 @@
+class:: DKMelBandsRT
+summary:: Realtime (constant rate) version of DKMelBands
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKMelBands
+
+description::
+Port of Data Knot's code::dk.melbandsrt~::. Analyzes the last numFrames samples every code::rate:: samples (instead of on onsets) and averages the results over the last code::history:: frames. Same values as link::Classes/DKMelBands::. (Uses link::Classes/DKAnalyzer#-setOnsetMode:: code::\\clock::.)
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+Input bus (default: first hardware input).
+argument:: action
+Function receiving (values, analyzer).
+argument:: numFrames
+Window (samples).
+argument:: rate
+Analysis period (samples).
+argument:: history
+Number of frames averaged.
+
+examples::
+code::
+a = DKMelBandsRT(s, action: { |v| v.round(0.1).postln });
+a.free;
+::

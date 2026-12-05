@@ -1,0 +1,47 @@
+class:: DKTransientReplace
+summary:: Replaces the attacks with a piece of a sample
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.transientreplace~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: buf
+Mono Buffer.
+argument:: trig
+Onsets driving the effect. nil = built in onset detection (DKOnset) on the input; any trigger signal for "manual" mode.
+argument:: start
+%
+argument:: length
+ms
+argument:: speed
+%
+argument:: gain
+%
+argument:: fadeIn
+%
+argument:: fadeOut
+%
+argument:: probability
+
+argument:: every
+
+argument:: replaceMode
+0 replace, 1 layer
+argument:: symmetry
+0 forwards, 1 backwards
+argument:: randomStart
+
+argument:: randomLength
+
+argument:: randomSpeed
+
+argument:: latency
+Delay of the audio (samples) so the attack of the onset is processed too.
+argument:: sensitivity
+Sensitivity of the built in onset detection (0..100).

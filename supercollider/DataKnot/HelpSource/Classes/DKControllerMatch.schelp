@@ -1,0 +1,25 @@
+class:: DKControllerMatch
+summary:: Match corpus entries with a single value
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKMapMatch
+
+description::
+Port of Data Knot's code::dk.controllermatch::. 
+
+classmethods::
+
+method:: new
+argument:: corpus
+
+argument:: action
+
+argument:: timescale
+
+
+instancemethods::
+
+method:: match
+argument:: x
+0..1
+argument:: count
+

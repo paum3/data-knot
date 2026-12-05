@@ -1,0 +1,25 @@
+class:: DKTriggerDelay
+summary:: Echoes of triggers
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.triggerdelay~::. 
+
+classmethods::
+
+method:: ar
+argument:: trig
+Triggers (audio or control rate).
+argument:: delay
+Delay time (ms).
+argument:: feedback
+Chance of every further repeat (%).
+argument:: range
+Random variation of the delay time (%).
+returns:: [echoes, input + echoes]
+
+examples::
+code::
+{ var t = DKTriggerDelay.ar(Impulse.ar(1), 125, 70)[1]; Ringz.ar(t, 1500, 0.05) ! 2 }.play;
+::

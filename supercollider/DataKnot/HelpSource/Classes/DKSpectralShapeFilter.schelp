@@ -1,0 +1,19 @@
+class:: DKSpectralShapeFilter
+summary:: Filter built from the 9 spectral shape values
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.spectralshapefilter~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: shape
+9 values from DKSpectralShape.
+argument:: gain
+%
+argument:: ramptime
+ms

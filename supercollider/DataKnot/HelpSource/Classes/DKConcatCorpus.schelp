@@ -1,0 +1,53 @@
+class:: DKConcatCorpus
+summary:: Concat corpus: units of 2048 samples every 512 samples
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKConcatSynth
+
+description::
+Port of Data Knot's code::dk.concatcreate, dk.concatmatch::. Reads and writes the Data Knot "Concat Corpus Analysis" .json files.
+
+classmethods::
+
+method:: read
+argument:: server
+
+argument:: path
+
+argument:: action
+
+argument:: loadBuffer
+
+
+method:: analyze
+argument:: server
+
+argument:: source
+A sound file or a folder of sound files.
+argument:: action
+
+argument:: savePath
+
+argument:: info
+
+
+instancemethods::
+
+method:: match
+argument:: values
+8 descriptors.
+argument:: action
+Receives the offsets (samples at 44.1k).
+argument:: k
+
+
+method:: weights
+Descriptor weights.
+
+method:: write
+argument:: path
+
+
+examples::
+code::
+c = DKConcatCorpus.read(s, DataKnot.corporaPath +/+ "Accordion Noise/concat_accordion.json");
+::

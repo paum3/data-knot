@@ -1,0 +1,49 @@
+class:: DKCorpusCluster
+summary:: Divides a corpus into clusters
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKCorpus
+
+description::
+Port of Data Knot's code::dk.corpusclustermatch::. 
+
+classmethods::
+
+method:: new
+argument:: corpus
+A DKCorpus.
+argument:: numClusters
+
+argument:: timescale
+
+argument:: selection
+Descriptor indices.
+argument:: action
+Receives (id, cluster).
+
+instancemethods::
+
+method:: choose
+Random entry of a cluster (from 1).
+argument:: cluster
+
+
+method:: chooseNormalized
+argument:: x
+0..1
+
+method:: clusterOf
+Cluster closest to 8 descriptors.
+argument:: values
+
+
+method:: match
+argument:: values
+
+
+method:: clusterSizes
+
+examples::
+code::
+k = DKCorpusCluster(c, 8, action: { |id| c.play(id) });
+k.choose(3);
+::

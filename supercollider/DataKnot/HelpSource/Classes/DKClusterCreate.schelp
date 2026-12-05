@@ -1,0 +1,52 @@
+class:: DKClusterCreate
+summary:: Clusters analysis frames into classes
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKClassifier
+
+description::
+Port of Data Knot's code::dk.clustercreate::. The clusters become the classes ("1", "2"...) of a link::Classes/DKClassifier::, which can be saved in the Data Knot classifier format. With seeds (example frames per class name) the clusters are seeded instead.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: numClusters
+
+argument:: type
+\\knn or \\mlp
+
+instancemethods::
+
+method:: addPoint
+argument:: values
+
+
+method:: addSeed
+argument:: label
+
+argument:: values
+
+
+method:: listen
+Adds every result of an analyzer.
+argument:: analyzer
+
+
+method:: train
+argument:: action
+Receives the DKClassifier.
+
+method:: write
+argument:: path
+
+argument:: action
+
+
+examples::
+code::
+c = DKClusterCreate(s, 4);
+c.listen(DKMFCC(s));
+// play...
+c.train({ |classifier| classifier.print });
+::

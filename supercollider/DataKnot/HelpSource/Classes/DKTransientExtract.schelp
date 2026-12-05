@@ -1,0 +1,50 @@
+class:: DKTransientExtract
+summary:: Separates transients (FluidTransients, FluidHPSS or FluidSines)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.transientextract~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: mode
+\\transients, \\hpss or \\sines
+argument:: order
+
+argument:: blockSize
+
+argument:: padSize
+
+argument:: skew
+
+argument:: threshFwd
+
+argument:: threshBack
+
+argument:: windowSize
+
+argument:: clumpLength
+
+argument:: harmFilterSize
+
+argument:: percFilterSize
+
+argument:: fftSettings
+
+argument:: bandwidth
+
+argument:: minTrackLen
+
+argument:: trackMethod
+
+argument:: trackProb
+
+argument:: trackFreqRange
+
+argument:: trackMagRange
+
+returns:: [transients, rest]

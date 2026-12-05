@@ -1,0 +1,36 @@
+class:: DKShatterCreate
+summary:: Learns spectral bases from a recording (NMF)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKShatter
+
+description::
+Port of Data Knot's code::dk.shattercreate~::. 
+
+classmethods::
+
+method:: new
+Returns the bases Buffer.
+argument:: server
+
+argument:: source
+Path or Buffer.
+argument:: components
+
+argument:: action
+
+argument:: iterations
+
+argument:: fftSettings
+
+
+method:: record
+argument:: server
+
+argument:: in
+
+argument:: duration
+s
+argument:: components
+
+argument:: action
+

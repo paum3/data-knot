@@ -1,0 +1,20 @@
+class:: DKSpeed
+summary:: Speed / tempo / slope / variance / direction of incoming events
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.speed::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: action
+Function called with the processed values.
+argument:: history
+Number of events taken into account.
+
+examples::
+code::
+a = DKSpeed({ |v| v.postln }); fork { 5.do { a.value; 0.25.wait } };
+::

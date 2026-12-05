@@ -1,0 +1,24 @@
+class:: DKQuantizePitch
+summary:: Quantizes pitch to a scale
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.quantizepitch::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: action
+Function called with the processed values.
+argument:: scale
+A name from DKScales.names.
+argument:: key
+Root (0 = C, 7 = G).
+argument:: amount
+%
+
+examples::
+code::
+DKQuantizePitch({ |v| v.postln }, \dorian, 2).value(61.4);
+::

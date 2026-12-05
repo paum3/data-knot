@@ -1,0 +1,26 @@
+class:: DKShatter
+summary:: Decomposes the input with learnt spectral bases
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKScramble
+
+description::
+Port of Data Knot's code::dk.shatter~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: bases
+From DKShatterCreate.
+argument:: components
+
+argument:: fftSettings
+
+returns:: one channel per component
+
+examples::
+code::
+b = DKShatterCreate(s, "/path/to/drums.wav", 3);
+{ DKScramble.ar(DKShatter.ar(SoundIn.ar(0), b, 3)) }.play;
+::

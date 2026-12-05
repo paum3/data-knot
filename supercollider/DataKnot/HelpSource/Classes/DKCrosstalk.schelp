@@ -1,0 +1,18 @@
+class:: DKCrosstalk
+summary:: Locks out the other inputs when one fires
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.crosstalk~::. 
+
+classmethods::
+
+method:: ar
+argument:: inputs
+Array of triggers / gates.
+argument:: lockout
+ms
+argument:: base
+Index of the first input.
+returns:: [gated inputs, index of the last input that fired]

@@ -1,0 +1,29 @@
+class:: DKMelBandFilter
+summary:: Filter bank shaped by 40 mel bands
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.melbandfilter~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: bands
+40 values (amplitude or dB), e.g. code::DKMelBandFilter.kr:: and synth.setn(\\bands, ...).
+argument:: gain
+%
+argument:: ramptime
+ms
+returns:: [mono, 40 bands]
+
+method:: kr
+A NamedControl \\bands of 40 values.
+
+examples::
+code::
+x = { DKMelBandFilter.ar(PinkNoise.ar(0.3), DKMelBandFilter.kr)[0] ! 2 }.play;
+m = DKMelBandsRT(s, action: { |v| x.setn(\bands, v) });
+::

@@ -1,0 +1,18 @@
+class:: DKMultiAnalyzer
+summary:: Several analyses of the same window in one synth
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Subclasses define code::*components::, e.g. link::Classes/DKKitchenSink::.
+
+classmethods::
+
+method:: components
+
+instancemethods::
+
+method:: split
+Splits a flat list into one list per component.
+argument:: values
+

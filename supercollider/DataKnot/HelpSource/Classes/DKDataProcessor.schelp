@@ -1,0 +1,44 @@
+class:: DKDataProcessor
+summary:: Base class of the Data Knot list (data) processors
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::. Data Knot descriptor lists have 8 values (loudness, loudness derivative, centroid, centroid derivative, flatness, flatness derivative, pitch, pitch confidence); spectral shape lists have 9.
+
+classmethods::
+
+method:: indexOf
+Index of a descriptor name in a list.
+argument:: name
+e.g. \\loudness
+argument:: size
+8 (descriptors) or 9 (spectral shape).
+
+method:: names
+argument:: size
+
+
+instancemethods::
+
+method:: value
+Process a list.
+argument:: list
+
+
+method:: chain
+Send the output to another processor; returns that processor so calls can be chained.
+argument:: next
+
+
+method:: action
+Function receiving the output.
+
+examples::
+code::
+(
+a = DKDataTranspose(nil, pitch: 12);
+a.chain(DKQuantizePitch({ |v| v.postln }, \minor, 0));
+a.value([-20, 0, 70, 0, -30, 0, 61.3, 0.5]);
+)
+::

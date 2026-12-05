@@ -1,0 +1,33 @@
+class:: DKMapMatch
+summary:: Base class of DKGridMatch and DKControllerMatch
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+The corpus descriptors are reduced with UMAP (and FluidGrid in 2D).
+
+classmethods::
+
+method:: new
+argument:: corpus
+
+argument:: dims
+
+argument:: action
+
+argument:: timescale
+
+
+instancemethods::
+
+method:: match
+argument:: pos
+
+argument:: count
+
+
+method:: positionOf
+argument:: id
+
+
+method:: roundRobin

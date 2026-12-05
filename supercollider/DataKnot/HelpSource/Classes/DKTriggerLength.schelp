@@ -1,0 +1,18 @@
+class:: DKTriggerLength
+summary:: Lengthens triggers and gates
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.triggerlength~::. 
+
+classmethods::
+
+method:: ar
+argument:: trig
+Triggers (audio or control rate).
+argument:: length
+Extra length (%).
+argument:: minLength
+Minimum length (ms).
+returns:: gate

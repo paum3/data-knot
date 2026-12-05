@@ -1,0 +1,42 @@
+class:: DKOnsetTap
+summary:: Records onsets as taps to play back in any order
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.onsettap~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+
+argument:: out
+
+argument:: taps
+
+argument:: tapLength
+ms
+argument:: sensitivity
+
+argument:: action
+Receives (tap index, this) for every recorded tap.
+
+instancemethods::
+
+method:: play
+argument:: n
+Tap index.
+argument:: ... extra
+DKSampler parameters.
+
+method:: set
+sensitivity, freeze, probability, every
+
+examples::
+code::
+t = DKOnsetTap(s);
+fork { loop { t.play(8.rand); 0.125.wait } };
+::

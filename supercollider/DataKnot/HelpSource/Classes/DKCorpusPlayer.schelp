@@ -1,0 +1,27 @@
+class:: DKCorpusPlayer
+summary:: DKSampler for corpus entries
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKSampler
+
+description::
+Port of Data Knot's code::dk.corpusplayer~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: corpus
+
+argument:: out
+
+
+instancemethods::
+
+method:: play
+argument:: id
+
+argument:: inputLoudness
+
+argument:: ... extra
+

@@ -1,6 +1,6 @@
 # Data Knot for SuperCollider
 
-A SuperCollider port of the core of Data Knot. Like the Max version, it is built on the
+A SuperCollider port of Data Knot. Like the Max version, it is built on the
 [FluCoMa Toolkit](https://www.flucoma.org).
 
 It uses the same analysis settings and the same `.json` files as Data Knot for Max. You can use corpora,
@@ -74,6 +74,26 @@ cmake --install build --config Release    # copies the plugin into DataKnot/Plug
 ```
 The GitHub workflow `.github/workflows/supercollider-ugens.yml` builds it for macOS, Windows and Linux.
 
+### Analysis variants, data, audio processing and concatenation
+
+The full list is in the `Data Knot: analysis variants, data, audio processing and concatenation` guide
+(`HelpSource/Guides/DataKnotProcessing.schelp`) and in `Examples/09 Processing.scd`.
+
+| | SuperCollider | Max |
+|---|---|---|
+| Analysis | `DKSpectralOnset`, `DKNovelty`, `DKSpectralShape`, `DKKitchenSink` | `dk.spectralonset~`, `dk.novelty~`, `dk.spectralshape~`, `dk.kitchensink~` |
+| Realtime analysis | `DKDescriptorsRT`, `DKMelBandsRT`, `DKMFCCRT`, `DKSpectralShapeRT`, `DKSinesRT`, `DKKitchenSinkRT` | `dk.*rt~` |
+| Analysis triggering | `DKAnalyzer.setOnsetMode` (`\amplitude`, `\spectral`, `\trigger`, `\clock`) | `@mode`, `dk.triggerframe~`, `dk.realtimeframe~` |
+| Classification / clustering | `DKClassAnalyzer`, `DKClusterCreate`, `DKCorpusCluster`, `DKCorpusClusterSampler` | `dk.class*~`, `dk.clustercreate`, `dk.corpusclustermatch`, `dk.corpusclustersampler~` |
+| Triggers | `DKTriggerBounce`, `DKTriggerCloud`, `DKTriggerDelay`, `DKTriggerLength`, `DKRampTrig`, `DKEnvelope`, `DKProbabilityTrig` | `dk.trigger*~`, `dk.ramp~`, `dk.envelope~`, `dk.probability~` |
+| Data | `DKDataBending`, `DKDataDelay`, `DKDataGranular`, `DKDataLooper`, `DKDataTranspose`, `DKDescriptorCurves`, `DKDescriptorReplace`, `DKFilter`, `DKDataSchmitt`, `DKProbability`, `DKQuantizePitch`, `DKControllerPitch`, `DKQuantizeTime`, `DKRamp`, `DKSpeed`, `DKControllers`, `DKSliceCurve`, `DKSequenceClock`, `DKSequenceData`, `DKMetro` | `dk.databending` … `dk.metro~` |
+| Audio processing | `DKCrosstalk`, `DKScatter`, `DKScramble`, `DKSift`, `DKSmear`, `DKOnsetFreeze`, `DKMelBandFilter`, `DKSpectralShapeFilter`, `DKTransientExtract`, `DKTransientReplace`, `DKConvolver`, `DKCorpusConvolver`, `DKShatter`, `DKShatterCreate`, `DKSampler`, `DKCorpusPlayer`, `DKOnsetTap` | `dk.crosstalk~` … `dk.onsettap~` |
+| Concatenation / maps | `DKConcatCorpus`, `DKConcatSynth`, `DKGridMatch`, `DKControllerMatch` | `dk.concatcreate`, `dk.concatmatch`, `dk.concatsynth~`, `dk.gridmatch`, `dk.controllermatch` |
+
+Some of these need FluCoMa objects that are not used elsewhere: `FluidOnsetFeature`, `FluidNoveltyFeature`,
+`FluidTransients`, `FluidHPSS`, `FluidSines`, `FluidNMFFilter`, `FluidBufNMF`, `FluidUMAP`, `FluidGrid` (all part
+of the standard FluCoMa release).
+
 ### How the analysis works
 All the realtime analysis runs on the server. The input goes into a rolling buffer. When an onset is detected,
 the synth itself triggers a chain of FluCoMa buffer processes (`FluidBuf*.kr`, chained with `Done.kr`).
@@ -109,12 +129,12 @@ You can find more in `DataKnot/Examples` and in the help files.
   hardware buffer (`s.options.hardwareBufferSize`). With a 128 sample buffer it takes about 17 ms from onset to
   sample playback.
 
-## Not ported (yet)
-- The data processing abstractions (`dk.databending`, `dk.datadelay`, `dk.sequence*`…), the concatenative synthesis
-  (`dk.concat*`), the audio processing (`dk.convolver~`, `dk.shatter~`, `dk.transient*`…) and the realtime (`*rt~`)
-  analysis variants.
-- From the Max objects that were ported: `@select`, descriptor filtering of the input, spectral compensation, the
-  MLP-predicted matching for longer time scales, the zero-crossing lookback, input mode 6 (SP mic correction),
-  and corpus creation from a single long file (slicing).
-- Max objects without a documented algorithm (`twist~`, `curve~`, `cross~`, `mc.mixdown~` panning, `peaklim~`) are
-  replaced by close equivalents. `DKBopPad` and `DKEraeTouch` are not tested with the hardware.
+## Not ported (yet) / differences
+- `dk.setupcreate~` and the MLP-predicted matching of longer time scales, `@select`, descriptor filtering of the
+  input, spectral compensation, the zero-crossing lookback, input mode 6 (SP mic correction), corpus creation
+  from a single long file (slicing), timestretching in the samplers and the `dk.shatter~` activation output.
+- `DKConvolver` uses PartConv (latency of fftSize / 2) instead of the zero latency HIRT convolution.
+  `DKCorpusConvolver` and `DKCorpusClusterSampler` match in the language (more latency than `DKCorpusSampler`).
+- Max objects without a documented algorithm (`twist~`, `curve~`, `cross~`, `mc.mixdown~` panning, `peaklim~`, the
+  `dk.onsetfreeze~` reverb, `dk.spectralshapefilter~`) are replaced by close equivalents. `DKBopPad` and
+  `DKEraeTouch` are not tested with the hardware.

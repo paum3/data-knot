@@ -1,0 +1,34 @@
+class:: DKSift
+summary:: Lets some onsets through a gate
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.sift~::. With hold and release at 0 the gate stays open until the next onset.
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: trig
+Onsets driving the effect. nil = built in onset detection (DKOnset) on the input; any trigger signal for "manual" mode.
+argument:: probability
+%
+argument:: every
+
+argument:: attack
+ms
+argument:: hold
+ms
+argument:: release
+ms
+argument:: curve
+
+argument:: invert
+
+argument:: latency
+Delay of the audio (samples) so the attack of the onset is processed too.
+argument:: sensitivity
+Sensitivity of the built in onset detection (0..100).
+returns:: [passed, envelope, the rest]

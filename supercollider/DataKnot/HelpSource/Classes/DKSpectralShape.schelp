@@ -1,0 +1,41 @@
+class:: DKSpectralShape
+summary:: Spectral shape (9 features) of every onset
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKAnalyzer
+
+description::
+Port of Data Knot's code::dk.spectralshape~::. centroid, spread, skewness, kurtosis, rolloff 5% / 50% / 95%, flatness and crest of the first 256 samples after every onset (loudness weighted mean). Same interface as link::Classes/DKDescriptors::.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+Input bus (default: first hardware input).
+argument:: action
+Function receiving (values, analyzer).
+argument:: sensitivity
+
+argument:: floor
+
+argument:: lockout
+
+argument:: inputMode
+
+argument:: in2
+
+argument:: numFrames
+
+
+instancemethods::
+
+method:: asEvent
+Values as an Event.
+argument:: values
+
+
+examples::
+code::
+a = DKSpectralShape(s, action: { |v, a| a.asEvent(v).postln });
+::

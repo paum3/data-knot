@@ -1,0 +1,26 @@
+class:: DKTriggerBounce
+summary:: Bouncing ball pattern of triggers after each input trigger
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.triggerbounce~::. Every input trigger starts a series of triggers that speed up (or slow down) like a bouncing ball.
+
+classmethods::
+
+method:: ar
+duration, bounces and curve are fixed when the SynthDef is built.
+argument:: trig
+Triggers (audio or control rate).
+argument:: duration
+Total duration (ms).
+argument:: bounces
+Number of triggers.
+argument:: curve
+-100 (speeding up) .. 100 (slowing down).
+returns:: [triggers, done trigger]
+
+examples::
+code::
+{ var t = DKTriggerBounce.ar(Impulse.ar(0.5))[0]; Ringz.ar(t, 2000, 0.05) ! 2 }.play;
+::

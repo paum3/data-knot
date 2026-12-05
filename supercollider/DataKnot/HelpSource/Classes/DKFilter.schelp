@@ -1,0 +1,30 @@
+class:: DKFilter
+summary:: Filters lists of descriptors with a text query
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.filter::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::. The query uses descriptor names, the operators < <= > >= == != and code::and:: / code::or::.
+
+classmethods::
+
+method:: new
+argument:: filter
+e.g. "loudness > -30 and centroid < 80"
+argument:: action
+Function called with the processed values.
+argument:: failAction
+Called with the lists that do not pass.
+
+instancemethods::
+
+method:: test
+Returns true if a list passes.
+argument:: list
+
+
+examples::
+code::
+f = DKFilter("loudness > -30 and centroid < 80", { |v| "pass".postln }, { "fail".postln });
+f.value([-20, 0, 70, 0, -30, 0, 60, 0.4]);
+::

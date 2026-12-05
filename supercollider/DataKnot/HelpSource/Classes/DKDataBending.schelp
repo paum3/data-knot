@@ -1,0 +1,30 @@
+class:: DKDataBending
+summary:: Glitches lists of data
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.databending::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: action
+Function called with the processed values.
+argument:: dropouts
+Chance that a value is replaced by 0 (%).
+argument:: jitter
+Random variation (%).
+argument:: repeat
+Chance to repeat the previous list (%).
+argument:: resolution
+Bit reduction (%).
+argument:: rotation
+Rotation of the list (%).
+argument:: scramble
+Chance to scramble the order (%).
+
+examples::
+code::
+DKDataBending({ |v| v.postln }, resolution: 80).value([1, 2, 3.5, 4.2]);
+::

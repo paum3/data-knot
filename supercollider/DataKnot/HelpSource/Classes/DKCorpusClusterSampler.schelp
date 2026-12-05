@@ -1,0 +1,27 @@
+class:: DKCorpusClusterSampler
+summary:: Plays a random entry of the cluster closest to every onset
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKCorpusCluster
+
+description::
+Port of Data Knot's code::dk.corpusclustersampler~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: corpus
+
+argument:: numClusters
+
+argument:: in
+
+argument:: out
+
+argument:: amp
+
+argument:: action
+Receives (id, cluster, descriptors).
+argument:: timescale
+

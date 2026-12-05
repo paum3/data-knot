@@ -1,0 +1,31 @@
+class:: DKKitchenSinkRT
+summary:: Realtime (constant rate) version of DKKitchenSink
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKKitchenSink
+
+description::
+Port of Data Knot's code::dk.kitchensinkrt~::. Analyzes the last numFrames samples every code::rate:: samples (instead of on onsets) and averages the results over the last code::history:: frames. Same values as link::Classes/DKKitchenSink::. (Uses link::Classes/DKAnalyzer#-setOnsetMode:: code::\\clock::.)
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+Input bus (default: first hardware input).
+argument:: action
+Function receiving (values, analyzer).
+argument:: numFrames
+Window (samples).
+argument:: rate
+Analysis period (samples).
+argument:: history
+Number of frames averaged.
+argument:: threshold
+Frames quieter than this (dB) are dropped.
+
+examples::
+code::
+a = DKKitchenSinkRT(s, action: { |v| v.round(0.1).postln });
+a.free;
+::

@@ -1,0 +1,42 @@
+class:: DKEnvelope
+summary:: Envelope follower with gate outputs
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.envelope~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+Audio input.
+argument:: attack
+ms
+argument:: decay
+ms
+argument:: linear
+1 = linear ramps instead of exponential.
+argument:: scale
+%
+argument:: offset
+%
+argument:: mode
+When the envelope exceeds 1: 0 none, 1 fold, 2 wrap, 3 clip.
+argument:: slew
+ms
+argument:: threshold
+Gate threshold (dB).
+argument:: hold
+Gate hold (ms).
+argument:: attackGate
+ms
+argument:: decayGate
+ms
+argument:: depth
+Gate depth (%).
+argument:: invert
+1 = inverted gate is 1 - gate.
+argument:: invertOffset
+%
+returns:: [envelope, gate, inverted gate]

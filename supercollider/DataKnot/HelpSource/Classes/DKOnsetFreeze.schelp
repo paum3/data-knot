@@ -1,0 +1,55 @@
+class:: DKOnsetFreeze
+summary:: Freezes the attacks into an infinite reverb
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.onsetfreeze~::. Every onset opens an AHR window of the input into a feedback delay network reverb (feedback 100% = frozen).
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: trig
+Onsets driving the effect. nil = built in onset detection (DKOnset) on the input; any trigger signal for "manual" mode.
+argument:: attack
+ms
+argument:: hold
+ms
+argument:: release
+ms
+argument:: curve
+
+argument:: feedback
+%
+argument:: damping
+%
+argument:: highpass
+1 = highpass in the tank
+argument:: crossover
+Hz
+argument:: overdub
+0 = every onset clears the tank first
+argument:: probability
+
+argument:: every
+
+argument:: gain
+%
+argument:: rolloff
+Hz
+argument:: ramptime
+Clear time (ms).
+argument:: latency
+Delay of the audio (samples) so the attack of the onset is processed too.
+argument:: sensitivity
+Sensitivity of the built in onset detection (0..100).
+argument:: clear
+Trigger to clear the tank.
+returns:: stereo
+
+examples::
+code::
+{ DKOnsetFreeze.ar(SoundIn.ar(0)) }.play;
+::

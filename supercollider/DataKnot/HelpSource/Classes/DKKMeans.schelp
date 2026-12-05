@@ -1,0 +1,20 @@
+class:: DKKMeans
+summary:: k-means clustering (language side)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+k-means++ initialization or given seeds.
+
+classmethods::
+
+method:: fit
+argument:: points
+Array of Arrays.
+argument:: k
+
+argument:: seeds
+Optional initial means.
+argument:: maxIter
+
+returns:: (labels:, means:, iterations:)

@@ -1,0 +1,99 @@
+title:: Data Knot: analysis variants, data, audio processing and concatenation
+summary:: The rest of the Data Knot abstractions in SuperCollider
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+This guide lists the Data Knot abstractions that are not covered by link::Guides/DataKnot:: and link::Guides/DataKnotSynths::.
+
+section:: Analysis
+table::
+## strong::SuperCollider:: || strong::Max:: || strong::What it does::
+## link::Classes/DKSpectralOnset:: || dk.spectralonset~ || spectral onset detection (pseudo UGen)
+## link::Classes/DKNovelty:: || dk.novelty~ || novelty detection (pseudo UGen)
+## link::Classes/DKSpectralShape:: || dk.spectralshape~ || 9 spectral shape features of every onset
+## link::Classes/DKKitchenSink:: || dk.kitchensink~ || descriptors + mel bands + MFCCs of every onset
+## link::Classes/DKDescriptorsRT::, link::Classes/DKMelBandsRT::, link::Classes/DKMFCCRT::, link::Classes/DKSpectralShapeRT::, link::Classes/DKSinesRT::, link::Classes/DKKitchenSinkRT:: || dk.*rt~ || analysis on a constant clock with history smoothing
+## link::Classes/DKAnalyzer#-setOnsetMode:: || dk.triggerframe~, dk.realtimeframe~, @mode || trigger any analyzer from spectral onsets, external triggers or a clock
+::
+
+section:: Classification and clustering
+table::
+## link::Classes/DKClassAnalyzer:: || dk.class*~ || analysis + classification
+## link::Classes/DKClusterCreate:: || dk.clustercreate || cluster frames into classes (writes a classifier .json)
+## link::Classes/DKCorpusCluster:: || dk.corpusclustermatch || random entries of corpus clusters
+## link::Classes/DKCorpusClusterSampler:: || dk.corpusclustersampler~ || onset -> cluster -> random entry
+## link::Classes/DKKMeans:: || || k-means
+::
+
+section:: Triggers (pseudo UGens)
+table::
+## link::Classes/DKTriggerBounce:: || dk.triggerbounce~
+## link::Classes/DKTriggerCloud:: || dk.triggercloud~
+## link::Classes/DKTriggerDelay:: || dk.triggerdelay~
+## link::Classes/DKTriggerLength:: || dk.triggerlength~
+## link::Classes/DKRampTrig:: || dk.ramp~
+## link::Classes/DKEnvelope:: || dk.envelope~
+## link::Classes/DKProbabilityTrig:: || dk.probability~ (signal)
+::
+
+section:: Data processing (language side)
+All of them share the interface of link::Classes/DKDataProcessor:: and can be chained.
+table::
+## link::Classes/DKDataBending:: || dk.databending
+## link::Classes/DKDataDelay:: || dk.datadelay
+## link::Classes/DKDataGranular:: || dk.datagranular
+## link::Classes/DKDataLooper:: || dk.datalooper~
+## link::Classes/DKDataTranspose:: || dk.datatranspose
+## link::Classes/DKDescriptorCurves:: || dk.descriptorcurves
+## link::Classes/DKDescriptorReplace:: || dk.descriptorreplace
+## link::Classes/DKFilter:: || dk.filter
+## link::Classes/DKDataSchmitt:: || dk.schmitt
+## link::Classes/DKProbability:: || dk.probability
+## link::Classes/DKQuantizePitch::, link::Classes/DKScales:: || dk.quantizepitch
+## link::Classes/DKControllerPitch:: || dk.controllerpitch
+## link::Classes/DKQuantizeTime:: || dk.quantizetime
+## link::Classes/DKRamp:: || dk.ramp
+## link::Classes/DKSpeed:: || dk.speed
+## link::Classes/DKControllers:: || dk.controllers
+## link::Classes/DKSliceCurve:: || dk.slicecurve
+## link::Classes/DKSequenceClock:: || dk.sequenceclock~
+## link::Classes/DKSequenceData:: || dk.sequencedata~
+## link::Classes/DKMetro:: || dk.metro~
+::
+
+section:: Audio processing
+The effects take the onsets that drive them as an argument: code::nil:: uses the built in onset detection, any trigger signal gives the "manual" mode of the Max versions.
+table::
+## link::Classes/DKCrosstalk:: || dk.crosstalk~
+## link::Classes/DKScatter:: || dk.scatter~
+## link::Classes/DKScramble:: || dk.scramble~
+## link::Classes/DKSift:: || dk.sift~
+## link::Classes/DKSmear:: || dk.smear~
+## link::Classes/DKOnsetFreeze:: || dk.onsetfreeze~
+## link::Classes/DKMelBandFilter:: || dk.melbandfilter~
+## link::Classes/DKSpectralShapeFilter:: || dk.spectralshapefilter~
+## link::Classes/DKTransientExtract:: || dk.transientextract~
+## link::Classes/DKTransientReplace:: || dk.transientreplace~
+## link::Classes/DKConvolver:: || dk.convolver~
+## link::Classes/DKCorpusConvolver:: || dk.corpusconvolver~
+## link::Classes/DKShatter::, link::Classes/DKShatterCreate:: || dk.shatter~, dk.shattercreate~
+## link::Classes/DKSampler::, link::Classes/DKCorpusPlayer:: || dk.sampler~, dk.corpusplayer~
+## link::Classes/DKOnsetTap:: || dk.onsettap~
+::
+
+section:: Concatenative synthesis and maps
+table::
+## link::Classes/DKConcatCorpus:: || dk.concatcreate, dk.concatmatch
+## link::Classes/DKConcatSynth:: || dk.concatsynth~ (dk.concatanalysis~, dk.concatplayer~)
+## link::Classes/DKGridMatch:: || dk.gridmatch
+## link::Classes/DKControllerMatch:: || dk.controllermatch
+::
+
+section:: Differences with the Max version
+list::
+## dk.convolver~ is zero latency in Max (HIRT multiconvolve~); link::Classes/DKConvolver:: uses PartConv (latency fftSize / 2).
+## The reverb of dk.onsetfreeze~, the spectral shape filter and the cluster sampler are close equivalents, not exact translations. dk.corpusclustersampler~ and dk.corpusconvolver~ match in the language, so they have more latency than link::Classes/DKCorpusSampler::.
+## dk.shatter~ activations (list output), timestretching in the samplers and dk.setupcreate~ (setups for the MLP-predicted matching) are not ported.
+## The realtime analyzers average the values in the language (code::history::); the buffer output is not averaged.
+::

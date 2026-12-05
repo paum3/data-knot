@@ -1,0 +1,32 @@
+class:: DKSmear
+summary:: Spreads the input over several outputs following its envelope
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.smear~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: chans
+
+argument:: attack
+
+argument:: decay
+
+argument:: scale
+%
+argument:: offset
+
+argument:: mode
+
+argument:: slew
+
+argument:: smearCurve
+
+argument:: env
+Optional envelope signal (manual mode).
+returns:: chans channels

@@ -1,0 +1,37 @@
+class:: DKConcatSynth
+summary:: Realtime audio mosaicing
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKConcatCorpus
+
+description::
+Port of Data Knot's code::dk.concatsynth~ (dk.concatanalysis~ + dk.concatmatch + dk.concatplayer~)::. Analysis, matching and grain playback all happen on the server.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: corpus
+A DKConcatCorpus.
+argument:: in
+
+argument:: out
+
+argument:: neighbours
+
+argument:: action
+
+argument:: autoStart
+
+
+instancemethods::
+
+method:: set
+rate, random, size, speed, width, loudnessComp, pitchComp, radius, active, threshold, amp
+
+examples::
+code::
+c = DKConcatCorpus.read(s, DataKnot.corporaPath +/+ "Voice Concat/concat_voice.json");
+x = DKConcatSynth(s, c);
+x.set(\rate, 50, \size, 200);
+::

@@ -1,0 +1,17 @@
+class:: DKDataSchmitt
+summary:: Hysteresis (on/off thresholds) on descriptors
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKFilter
+
+description::
+Port of Data Knot's code::dk.schmitt::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: filter
+e.g. "loudness -30 -15": on above -15, off below -30.
+argument:: action
+Function called with the processed values.
+argument:: failAction
+

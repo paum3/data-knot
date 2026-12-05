@@ -1,0 +1,18 @@
+class:: DKProbabilityTrig
+summary:: Lets a percentage / every nth trigger through
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.probability~ (signal input)::. 
+
+classmethods::
+
+method:: ar
+argument:: trig
+Triggers (audio or control rate).
+argument:: probability
+%
+argument:: every
+Only every nth trigger is considered.
+returns:: [passed, not passed]

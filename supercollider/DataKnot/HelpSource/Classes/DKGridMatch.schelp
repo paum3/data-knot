@@ -1,0 +1,34 @@
+class:: DKGridMatch
+summary:: Match corpus entries with x/y
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKMapMatch
+
+description::
+Port of Data Knot's code::dk.gridmatch::. 
+
+classmethods::
+
+method:: new
+argument:: corpus
+
+argument:: action
+
+argument:: timescale
+
+
+instancemethods::
+
+method:: match
+Returns the ids.
+argument:: x
+0..1
+argument:: y
+0..1
+argument:: count
+
+
+examples::
+code::
+g = DKGridMatch(c);
+c.play(g.match(0.2, 0.7)[0]);
+::

@@ -1,0 +1,73 @@
+class:: DKAnalyzer
+summary:: Base class of the Data Knot onset based analyzers
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDescriptors, Classes/DKMFCC, Classes/DKMelBands, Classes/DKSines, Classes/DKSpectralShape, Classes/DKKitchenSink
+
+description::
+The input is recorded into a rolling buffer, and when the analysis is triggered a chain of FluCoMa buffer processes runs on the server, started from inside the synth. The result goes to the code::action::, to code::outBuffer:: and a "ready" trigger is written to code::readyBus::.
+
+By default the analysis is triggered by onsets (link::Classes/DKOnset::, like code::dk.onset~::). link::#-setOnsetMode:: selects the other ways Data Knot has to trigger an analysis.
+
+classmethods::
+
+method:: new
+argument:: server
+argument:: in
+Input bus (default: the first hardware input).
+argument:: action
+Function receiving (values, analyzer).
+argument:: sensitivity
+argument:: floor
+argument:: lockout
+argument:: inputMode
+argument:: in2
+Secondary input (input modes 3 and 4).
+argument:: numFrames
+Analysis window (samples, relative to 44.1k).
+argument:: target
+argument:: addAction
+argument:: autoStart
+
+instancemethods::
+
+method:: setOnsetMode
+Changes how the analysis is triggered (restarts the synth if it is running).
+argument:: mode
+list::
+## code::\amplitude:: (default): dk.onset~
+## code::\spectral::: dk.spectralonset~ (link::Classes/DKSpectralOnset::)
+## code::\trigger::: triggers read from a bus, like dk.triggerframe~
+## code::\clock::: a constant clock, like dk.realtimeframe~ (used by the *RT classes)
+::
+argument:: trigger
+Bus with the triggers for code::\trigger:: (audio or control rate).
+argument:: period
+Clock period in samples for code::\clock::.
+
+method:: history
+Number of results averaged (realtime analyzers).
+
+method:: threshold
+Results quieter than this (dB) are dropped (descriptor analyzers).
+
+method:: set
+Set sensitivity, floor, lockout, inputMode or active.
+
+method:: onsetBus
+method:: gateBus
+method:: readyBus
+
+method:: free
+
+examples::
+code::
+s.boot;
+// analyze on a constant clock instead of onsets
+d = DKDescriptors(s, action: { |v| v.round(0.1).postln }, autoStart: false);
+d.setOnsetMode(\clock, nil, 4096).start;
+d.free;
+
+// spectral onsets
+d = DKMelBands(s, action: { |v| v.size.postln }, autoStart: false).setOnsetMode(\spectral).start;
+d.free;
+::

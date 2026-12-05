@@ -1,0 +1,29 @@
+class:: DKKitchenSink
+summary:: Descriptors, mel bands and MFCCs of every onset (152 values)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKMultiAnalyzer
+
+description::
+Port of Data Knot's code::dk.kitchensink~::. Same interface as link::Classes/DKDescriptors::.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+Input bus (default: first hardware input).
+argument:: action
+Function receiving (values, analyzer).
+
+instancemethods::
+
+method:: asEvent
+(descriptors: 8 values, melbands: 40, mfcc: 104)
+argument:: values
+
+
+examples::
+code::
+a = DKKitchenSink(s, action: { |v, a| a.asEvent(v).descriptors.postln });
+::

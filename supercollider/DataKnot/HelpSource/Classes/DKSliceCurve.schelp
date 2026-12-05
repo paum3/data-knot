@@ -1,0 +1,21 @@
+class:: DKSliceCurve
+summary:: Curved slice positions
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.slicecurve::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: action
+Function called with the processed values.
+argument:: steps
+
+argument:: curve
+
+argument:: base
+
+argument:: scale
+

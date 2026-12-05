@@ -1,0 +1,28 @@
+class:: DKNovelty
+summary:: Novelty based segmentation
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.novelty~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: sensitivity
+
+argument:: algorithm
+0 spectrum, 1 mfcc, 2 chroma, 3 pitch, 4 loudness
+argument:: window
+Kernel size (ms).
+argument:: lockout
+ms
+argument:: smoothing
+ms
+argument:: onThreshold
+
+argument:: offThreshold
+
+returns:: [trigger, gate]

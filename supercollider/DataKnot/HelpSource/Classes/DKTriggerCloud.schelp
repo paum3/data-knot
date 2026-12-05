@@ -1,0 +1,23 @@
+class:: DKTriggerCloud
+summary:: A cloud of random triggers after each input trigger
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.triggercloud~::. 
+
+classmethods::
+
+method:: ar
+argument:: trig
+Triggers (audio or control rate).
+argument:: activity
+Density (%).
+argument:: rate
+Duration of the cloud (ms).
+returns:: [triggers, done trigger]
+
+examples::
+code::
+{ var t = DKTriggerCloud.ar(Impulse.ar(1), 60, 400)[0]; Ringz.ar(t, 3000, 0.02) ! 2 }.play;
+::

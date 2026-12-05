@@ -1,0 +1,18 @@
+class:: DKDataLooper
+summary:: Records and loops lists of data in time
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKDataProcessor
+
+description::
+Port of Data Knot's code::dk.datalooper~::. All the data processors share the interface of link::Classes/DKDataProcessor::: code::value(list):: processes a list, the result goes to code::action:: and to the next processor set with code::chain::.
+
+classmethods::
+
+method:: new
+argument:: action
+Function called with the processed values.
+
+examples::
+code::
+a = DKDataLooper({ |v| v.postln }); a.record; a.value([1, 2]); a.value([3, 4]); a.end; a.play;
+::

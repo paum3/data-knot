@@ -1,0 +1,31 @@
+class:: DKClassAnalyzer
+summary:: Analysis + classification in one object
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKClassifier
+
+description::
+Port of Data Knot's code::dk.classdescriptors~, dk.classmfccs~, dk.classmelbands~, dk.classspectralshape~, dk.classkitchensink~, dk.classsines~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: classifier
+A trained DKClassifier.
+argument:: analyzerClass
+DKMFCC (default), DKDescriptors, DKMelBands...
+argument:: in
+
+argument:: action
+Receives (output, index, values, this).
+argument:: output
+\\symbol, \\index or \\normalized
+argument:: ... analyzerArgs
+More arguments for the analyzer (sensitivity, floor...).
+
+examples::
+code::
+k = DKClassifier.read(s, "/path/to/classifier.json");
+a = DKClassAnalyzer(s, k, DKMFCC, action: { |label| label.postln });
+::

@@ -1,0 +1,33 @@
+class:: DKScatter
+summary:: Sends the input to another channel at every onset
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.scatter~::. 
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: trig
+Onsets driving the effect. nil = built in onset detection (DKOnset) on the input; any trigger signal for "manual" mode.
+argument:: chans
+
+argument:: direction
+0 forward, 1 reverse, 2 random
+argument:: ramptime
+ms
+argument:: latency
+Delay of the audio (samples) so the attack of the onset is processed too.
+argument:: sequence
+Optional channel sequence.
+argument:: sensitivity
+Sensitivity of the built in onset detection (0..100).
+returns:: chans channels
+
+examples::
+code::
+{ Splay.ar(DKScatter.ar(SoundIn.ar(0), nil, 8)) }.play;
+::

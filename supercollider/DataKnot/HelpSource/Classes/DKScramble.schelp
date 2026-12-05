@@ -1,0 +1,22 @@
+class:: DKScramble
+summary:: New random stereo positions for every channel at every onset
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.scramble~::. 
+
+classmethods::
+
+method:: ar
+argument:: inputs
+Multichannel signal (e.g. DKShatter).
+argument:: trig
+Onsets driving the effect. nil = built in onset detection (DKOnset) on the input; any trigger signal for "manual" mode.
+argument:: width
+%
+argument:: ramptime
+ms
+argument:: sensitivity
+Sensitivity of the built in onset detection (0..100).
+returns:: stereo

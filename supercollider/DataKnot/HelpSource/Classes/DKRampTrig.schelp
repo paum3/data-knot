@@ -1,0 +1,25 @@
+class:: DKRampTrig
+summary:: Ramps started by triggers
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.ramp~::. 
+
+classmethods::
+
+method:: ar
+argument:: trig
+Triggers (audio or control rate).
+argument:: duration
+Ramp duration (ms).
+argument:: loop
+1 = loop.
+argument:: retrigger
+1 = every trigger restarts the ramp, 0 = only when the ramp is finished.
+returns:: [forwards, backwards, palindrome, position]
+
+examples::
+code::
+{ var r = DKRampTrig.ar(Impulse.ar(0.5), 1500); SinOsc.ar(r[2].linexp(0, 1, 200, 2000)) * 0.1 ! 2 }.play;
+::

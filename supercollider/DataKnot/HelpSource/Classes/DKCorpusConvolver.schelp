@@ -1,0 +1,36 @@
+class:: DKCorpusConvolver
+summary:: The corpus entry closest to every onset becomes the impulse response
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.corpusconvolver~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: corpus
+
+argument:: in
+
+argument:: out
+
+argument:: fftSize
+
+argument:: action
+
+
+instancemethods::
+
+method:: setIR
+argument:: id
+
+
+method:: gain
+
+method:: impulse
+Amount of noise burst excitation (%).
+
+method:: noise

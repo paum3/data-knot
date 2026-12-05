@@ -1,0 +1,35 @@
+class:: DKSpectralOnset
+summary:: Spectral onset detection
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKOnset
+
+description::
+Port of Data Knot's code::dk.spectralonset~::. Onset detection on the rectified complex domain spectral difference (FluidOnsetFeature metric 9), with the same sensitivity mapping as Data Knot.
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: sensitivity
+0..100
+argument:: lockout
+ms
+argument:: smoothing
+Filter size of the difference curve.
+argument:: windowSize
+
+argument:: hopSize
+
+argument:: fftSize
+
+argument:: onThreshold
+Overrides the sensitivity.
+argument:: offThreshold
+
+returns:: [trigger, gate]
+
+examples::
+code::
+{ var o = DKSpectralOnset.ar(SoundIn.ar(0)); Ringz.ar(o[0], 2000, 0.05) ! 2 }.play;
+::

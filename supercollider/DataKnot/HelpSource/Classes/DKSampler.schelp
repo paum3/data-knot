@@ -1,0 +1,36 @@
+class:: DKSampler
+summary:: Sample playback with fades, start, length and loudness compensation
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.sampler~::. 
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: out
+
+
+instancemethods::
+
+method:: play
+argument:: buf
+
+argument:: inputLoudness
+dB (for loudness compensation)
+argument:: sampleLoudness
+dB
+argument:: ... extra
+Parameters for this note.
+
+method:: set
+speed, start, length, fadeIn, fadeOut, inCurve, outCurve, loop, gain, loudnessComp, startAbsolute, lengthAbsolute
+
+examples::
+code::
+p = DKSampler(s); p.set(\speed, 50, \fadeOut, 50);
+p.play(Buffer.read(s, Platform.resourceDir +/+ "sounds/a11wlk01.wav"));
+::
