@@ -32,6 +32,9 @@ DKAnalyzer {
 	// optional server side processing of the results: { |values, done| ... ^[replyValues, replyTrigger] }
 	// (used by DKClassAnalyzer to classify in the same synth). Set before start
 	var <>serverFunc, <>serverKey;
+	// @select: only these values (names or indices) go to the action; inputFilter: a DKFilter (or its query
+	// string, e.g. "loudness > -40") results must pass to go to the action (dk.*~ inputfilter)
+	var <select, <inputFilter;
 
 	*initClass { defCache = IdentitySet.new; }
 
@@ -219,7 +222,9 @@ DKAnalyzer {
 			oscFunc = OSCFunc({ |msg|
 				if(msg[2] == uid) {
 					values = this.prSmooth(msg[3..]);
-					values !? { action.value(this.prFormat(values), this) };
+					if(values.notNil and: { inputFilter.isNil or: { inputFilter.test(values) } }) {
+						action.value(this.prFormat(if(select.notNil) { select.collect { |i| values[i] } } { values }), this)
+					};
 				}
 			}, '/dk/analysis', server.addr);
 			synth = Synth(def.name, [
@@ -232,6 +237,11 @@ DKAnalyzer {
 	}
 
 	prFormat { |v| ^v }
+
+	select_ { |list|
+		select = list !? { list.collect { |x| if(x.isNumber) { x.asInteger } { this.valueNames.indexOf(x.asSymbol) } }.reject(_.isNil) }
+	}
+	inputFilter_ { |f| inputFilter = if(f.isString or: { f.isKindOf(Symbol) }) { DKFilter(f.asString) } { f } }
 
 	// loudness threshold and history smoothing (realtime analyzers); returns nil to drop a frame
 	prSmooth { |v|

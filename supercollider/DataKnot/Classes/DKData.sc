@@ -326,6 +326,24 @@ DKFilter : DKDataProcessor {
 		var out = target ? list;
 		if(this.test(list)) { this.output(out) } { failAction.value(out, this) };
 	}
+
+	// the same test on the server: vals is an Array of control rate values (8 descriptors or 9 spectral
+	// shape values), returns 1 when they pass, 0 otherwise. Used to filter the input of the samplers
+	kr { |vals|
+		var result = nil, join = nil;
+		conditions.isNil.if { ^1 };
+		conditions.do { |c|
+			var i = this.class.indexOf(c[\name], vals.size);
+			var x = i !? { vals[i] };
+			var r = if(x.isNil) { 0 } {
+				switch(c[\op], '==', { x |==| c[\value] }, '!=', { 1 - (x |==| c[\value]) }, '<', { x < c[\value] },
+					'<=', { x <= c[\value] }, '>', { x > c[\value] }, '>=', { x >= c[\value] }, { 0 })
+			};
+			result = if(result.isNil) { r } { if(join == \or) { (result + r) > 0 } { result * r } };
+			join = c[\join];
+		};
+		^result
+	}
 }
 
 // dk.schmitt : like DKFilter but with hysteresis: "loudness -30 -15" passes once loudness goes above -15

@@ -385,6 +385,34 @@ DKShatterCreate {
 // dk.shatter~ : decomposes the input into the spectral components learnt by DKShatterCreate
 // returns one signal per component (feed it to DKScramble for the stereo version)
 DKShatter {
+	// activations of the components (dk.shatter~'s list output), averaged over `history` frames
+	*kr { |in, bases, components = 3, fftSettings = #[512, 64, 512], history = 6|
+		var act = FluidNMFMatch.kr(in, bases, components, 10, -1, fftSettings[0], fftSettings[1], fftSettings[2], fftSettings[2]);
+		^act.asArray.collect { |a| RunningSum.kr(a, history.max(1)) / history.max(1) }
+	}
+
+	// read bases saved by dk.shattercreate~ (Shatter Analysis .json, e.g. misc/shatter_casio.json) into a Buffer
+	*readBases { |server, path, action|
+		var raw = DKJSON.read(path.standardizePath), bases = raw["data"]["bases"];
+		var n = bases.size, frames = bases["0"].size;
+		var data = (0..frames - 1).collect { |f| n.collect { |c| bases[c.asString][f].asFloat } }.flatten;
+		^Buffer.loadCollection(server ? Server.default, data, n, action)
+	}
+
+	// write bases in the format of dk.shattercreate~
+	*writeBases { |bases, path, fftSettings = #[512, 64, 512], action|
+		bases.loadToFloatArray(action: { |data|
+			var n = bases.numChannels, d = Dictionary.new;
+			n.do { |c| d[c.asString] = data[c, (c + n) ..] };
+			DKJSON.write(Dictionary[
+				"meta" -> Dictionary["header" -> "Shatter Analysis", "date_analyzed" -> DataKnot.timeStamp],
+				"settings" -> Dictionary["fftsettings" -> fftSettings, "components" -> n],
+				"data" -> Dictionary["bases" -> d]
+			], path.standardizePath);
+			action.value(path);
+		})
+	}
+
 	*ar { |in, bases, components = 3, fftSettings = #[512, 64, 512]|
 		^FluidNMFFilter.ar(in, bases, components, 10, -1, fftSettings[0], fftSettings[1], fftSettings[2], fftSettings[2])
 	}
@@ -401,12 +429,28 @@ DKSampler {
 		server = argServer ? Server.default;
 		out = argOut;
 		params = (speed: 100, start: 0, length: 100, fadeIn: 0, fadeOut: 0, inCurve: 0, outCurve: 0,
-			loop: 0, gain: 100, loudnessComp: 50, startAbsolute: 0, lengthAbsolute: 0);
+			loop: 0, gain: 100, loudnessComp: 50, startAbsolute: 0, lengthAbsolute: 0, timestretch: 0, pitch: 0, grainSize: 80);
 		this.class.addDef;
 	}
 
 	*addDef {
-		if(SynthDescLib.global.at(\dk_sampler2).notNil) { ^this };
+		if(SynthDescLib.global.at(\dk_sampler_ts2).notNil) { ^this };
+		// timestretch mode: the speed only changes the duration, pitch (semitones) the pitch (granular, Warp1)
+		[1, 2].do { |nc| SynthDef("dk_sampler_ts%".format(nc).asSymbol, { |out = 0, buf, rate = 1, startFrac = 0, lenFrac = 1, fadeIn = 0, fadeOut = 0,
+			inCurve = 0, outCurve = 0, loop = 0, amp = 1, startAbs = 0, lenAbs = 0, gate = 1, pitch = 0, grainSize = 80|
+			var frames = BufFrames.kr(buf), sr = BufSampleRate.kr(buf);
+			var startF = Select.kr(startAbs > 0, [startFrac * frames, startAbs * 0.001 * sr]);
+			var len = Select.kr(lenAbs > 0, [lenFrac * (frames - startF) / sr, lenAbs * 0.001]);
+			var dur = len / rate.abs.max(0.01);
+			var env = EnvGen.ar(Env([0, 1, 1, 0], [fadeIn * dur, (1 - fadeIn - fadeOut).max(0) * dur, fadeOut * dur].max(0.0005),
+				[inCurve * -0.08, 0, outCurve * 0.08]), doneAction: Select.kr(loop > 0, [2, 0]));
+			var loopEnv = EnvGen.kr(Env.asr(0.005, 1, 0.02), gate, doneAction: 2);
+			var ramp = Select.ar(loop > 0, [Line.ar(0, 1, dur), LFSaw.ar(1 / dur.max(0.001), 1).range(0, 1)]);
+			var ptr = (startF / frames) + (Select.ar(rate < 0, [ramp, 1 - ramp]) * len * sr / frames);
+			var sig = Warp1.ar(nc, buf, ptr, pitch.midiratio, grainSize * 0.001, -1, 8, 0.05, 4);
+			sig = sig * Select.ar(loop > 0, [env, K2A.ar(1)]) * loopEnv * amp;
+			Out.ar(out, if(nc == 1) { sig ! 2 } { sig });
+		}).add };
 		[1, 2].do { |nc| SynthDef("dk_sampler%".format(nc).asSymbol, { |out = 0, buf, rate = 1, startFrac = 0, lenFrac = 1, fadeIn = 0, fadeOut = 0,
 			inCurve = 0, outCurve = 0, loop = 0, amp = 1, startAbs = 0, lenAbs = 0, gate = 1|
 			var frames = BufFrames.kr(buf), sr = BufSampleRate.kr(buf);
@@ -429,10 +473,12 @@ DKSampler {
 		var comp = if(inputLoudness.notNil and: { sampleLoudness.notNil }) {
 			DKSpectralComp.loudnessGain(inputLoudness, sampleLoudness, p[\loudnessComp])
 		} { 1 };
-		^Synth(if(buf.numChannels == 1) { \dk_sampler1 } { \dk_sampler2 }, [out: out, buf: buf, rate: p[\speed] * 0.01, startFrac: (p[\start] * 0.01).clip(0, 0.5),
+		var name = "dk_sampler%%".format(if(p[\timestretch] > 0) { "_ts" } { "" }, buf.numChannels.clip(1, 2)).asSymbol;
+		^Synth(name, [out: out, buf: buf, rate: p[\speed] * 0.01, startFrac: (p[\start] * 0.01).clip(0, 0.5),
 			lenFrac: (p[\length] * 0.01).clip(0.001, 1), fadeIn: p[\fadeIn] * 0.01, fadeOut: p[\fadeOut] * 0.01,
 			inCurve: p[\inCurve], outCurve: p[\outCurve], loop: p[\loop], amp: p[\gain] * 0.01 * comp,
-			startAbs: p[\startAbsolute], lenAbs: p[\lengthAbsolute]], server.defaultGroup, \addToHead)
+			startAbs: p[\startAbsolute], lenAbs: p[\lengthAbsolute], pitch: p[\pitch], grainSize: p[\grainSize]],
+			server.defaultGroup, \addToHead)
 	}
 }
 

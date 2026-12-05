@@ -13,7 +13,7 @@ DKCorpusSampler {
 	var <params;
 	var <numNeighbours, <numVoices, <target, <addAction;
 	var <synth, <recBuffer, <buffers, <resultBuffer, <queryBuffer, <trigBus, <uid, oscFunc;
-	var <isRunning = false, <lastMatch, <lastValues, <numDims, melTableBuffer;
+	var <isRunning = false, <lastMatch, <lastValues, <numDims, melTableBuffer, <inputFilter;
 
 	*new { |server, corpus, in, out = 0, action, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, in2,
 		numNeighbours = 5, roundRobin = 1, loudnessComp = 50, amp = 1, rate = 1, numVoices = 8,
@@ -42,7 +42,13 @@ DKCorpusSampler {
 
 	inputMode { ^params[\inputMode] }
 
-	defName { ^"dk_corpussampler_%_%_%_%_%%%%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue, if(this.inputMode == 6) { "_c" } { "" }, if(corpus.isPredicted) { "_p" ++ UniqueID.next } { "" }, if(params[\spectralComp] != 0) { "_s" } { "" }).asSymbol }
+	// only play for onsets that pass a DKFilter (or a query string like "loudness > -40 and centroid < 80")
+	inputFilter_ { |f|
+		inputFilter = if(f.isString or: { f.isKindOf(Symbol) }) { DKFilter(f.asString) } { f };
+		if(isRunning) { forkIfNeeded { this.prStartSynth } }
+	}
+
+	defName { ^"dk_corpussampler_%_%_%_%_%%%%%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue, if(this.inputMode == 6) { "_c" } { "" }, if(corpus.isPredicted) { "_p" ++ UniqueID.next } { "" }, if(params[\spectralComp] != 0) { "_s" } { "" }, inputFilter !? { "_f" ++ UniqueID.next } ? "").asSymbol }
 
 	// table of the 40 mel bands of every entry (indexed by id), for spectral compensation
 	prMelTable {
@@ -110,6 +116,8 @@ DKCorpusSampler {
 			// k candidates: [id, bufnum, loudness]
 			cand = k.collect { |j| BufRd.kr(1, resultBuf, (j * cols) + [0, 1, 2] + dep, 0, 1) };
 			playTrig = done * (numFound > 0);
+			// only play when the input passes the filter (dk.corpussampler~ inputfilter)
+			inputFilter !? { playTrig = playTrig * inputFilter.kr(vals) };
 
 			// round robin: never play the same entry twice in a row (if there is a choice)
 			lastId = LocalIn.kr(1, -1);
