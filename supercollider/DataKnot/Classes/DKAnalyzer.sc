@@ -92,15 +92,21 @@ DKAnalyzer {
 
 	// records into the "double" rolling buffer and returns [analysis start frame, analysis trigger] (kr)
 	// the trigger fires once numFrames samples have been recorded after the onset
-	*buildRecorder { |recSig, trig, rec, numFrames|
+	*buildRecorder { |recSig, trig, rec, numFrames, overlap = false|
 		var half = BufFrames.ir(rec) * 0.5;
 		var phase = Phasor.ar(0, 1, 0, half);
 		var pos, go;
 		BufWr.ar(recSig, rec, phase, 0);
 		BufWr.ar(recSig, rec, phase + half, 0);
-		pos = Latch.ar(phase, trig);
 		go = DelayN.ar(trig, 1, numFrames * SampleDur.ir);
-		^[A2K.kr(pos), T2K.kr(go)]
+		if(overlap.not) {
+			pos = Latch.ar(phase, trig);
+			^[A2K.kr(pos), T2K.kr(go)]
+		};
+		// triggers closer than numFrames (constant clock): the start frame is latched when the window is
+		// complete, and the analysis starts one control block later so the control rate position is up to date
+		pos = Latch.ar((phase - numFrames).wrap(0, half), go);
+		^[A2K.kr(pos), Delay1.kr(T2K.kr(go))]
 	}
 
 	// a single trigger per analysis: only the first time the chain reports "done" after it was started
@@ -140,7 +146,7 @@ DKAnalyzer {
 			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active, oMode,
 				if(trigRate == \kr) { In.kr(extTrig) } { InFeedback.ar(extTrig) }, period);
 
-			#startK, goK = cls.buildRecorder(recSig, trig, rec, nF);
+			#startK, goK = cls.buildRecorder(recSig, trig, rec, nF, (oMode == \clock) and: { numFrames >= clockPeriod });
 
 			result = cls.buildChain(rec, startK, nF, goK, bufs, fft);
 			vals = result[0];
