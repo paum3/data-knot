@@ -23,6 +23,9 @@ DKAnalyzer {
 	var <numFrames, <target, <addAction;
 	var <synth, <recBuffer, <outBuffer, <trigBus, <buffers, <values, <uid;
 	var oscFunc, <isRunning = false, <sampleRate, <mult;
+	// how the analysis is triggered: \amplitude (dk.onset~), \spectral (dk.spectralonset~),
+	// \trigger (external triggers on trigIn, dk.triggerframe~), \clock (every clockPeriod samples, dk.realtimeframe~)
+	var <onsetMode = \amplitude, <trigIn, <clockPeriod = 512, <>history = 1, <threshold = -120, historyValues;
 
 	*initClass { defCache = IdentitySet.new; }
 
@@ -73,12 +76,17 @@ DKAnalyzer {
 	}
 
 	// recording + onset detection: returns [recordSignal, onsetTrigger, gate]
-	*buildFront { |in, in2, inputMode, sensitivity, floor, lockout, active|
+	*buildFront { |in, in2, inputMode, sensitivity, floor, lockout, active, onsetMode = \amplitude, extTrig, clockPeriod = 512|
 		var mode = inputMode.clip(0, 5);
 		var filterMode = Select.kr(mode, [0, 1, 2, 1, 2, 0]);
 		var useSecondary = mode >= 3;
 		var recSig = Select.ar(useSecondary, [in, in2]);
-		var onset = DKOnset.ar(in, sensitivity, floor, lockout, filterMode);
+		var onset = switch(onsetMode,
+			\spectral, { DKSpectralOnset.ar(DKInputFilter.ar(in, filterMode), sensitivity, lockout) },
+			\trigger, { var t = DKSynthUtil.trig(extTrig ? 0); [t, Trig1.ar(t, 0.05)] },
+			\clock, { var t = Impulse.ar(SampleRate.ir / clockPeriod.max(16)); [t, Trig1.ar(t, 0.01)] },
+			{ DKOnset.ar(in, sensitivity, floor, lockout, filterMode) }
+		);
 		^[recSig, onset[0] * (active > 0), onset[1]]
 	}
 
@@ -103,20 +111,34 @@ DKAnalyzer {
 		^rising * Delay1.kr(armed)
 	}
 
-	defName { ^"dk_%_%_%".format(this.type, numFrames, mult).asSymbol }
+	defName { ^"dk_%_%_%_%".format(this.type, numFrames, mult, onsetMode).asSymbol }
+
+	// change how the analysis is triggered (restarts the synth). mode: \amplitude, \spectral, \trigger, \clock
+	// trigger: an audio/control bus with triggers (for \trigger), period: clock period in samples (for \clock)
+	setOnsetMode { |mode = \amplitude, trigger, period|
+		onsetMode = mode;
+		trigger !? { trigIn = trigger };
+		period !? { clockPeriod = period };
+		if(isRunning) { this.free; this.start };
+	}
+	// realtime (*rt~) settings: values are smoothed over the last `history` frames,
+	// frames quieter than `threshold` dB are ignored
+	threshold_ { |db| threshold = db }
 
 	makeDef {
 		var cls = this.class;
 		var keys = cls.bufferKeys;
 		var nF = numFrames * mult;
 		var fft = cls.fftSettings(numFrames, mult);
-		^SynthDef(this.defName, { |in = 0, in2 = 0, rec, out, trigOut, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1, replyID = 0|
+		var oMode = onsetMode, period = clockPeriod * mult, trigRate = if(trigIn.notNil and: { trigIn.rate == \control }) { \kr } { \ar };
+		^SynthDef(this.defName, { |in = 0, in2 = 0, rec, out, trigOut, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1, replyID = 0, extTrig = 0|
 			var bufs = Dictionary.new;
 			var sig, sig2, recSig, trig, gate, goK, startK, result, vals, done;
 			keys.do { |k| bufs[k] = NamedControl.kr(k, 0) };
 			sig = InFeedback.ar(in);
 			sig2 = InFeedback.ar(in2);
-			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active);
+			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active, oMode,
+				if(trigRate == \kr) { In.kr(extTrig) } { InFeedback.ar(extTrig) }, period);
 
 			#startK, goK = cls.buildRecorder(recSig, trig, rec, nF);
 
@@ -151,19 +173,29 @@ DKAnalyzer {
 			in2 = in2 ?? { in.asBus.index + 1 };
 			oscFunc = OSCFunc({ |msg|
 				if(msg[2] == uid) {
-					values = msg[3..];
-					action.value(this.prFormat(values), this);
+					values = this.prSmooth(msg[3..]);
+					values !? { action.value(this.prFormat(values), this) };
 				}
 			}, '/dk/analysis', server.addr);
 			synth = Synth(def.name, [
 				in: in.asBus.index, in2: in2.asBus.index, rec: recBuffer, out: outBuffer, trigOut: trigBus,
 				sensitivity: sensitivity, floor: floor, lockout: lockout, inputMode: inputMode,
-				active: active, replyID: uid
+				active: active, replyID: uid, extTrig: trigIn !? { trigIn.asBus.index } ? 0
 			] ++ buffers.asKeyValuePairs.collect(_.asUGenInput), target ? server.defaultGroup, addAction);
 		}
 	}
 
 	prFormat { |v| ^v }
+
+	// loudness threshold and history smoothing (realtime analyzers); returns nil to drop a frame
+	prSmooth { |v|
+		var li = this.loudnessIndex;
+		if(li.notNil and: { threshold > -120 } and: { v[li] < threshold }) { ^nil };
+		if(history <= 1) { ^v };
+		historyValues = (historyValues ? []).add(v).keep(history.neg);
+		^historyValues.sum / historyValues.size
+	}
+	loudnessIndex { ^nil }
 
 	set { |...args|
 		args.pairsDo { |k, v|
@@ -191,6 +223,7 @@ DKAnalyzer {
 
 	free {
 		isRunning = false;
+		historyValues = nil;
 		oscFunc !? { oscFunc.free; oscFunc = nil };
 		synth !? { synth.free; synth = nil };
 		[recBuffer, outBuffer].do { |b| b !? { b.free } };
@@ -207,6 +240,7 @@ DKDescriptors : DKAnalyzer {
 
 	type { ^\descriptors }
 	numValues { ^8 }
+	loudnessIndex { ^0 }
 	valueNames { ^DataKnot.descriptorNames }
 
 	// buffer name -> [frames, channels] to preallocate (nil: FluCoMa sizes it)
@@ -341,11 +375,12 @@ DKSines : DKAnalyzer {
 	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true|
 		var win = fft[\spectral][0], hop = fft[\spectral][1];
 		var loud, weights, sines, fStats, mStats, done, freqs, mags;
+		var pad = if(numFrames.isNumber and: { numFrames < win }) { 1 } { 0 };
 		loud = FluidBufLoudness.kr(rec, start, numFrames, 0, 1, bufs[\loudBuf], select: [\loudness],
-			kWeighting: 1, truePeak: 0, windowSize: win, hopSize: hop, padding: 0, trig: trig, blocking: 1);
+			kWeighting: 1, truePeak: 0, windowSize: win, hopSize: hop, padding: pad, trig: trig, blocking: 1);
 		// (FluidBufSineFeature.kr in FluCoMa 1.0.x forgets the rate, so the proxy UGen is built directly)
 		sines = FluidProxyUgen.kr(\FluidBufSineFeatureTrigger, -1, rec, start, numFrames, 0, 1, bufs[\freqBuf], bufs[\magBuf],
-			0, 32, 32, -96, 1, 0, 0, win, hop, win, win, trig, 1);
+			pad, 32, 32, -96, 1, 0, 0, win, hop, win, win, trig, 1);
 		weights = FluidBufScale.kr(bufs[\loudBuf], destination: bufs[\weightBuf],
 			inputLow: -100, inputHigh: 0, clipping: 3, trig: Done.kr(loud), blocking: 1);
 		fStats = FluidBufStats.kr(bufs[\freqBuf], stats: bufs[\freqStats], select: [\mean],

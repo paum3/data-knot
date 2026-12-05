@@ -120,6 +120,7 @@ DKCorpus {
 
 	// load every sample into a 2 channel Buffer (call from a Routine)
 	loadBuffers {
+		this.class.addPlayDef;
 		buffers !? { buffers.do(_.free) };
 		buffers = files.collect { |file, i|
 			var sf = SoundFile.openRead(file);
@@ -177,6 +178,7 @@ DKCorpus {
 	}
 
 	*addPlayDef {
+		if(SynthDescLib.global.at(\dk_corpus_play).notNil) { ^this };
 		SynthDef(\dk_corpus_play, { |out = 0, buf, amp = 1, rate = 1|
 			var sig = PlayBuf.ar(2, buf, rate * BufRateScale.kr(buf), doneAction: 2);
 			Out.ar(out, sig * amp);
