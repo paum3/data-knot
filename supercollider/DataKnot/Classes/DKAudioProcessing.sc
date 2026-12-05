@@ -219,98 +219,136 @@ DKTransientReplace {
 }
 
 
-// dk.convolver~ : partitioned convolution with an impulse response (PartConv)
+// dk.convolver~ : zero latency convolution with an impulse response (DKConvolve, DataKnotUGens)
+// The IR can be changed at any time with read: the new IR applies to the input that comes after it.
 DKConvolver {
-	var <server, <irBuffer, <spectrum, <fftSize;
+	var <server, <irBuffer, <irBus, <maxSize, ownBuffer = false;
 
-	*new { |server, ir, fftSize = 256, action| ^super.new.init(server, ir, fftSize, action) }
+	*new { |server, ir, maxSize = 4, action| ^super.new.init(server, ir, maxSize, action) }
 
-	init { |argServer, ir, argFFT, action|
+	init { |argServer, ir, argMax, action|
 		server = argServer ? Server.default;
-		fftSize = argFFT;
+		irBus = Bus.control(server, 1).set(-1);
 		forkIfNeeded {
+			maxSize = (argMax * server.sampleRate).asInteger;
 			this.prLoad(ir);
 			action.value(this);
 		}
 	}
 
 	prLoad { |ir|
-		var size, cond = CondVar(), done = false;
-		var buf = if(ir.isString) { Buffer.readChannel(server, ir.standardizePath, channels: [0]) } { ir };
+		var old = if(ownBuffer) { irBuffer };
+		ownBuffer = ir.isString;
+		irBuffer = if(ir.isString) { Buffer.readChannel(server, ir.standardizePath, channels: [0]) } { ir };
 		server.sync;
-		size = PartConv.calcBufSize(fftSize, buf);
-		spectrum !? { spectrum.free };
-		spectrum = Buffer.alloc(server, size, 1);
-		server.sync;
-		spectrum.preparePartConv(buf, fftSize);
-		server.sync;
-		irBuffer = buf;
+		irBus.set(irBuffer.bufnum);
+		// the previous IR keeps ringing for a while
+		old !? { SystemClock.sched(maxSize / server.sampleRate + 1, { old.free; nil }) };
 	}
 
 	// change the impulse response (path or Buffer)
 	read { |ir, action| forkIfNeeded { this.prLoad(ir); action.value(this) } }
 
-	ar { |in, gain = 1| ^PartConv.ar(in, fftSize, spectrum) * gain }
+	// use in a SynthDef: the convolved input
+	ar { |in, gain = 1, normalize = 0| ^DKConvolve.ar(in, In.kr(irBus), gain, maxSize, 256, 0, normalize) }
 
-	free { [spectrum].do { |b| b !? { b.free } } }
+	free { irBus.free; if(ownBuffer) { irBuffer !? { irBuffer.free } } }
 }
 
 
-// dk.corpusconvolver~ : every onset is analyzed, matched in a corpus and the matched sample becomes the
-// impulse response the input is convolved with. impulse (%) mixes a noise burst excitation into the input.
+// dk.corpusconvolver~ : every onset is analyzed and matched in a corpus, and the matched sample becomes the
+// impulse response the input is convolved with. All in one synth on the server: the IR changes in the
+// control block in which the analysis window is complete.
+// impulse (%): amount of an excitation (noise burst, `noise` %) sent into the convolution at every match,
+// so that the matched sample is heard from its start.
+// alignInput: delay the input by the analysis window, so the attack is convolved with the matched IR too
 DKCorpusConvolver {
-	var <server, <corpus, <analyzer, <spectra, <fftSize, <>out, <>gain = 1.5, <>impulse = 0, <>noise = 50;
-	var <synth, current, <>action, <in;
+	var <server, <corpus, <in, <>out, <synth, <isRunning = false, <maxSize, <params;
+	var <recBuffer, <buffers, <resultBuffer, <trigBus, oscFunc, uid, <>action;
 
-	*new { |server, corpus, in, out = 0, fftSize = 256, action|
-		^super.new.init(server, corpus, in, out, fftSize, action)
+	*new { |server, corpus, in, out = 0, action, impulse = 0, alignInput = false, maxSize = 4|
+		^super.new.init(server, corpus, in, out, action, impulse, alignInput, maxSize)
 	}
 
-	init { |argServer, argCorpus, argIn, argOut, argFFT, argAction|
-		server = argServer ? Server.default; corpus = argCorpus; in = argIn; out = argOut; fftSize = argFFT; action = argAction;
+	init { |argServer, argCorpus, argIn, argOut, argAction, impulse, align, argMax|
+		server = argServer ? Server.default; corpus = argCorpus; in = argIn; out = argOut; action = argAction;
+		uid = UniqueID.next;
+		params = (gain: 1.5, impulse: impulse, noise: 50, dry: 1, align: align.binaryValue,
+			sensitivity: 50, floor: -70, lockout: 30, inputMode: 0, active: 1);
+		maxSize = argMax;
+		this.start;
+	}
+
+	makeDef {
+		var mult = DataKnot.srMultiplier(server.sampleRate), nF = 256 * mult;
+		var fft = DKDescriptors.fftSettings(256, mult);
+		var tree = corpus.tree, lookup = corpus.lookupSet, n = corpus.selection.size, ms = (maxSize * server.sampleRate).asInteger;
+		^SynthDef("dk_corpusconv_%".format(uid).asSymbol, { |in = 0, in2 = 0, out = 0, trigOut, rec, queryBuf, resultBuf,
+			sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1,
+			gain = 1.5, impulse = 0, noise = 50, dry = 1, align = 0, replyID = 0|
+			var sel = NamedControl.kr(\sel, (0..n - 1)), median = NamedControl.kr(\median, 0 ! n);
+			var range = NamedControl.kr(\range, 1 ! n), weights = NamedControl.kr(\weights, 1 ! n);
+			var sig = InFeedback.ar(in), bufs = Dictionary.new;
+			var recSig, trig, gate, vals, done, query, writes, numFound, play, bufnum, id, ir, exc, x;
+			DKDescriptors.bufferKeys.do { |key| bufs[key] = NamedControl.kr(key, 0) };
+			#recSig, trig, gate = DKAnalyzer.buildFront(sig, InFeedback.ar(in2), inputMode, sensitivity, floor, lockout, active);
+			if(DKDescriptors.useFrameAnalysis) {
+				#vals, done = DKDescriptors.buildFrame(recSig, trig, nF, 256, mult);
+			} {
+				var startK, goK;
+				#startK, goK = DKAnalyzer.buildRecorder(recSig, trig, rec, nF);
+				#vals, done = DKDescriptors.buildChain(rec, startK, nF, goK, bufs, fft);
+			};
+			query = n.collect { |i| (Select.kr(sel[i], vals) - median[i]) / range[i] * weights[i] };
+			writes = query.collect { |v, i| BufWr.kr(v, queryBuf, i, 0) };
+			numFound = tree.kr(done + writes.collect { |w| w.abs.min(0) }.sum, queryBuf, resultBuf, 1, nil, lookup);
+			play = done * (numFound > 0);
+			id = Latch.kr(BufRd.kr(1, resultBuf, 0 + numFound.min(0), 0, 0), play);
+			bufnum = Latch.kr(BufRd.kr(1, resultBuf, 1 + numFound.min(0), 0, 0), play);
+			ir = Select.kr(PulseCount.kr(play) > 0, [-1, bufnum]);
+			// excitation at every match
+			exc = (WhiteNoise.ar * (noise * 0.01) + (1 - (noise * 0.01))) * Decay.ar(T2A.ar(play), 0.002);
+			x = Select.ar(align > 0, [sig, DelayN.ar(sig, 0.1, nF * SampleDur.ir)]) * dry + (exc * impulse * 0.01);
+			Out.ar(out, (DKConvolve.ar(x, ir, gain * 0.15, ms, 256, 0, 1)) ! 2);
+			Out.ar(trigOut, [trig, gate, T2A.ar(play)]);
+			SendReply.kr(play, '/dk/corpusconv', [id] ++ vals, replyID);
+		})
+	}
+
+	start {
+		if(isRunning) { ^this };
+		isRunning = true;
 		forkIfNeeded {
+			var def;
 			while { corpus.isReady.not } { 0.05.wait };
 			in = in ?? { server.options.numOutputBusChannels };
-			spectra = Dictionary.new;
-			corpus.ids.do { |id|
-				var b = corpus.bufferFor(id);
-				b !? {
-					var s = Buffer.alloc(server, PartConv.calcBufSize(fftSize, b), 1);
-					server.sync;
-					s.preparePartConv(b, fftSize);
-					spectra[id.asInteger] = s;
-				};
-			};
+			resultBuffer = Buffer.alloc(server, 5, 1);
+			trigBus = Bus.audio(server, 3);
+			if(DKDescriptors.useFrameAnalysis.not) {
+				recBuffer = Buffer.alloc(server, (server.sampleRate * 5).asInteger * 2, 1);
+				buffers = DKDescriptors.allocBuffers(server);
+			} { buffers = Dictionary.new };
+			def = this.makeDef;
+			def.add;
 			server.sync;
-			SynthDef(\dk_corpusconv, { |in = 0, out = 0, spec, gain = 1.5, impulse = 0, noise = 50, gate = 1|
-				var sig = InFeedback.ar(in);
-				var t = DKOnset.ar(sig)[0];
-				var exc = (WhiteNoise.ar * (noise * 0.01) + (1 - (noise * 0.01))) * Decay.ar(t, 0.002);
-				var x = (sig * (1 - (impulse * 0.01))) + (exc * impulse * 0.01);
-				var env = EnvGen.kr(Env.asr(0.005, 1, 0.05), gate, doneAction: 2);
-				Out.ar(out, (PartConv.ar(x, fftSize, spec) * gain * env) ! 2);
-			}).add;
-			server.sync;
-			analyzer = DKDescriptors(server, in, { |v| corpus.match(v, { |ids| this.setIR(ids[0]); action.value(ids[0], v) }) });
+			oscFunc = OSCFunc({ |m| if(m[2] == uid) { action.value(m[3].asInteger, m[4..], this) } }, '/dk/corpusconv', server.addr);
+			synth = Synth(def.name, [in: in.asBus.index, in2: in.asBus.index + 1, out: out, trigOut: trigBus, rec: recBuffer ? 0,
+				queryBuf: corpus.queryBuffer, resultBuf: resultBuffer, replyID: uid] ++ params.asKeyValuePairs
+				++ buffers.asKeyValuePairs.collect(_.asUGenInput), server.defaultGroup, \addToTail);
+			synth.setn(\sel, corpus.selection, \median, corpus.median, \range, corpus.range, \weights, corpus.weights);
 		}
 	}
 
-	// convolve with entry `id`, crossfading from the previous one
-	setIR { |id|
-		var s = spectra[id.asInteger] ?? { ^this };
-		server.bind {
-			synth !? { synth.release };
-			synth = Synth(\dk_corpusconv, [in: in.asBus.index, out: out, spec: s, gain: gain, impulse: impulse, noise: noise],
-				server.defaultGroup, \addToTail);
-		};
-	}
-
-	set { |...args| analyzer.set(*args) }
+	// gain, impulse, noise, dry, align, sensitivity, floor, lockout, inputMode, active
+	set { |...args| args.pairsDo { |k, v| params[k] = v }; synth !? { synth.set(*args) } }
 
 	free {
-		analyzer !? { analyzer.free };
-		synth !? { synth.release };
-		spectra !? { spectra.do(_.free) };
+		isRunning = false;
+		oscFunc !? { oscFunc.free };
+		synth !? { synth.free };
+		[recBuffer, resultBuffer, trigBus].do { |x| x !? { x.free } };
+		buffers !? { buffers.do(_.free) };
+		synth = nil;
 	}
 }
 

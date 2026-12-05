@@ -937,6 +937,8 @@ struct DKResonBank : public DKUnit {
     }
 };
 
+#include "DKConvolve.hpp"
+
 PluginLoad(DataKnotUGens) {
     ft = inTable;
     registerUnit<DKRampSmooth>(ft, "DKRampSmooth");
@@ -958,4 +960,5 @@ PluginLoad(DataKnotUGens) {
     registerUnit<DKWaveguideSnare>(ft, "DKWaveguideSnareCore");
     registerUnit<DKWaveguideMesh>(ft, "DKWaveguideMeshCore");
     registerUnit<DKResonBank>(ft, "DKResonBank", true);
+    registerUnit<DKConvolve>(ft, "DKConvolve", true);
 }

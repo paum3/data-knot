@@ -140,3 +140,15 @@ DKFrameAnalysis : MultiOutUGen {
 	}
 	*available { ^(DataKnot.quarkPath +/+ "Plugins/DataKnotAnalysis.*").pathMatch.notEmpty }
 }
+
+
+// zero latency convolution, the impulse response (a Buffer, bufnum can change at any time) is applied to
+// the input that arrives after the change while the previous IR keeps ringing (dk.convolver~)
+// maxSize: longest IR in samples (fixed), partition: size of the time domain head / FFT partitions
+DKConvolve : UGen {
+	// normalize: scale every IR to unit energy
+	*ar { |in, bufnum, gain = 1, maxSize = 48000, partition = 256, channel = 0, normalize = 0|
+		^this.multiNew('audio', in, bufnum, gain, maxSize, partition, channel, normalize)
+	}
+	checkInputs { ^this.checkSameRateAsFirstInput }
+}
