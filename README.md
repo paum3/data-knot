@@ -6,9 +6,10 @@ Data Knot includes low latency onset detection, onset-based and real-time descri
 Data Knot is built around the [FluCoMa Toolkit](http://flucoma.org) and requires v1.0.9 or higher to be installed for this package to work.  
 
 ## SuperCollider
-A SuperCollider port of the core of Data Knot is in the [`supercollider`](supercollider/README.md) folder. It covers
-onset detection, descriptors, corpora, the corpus sampler, classification and regression. It is built on FluCoMa for
-SuperCollider and reads and writes the same corpus, classifier and regressor `.json` files as the Max version.
+A SuperCollider port of Data Knot is in the [`supercollider`](supercollider/README.md) folder: onset detection,
+descriptors, corpora, the corpus sampler, classification and regression, plus the synthesis, CV processing and UI
+abstractions. It is built on FluCoMa for SuperCollider and reads and writes the same corpus, classifier and
+regressor `.json` files as the Max version.
 
 ## Discord Server
 You can join the Data Knot Discord server to keep up on future updates/news as well as make suggestions, share corpora and musical examples etc...  

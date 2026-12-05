@@ -1,0 +1,24 @@
+class:: DKColorMap
+summary:: Color maps of the Data Knot UI
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Color maps used by DKPlotter and DKEraeTouch.
+
+classmethods::
+
+method:: at
+argument:: value
+0-1
+argument:: map
+\\linear, \\rainbow, \\cyclic, \\greyscale, \\colorblind, \\hsl
+returns:: a Color
+
+method:: label
+A color for a class index.
+argument:: index
+
+argument:: numLabels
+
+returns:: a Color

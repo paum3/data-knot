@@ -1,0 +1,30 @@
+class:: DKUltrasound
+summary:: Switched capacitor filter inspired by the Plumbutter ultrasound
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.ultrasound~::. A filter made of two slides switched by a clock, with saturation and feedback.
+
+classmethods::
+
+method:: ar
+argument:: in
+Audio input.
+argument:: frequency
+-1..1.
+argument:: q
+Clock (-1..1).
+argument:: capacitor
+Feedback (-1..1).
+argument:: noise
+Added noise (-1..1).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: audio
+
+examples::
+code::
+s.boot;
+{ DKUltrasound.ar(Saw.ar(80) * 0.4, MouseX.kr(-1, 1), MouseY.kr(-1, 1), 0.5) ! 2 }.play;
+::

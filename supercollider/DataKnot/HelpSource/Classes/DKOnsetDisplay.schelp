@@ -1,0 +1,49 @@
+class:: DKOnsetDisplay
+summary:: Visual onset detection tuning
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.onsetdisplay~::. Shows the differential envelope used by DKOnset with the on/off thresholds, with controls for sensitivity, floor, lockout and input mode. It runs its own detector (action and trigBus), and can forward its settings to other objects (-addTarget).
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+Input bus.
+argument:: action
+Called on every onset.
+argument:: parent
+
+argument:: bounds
+
+
+instancemethods::
+
+method:: set
+argument:: key
+
+argument:: value
+
+
+method:: addTarget
+Forward the settings to e.g. a DKDescriptors or DKCorpusSampler.
+argument:: obj
+
+
+method:: trigBus
+Audio bus with [trigger, gate].
+
+method:: front
+
+method:: free
+
+examples::
+code::
+s.boot;
+o = DKOnsetDisplay(s).front;
+d = DKDescriptors(s, action: { |v| v.postln });
+o.addTarget(d);
+::

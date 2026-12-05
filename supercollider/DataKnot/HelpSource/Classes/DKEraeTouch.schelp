@@ -1,0 +1,36 @@
+class:: DKEraeTouch
+summary:: Embodme Erae Touch API
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.eraetouch::. Receives finger positions (x, y, pressure) from the Erae Touch API (set a full size "API zone" as zone 0 in EraeLab) and draws on its LEDs. Not tested with the hardware yet.
+
+classmethods::
+
+method:: new
+argument:: xyzAction
+(x, y, z)
+argument:: deviceName
+MIDI device name.
+
+instancemethods::
+
+method:: paint
+Show points ([x, y, value] 0-1) on the LEDs.
+argument:: points
+
+
+method:: pixel
+argument:: x
+
+argument:: y
+
+argument:: color
+
+
+method:: clear
+
+method:: colorMap
+
+method:: free

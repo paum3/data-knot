@@ -1,2 +1,4 @@
 research
 *.DS_Store
+supercollider/DataKnotUGens/build/
+supercollider/DataKnot/Plugins/

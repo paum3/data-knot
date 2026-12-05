@@ -1,0 +1,41 @@
+class:: DKResonatorModel
+summary:: Models for DKResonators
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKResonators
+
+description::
+The resonator models of dk.resonators~ (bass, bells, tabla, gongs...) or "Resonator Model Analysis" .json files (from dk.resonatorscreate~ in Max or DKResonatorsCreate), loaded into a Buffer of (frequency, gain, q) triplets.
+
+classmethods::
+
+method:: names
+The included model names.
+
+method:: load
+Load an included model.
+argument:: server
+
+argument:: name
+Model name.
+argument:: action
+
+returns:: a Buffer
+
+method:: read
+Read a .json model.
+argument:: server
+
+argument:: path
+
+argument:: action
+
+returns:: a Buffer
+
+method:: fromTriplets
+argument:: server
+
+argument:: triplets
+Flat list of (frequency, gain, decay rate).
+argument:: action
+
+returns:: a Buffer

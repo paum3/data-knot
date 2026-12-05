@@ -1,0 +1,47 @@
+class:: DKClassifierDisplay
+summary:: Shows the matched classes
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.classifierdisplay::. A grid of class names lighting up when matched.
+
+classmethods::
+
+method:: new
+argument:: parent
+
+argument:: bounds
+
+argument:: classes
+Class names.
+
+instancemethods::
+
+method:: match
+Light up a class.
+argument:: label
+
+
+method:: classes
+
+method:: sensoryPercussion
+Use the Sensory Percussion labels.
+
+method:: attach
+Use the classes of a DKClassifier.
+argument:: classifier
+
+
+method:: fadeTime
+
+method:: front
+
+examples::
+code::
+s.boot;
+k = DKClassifier.read(s, DataKnot.miscPath +/+ "snaretrainingcomplete.json");
+v = DKClassifierDisplay().front;
+v.attach(k);
+k.listen(DKMFCC(s), { |label| v.match(label) });
+::

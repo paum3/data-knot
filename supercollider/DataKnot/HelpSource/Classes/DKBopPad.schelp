@@ -1,0 +1,23 @@
+class:: DKBopPad
+summary:: Keith McMillen BopPad parser
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.boppad::. Parses the MIDI of a BopPad loaded with Data Knot's preset (misc/boppad_preset.json): note/velocity per quadrant ring, XY position and pressure.
+
+classmethods::
+
+method:: new
+argument:: noteAction
+(note, velocity, quadrant)
+argument:: xyAction
+(x, y, quadrant)
+argument:: pressureAction
+(pressures, quadrant)
+argument:: spread
+Random spread per quadrant (0-100).
+
+instancemethods::
+
+method:: free

@@ -1,0 +1,30 @@
+class:: DKCVGate
+summary:: Switch a CV between two outputs
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.cvgate~::. Sends the CV to the main or the secondary output, switching on every onset (gateMode 0) or change of direction (gateMode 1).
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: gateMode
+0 = threshold, 1 = direction.
+argument:: sensitivity
+
+argument:: lockout
+
+argument:: slew
+
+argument:: attack
+
+argument:: release
+
+argument:: scale
+
+argument:: offset
+
+returns:: [main, secondary]

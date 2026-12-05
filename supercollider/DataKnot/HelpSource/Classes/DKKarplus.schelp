@@ -1,0 +1,48 @@
+class:: DKKarplus
+summary:: Extended Karplus-Strong string
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.karplus~::. A Karplus-Strong string with a nonlinear allpass in the feedback loop, impulse shaping and live input excitation.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: note
+MIDI note.
+argument:: in
+Audio input (for the "realtime" and "combined" modes, and the enveloped input on each hit).
+argument:: pickup
+Pickup / impulse length (0-100).
+argument:: position
+Impulse shape (0-100).
+argument:: noise
+Noise in the impulse (0-100).
+argument:: input
+Amount of enveloped live input on each hit (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: damping
+0-100.
+argument:: a1
+Nonlinearity (-100..100).
+argument:: a2
+Nonlinearity (-100..100).
+argument:: gain
+0-100.
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [audio, impulse out]
+
+examples::
+code::
+s.boot;
+{ DKKarplus.ar(Dust.ar(4), TIRand.kr(40, 70, Dust.kr(4)))[0] ! 2 }.play;
+::

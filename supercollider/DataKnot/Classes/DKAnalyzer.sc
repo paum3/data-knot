@@ -320,3 +320,41 @@ DKMelBands : DKAnalyzer {
 		^[BufRd.kr(40, bufs[\melStats], 0, 0, 1), this.once(Done.kr(stats), trig)]
 	}
 }
+
+
+// 32 sinusoidal peaks (frequency/gain pairs, sorted by frequency), loudness weighted mean (dk.sines~)
+// default analysis window 1024 samples (relative to 44.1k). Feed the result to DKSinusoidPlayer
+DKSines : DKAnalyzer {
+
+	*new { |server, in, action, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, in2, numFrames = 1024, target, addAction = \addToTail, autoStart = true|
+		^super.new(server, in, action, sensitivity, floor, lockout, inputMode, in2, numFrames, target, addAction, autoStart)
+	}
+
+	type { ^\sines }
+	numValues { ^64 }
+
+	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \freqBuf, nil, \magBuf, nil, \freqStats, [1, 32], \magStats, [1, 32]] }
+
+	// dk.sineframe uses 1024 256 1024 (relative to 44.1k)
+	*fftSettings { |numFrames, mult = 1| ^(spectral: [1024, 256, 1024] * mult, pitch: [1024, 256, 1024] * mult) }
+
+	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true|
+		var win = fft[\spectral][0], hop = fft[\spectral][1];
+		var loud, weights, sines, fStats, mStats, done, freqs, mags;
+		loud = FluidBufLoudness.kr(rec, start, numFrames, 0, 1, bufs[\loudBuf], select: [\loudness],
+			kWeighting: 1, truePeak: 0, windowSize: win, hopSize: hop, padding: 0, trig: trig, blocking: 1);
+		// (FluidBufSineFeature.kr in FluCoMa 1.0.x forgets the rate, so the proxy UGen is built directly)
+		sines = FluidProxyUgen.kr(\FluidBufSineFeatureTrigger, -1, rec, start, numFrames, 0, 1, bufs[\freqBuf], bufs[\magBuf],
+			0, 32, 32, -96, 1, 0, 0, win, hop, win, win, trig, 1);
+		weights = FluidBufScale.kr(bufs[\loudBuf], destination: bufs[\weightBuf],
+			inputLow: -100, inputHigh: 0, clipping: 3, trig: Done.kr(loud), blocking: 1);
+		fStats = FluidBufStats.kr(bufs[\freqBuf], stats: bufs[\freqStats], select: [\mean],
+			weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(sines), blocking: 1);
+		mStats = FluidBufStats.kr(bufs[\magBuf], stats: bufs[\magStats], select: [\mean],
+			weights: bufs[\weightBuf], trig: Done.kr(weights) * Done.kr(sines), blocking: 1);
+		done = this.once(Done.kr(fStats) * Done.kr(mStats), trig);
+		freqs = BufRd.kr(32, bufs[\freqStats], 0, 0, 1);
+		mags = BufRd.kr(32, bufs[\magStats], 0, 0, 1);
+		^[[freqs, mags].flop.flatten, done]
+	}
+}

@@ -1,0 +1,12 @@
+class:: DKSines
+summary:: Onset based sinusoidal analysis
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKDescriptors, Classes/DKSinusoidPlayer
+
+description::
+Port of Data Knot's code::dk.sines~::. Like DKDescriptors (see there for all the methods), but returns 32 sinusoidal peaks as 64 values: frequency, gain, frequency, gain... (1024 sample window).
+
+classmethods::
+
+method:: new
+See DKDescriptors.

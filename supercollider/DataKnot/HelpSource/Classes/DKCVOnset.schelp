@@ -1,0 +1,38 @@
+class:: DKCVOnset
+summary:: Onset detection on control voltages
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKCVGate, Classes/DKCVControllers
+
+description::
+Port of Data Knot's code::dk.cvonset~::. Detects "onsets" (fast movements) in a CV by comparing a fast and a slow envelope follower, and changes of direction.
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: sensitivity
+0-100.
+argument:: slew
+Input smoothing (ms).
+argument:: lockout
+ms
+argument:: attack
+Shaping of the outputs, see DKTriggerShape.
+argument:: hold
+
+argument:: release
+
+argument:: curve
+
+argument:: scale
+
+argument:: offset
+
+returns:: [trigger, trigger (shaped), gate (shaped), direction change (shaped), direction (0/1)]
+
+examples::
+code::
+s.boot;
+{ var cv = LFNoise1.ar(2).range(0, 1); var o = DKCVOnset.ar(cv); SinOsc.ar(800) * Decay2.ar(o[0], 0.001, 0.1) * 0.2 ! 2 }.play;
+::

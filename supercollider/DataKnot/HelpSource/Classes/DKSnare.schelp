@@ -1,0 +1,37 @@
+class:: DKSnare
+summary:: Snare voice inspired by the Plumbutter
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.snare~::. Tuned noise with a decay envelope, plus the random impulses and bouncing ramp of the Plumbutter snare as CV outputs.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: decay
+-1..1.
+argument:: gain
+0-100.
+argument:: scale
+Scale of the CV outputs (%).
+argument:: offset
+Offset of the CV outputs (%).
+argument:: attack
+Attack of the CV outputs (ms).
+argument:: release
+Release of the CV outputs (ms).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [audio, random impulses, gate, bouncing ramp (0-1), noise]
+
+method:: noise
+The tuned noise source.
+
+examples::
+code::
+s.boot;
+{ DKSnare.ar(Impulse.ar(4), MouseX.kr(-1, 1))[0] ! 2 }.play;
+::

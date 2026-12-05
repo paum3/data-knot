@@ -1,0 +1,66 @@
+class:: DKSinusoidPlayer
+summary:: Oscillator bank for sinusoidal analysis
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKSines
+
+description::
+Port of Data Knot's code::dk.sinusoidplayer~::. Plays frequency / gain pairs (e.g. from DKSines) as enveloped sines with randomized durations, slopes and shapes, saturation (brightness) and stereo width.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: out
+Output bus.
+argument:: target
+
+argument:: duration
+Envelope duration (ms).
+argument:: voices
+How many pairs are played.
+argument:: slope
+Attack / decay balance (0-100).
+argument:: shape
+Envelope curve (0-100).
+argument:: transpose
+Semitones.
+argument:: brightness
+0-100.
+argument:: width
+0-100.
+argument:: gain
+0-100.
+
+instancemethods::
+
+method:: play
+Play a list of frequency/gain pairs.
+argument:: pairs
+[f1, g1, f2, g2...]
+
+method:: stop
+
+method:: duration
+
+method:: voices
+
+method:: slope
+
+method:: shape
+
+method:: transpose
+
+method:: brightness
+
+method:: width
+
+method:: gain
+
+examples::
+code::
+s.boot;
+p = DKSinusoidPlayer(s, transpose: 12);
+d = DKSines(s, action: { |pairs| p.play(pairs) });   // sing into the microphone
+d.free;
+::

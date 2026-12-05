@@ -1,0 +1,42 @@
+class:: DKDescriptorDisplay
+summary:: Bars showing incoming descriptors
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.descriptordisplay::. Displays any analysis (descriptors, MFCCs, mel bands...) with the ranges Data Knot uses.
+
+classmethods::
+
+method:: new
+argument:: parent
+
+argument:: bounds
+
+argument:: type
+\\descriptors, \\mfcc, \\melbands, \\spectralshape...
+argument:: size
+\\small, \\medium, \\large, \\xl
+
+instancemethods::
+
+method:: update
+Show values.
+argument:: vals
+
+
+method:: attach
+Show everything an analyzer produces.
+argument:: analyzer
+
+
+method:: type
+
+method:: front
+
+examples::
+code::
+s.boot;
+v = DKDescriptorDisplay(size: \large).front;
+v.attach(DKDescriptors(s));
+::

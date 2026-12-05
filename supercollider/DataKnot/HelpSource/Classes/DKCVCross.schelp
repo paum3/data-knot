@@ -1,0 +1,26 @@
+class:: DKCVCross
+summary:: Crossover for control voltages
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.cvcross~::. Separates the slow (low frequency) and fast (high frequency) movements of a CV.
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: frequency
+Crossover frequency (Hz).
+argument:: slew
+
+argument:: attack
+
+argument:: release
+
+argument:: scale
+
+argument:: offset
+
+returns:: [low, high]

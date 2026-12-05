@@ -1,0 +1,32 @@
+name: Data Knot SuperCollider UGens
+
+on:
+  push:
+    paths: [ 'supercollider/DataKnotUGens/**', '.github/workflows/supercollider-ugens.yml' ]
+  pull_request:
+    paths: [ 'supercollider/DataKnotUGens/**' ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get SuperCollider headers
+        run: git clone --depth 1 --branch Version-3.13.0 https://github.com/supercollider/supercollider.git sc-src
+      - name: Configure
+        working-directory: supercollider/DataKnotUGens
+        run: cmake -S . -B build -DSC_PATH=${{ github.workspace }}/sc-src -DCMAKE_BUILD_TYPE=Release ${{ matrix.os == 'macos-latest' && '-DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"' || '' }}
+      - name: Build
+        working-directory: supercollider/DataKnotUGens
+        run: cmake --build build --config Release
+      - name: Install into the quark
+        working-directory: supercollider/DataKnotUGens
+        run: cmake --install build --config Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DataKnotUGens-${{ matrix.os }}
+          path: supercollider/DataKnot/Plugins/

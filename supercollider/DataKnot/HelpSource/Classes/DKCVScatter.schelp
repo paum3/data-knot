@@ -1,0 +1,36 @@
+class:: DKCVScatter
+summary:: Scatter a CV across several outputs
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.cvscatter~::. Sends the CV to a different channel of a multichannel output on every onset / direction change (or manual trigger), moving forward, backward or randomly through the channels.
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: trig
+Manual trigger.
+argument:: numChans
+
+argument:: scatterMode
+0 = threshold, 1 = direction.
+argument:: direction
+0 = forward, 1 = reverse, 2 = random.
+argument:: sensitivity
+
+argument:: lockout
+
+argument:: slew
+
+argument:: attack
+
+argument:: release
+
+argument:: scale
+
+argument:: offset
+
+returns:: [channels (Array), channel index, trigger, gate]

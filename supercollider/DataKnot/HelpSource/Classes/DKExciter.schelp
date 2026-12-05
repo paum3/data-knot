@@ -1,0 +1,44 @@
+class:: DKExciter
+summary:: Impulse / live input exciter for the physical models
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKWaveguideMesh
+
+description::
+Port of Data Knot's code::dk.impulsegeneratorcomplex~::. Filtered noise burst shaped by decay, brightness and sharpness, positioned with a comb filter, mixed with the enveloped live input. Used by DKGongue, DKAVDog, DKWaveguideSnare and DKWaveguideMesh, and useful to excite your own models.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: in
+Audio input.
+argument:: resonance
+Exciter resonance (0-100).
+argument:: decay
+Exciter decay (ms).
+argument:: brightness
+Exciter brightness (0-100).
+argument:: sharpness
+Exciter sharpness (0-100).
+argument:: position
+Exciter position (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: input
+Amount of enveloped live input (0-100).
+argument:: impulseOut
+Amount of impulse sent to the output (0-100).
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [to model, impulse out, raw impulse]
+
+examples::
+code::
+s.boot;
+{ var e = DKExciter.ar(Impulse.ar(3), decay: 200, brightness: 60); Ringz.ar(e[0], [300, 450], 0.5) * 0.3 }.play;
+::

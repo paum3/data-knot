@@ -1,0 +1,79 @@
+class:: DKSynthUtil
+summary:: Helpers of the Data Knot synths
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Utilities used by the synthesis classes, also useful on their own.
+
+classmethods::
+
+method:: randomize
+Random parameter values for a synth, like dk.randomsynthpreset.
+argument:: synthName
+e.g. \\fourses, \\rungler, \\karplus...
+argument:: exclude
+Parameters to leave out.
+returns:: an Event
+
+method:: definitions
+Parameter names and ranges of every synth.
+
+method:: scale
+Max [scale] with exponent.
+argument:: x
+
+argument:: inLo
+
+argument:: inHi
+
+argument:: outLo
+
+argument:: outHi
+
+argument:: expo
+
+
+method:: scaleOffset
+Attack/release smoothing, scale and offset (the CV outputs).
+argument:: x
+
+argument:: scale
+
+argument:: offset
+
+argument:: attack
+
+argument:: release
+
+
+method:: tarrabia
+Waveshaper.
+argument:: x
+
+argument:: amount
+
+
+method:: overdrive
+MSP overdrive~.
+argument:: x
+
+argument:: drive
+
+
+method:: widthPan
+Equal power stereo width.
+argument:: left
+
+argument:: right
+
+argument:: width
+0-1
+
+examples::
+code::
+DKSynthUtil.randomize(\fourses);
+x = { |slopeA = 0, slopeB = 0, slopeC = 0, slopeD = 0, rateA = 0, rateB = 0, rateC = 0, rateD = 0|
+	Splay.ar(DKFourses.ar(slopeA, slopeB, slopeC, slopeD, rateA, rateB, rateC, rateD)[0..3]) * 0.2 }.play;
+x.set(*DKSynthUtil.randomize(\fourses).asKeyValuePairs);
+::

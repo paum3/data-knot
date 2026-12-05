@@ -1,0 +1,38 @@
+class:: DKLPG
+summary:: Vactrol low pass gate
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.lpg~::. A low pass gate based on a vactrol model (Julian Parker and Stefano D'Angelo, DAFx 2013): a trigger "pings" the vactrol, which closes the filter and the amplitude together.
+
+classmethods::
+
+method:: ar
+argument:: in
+Audio input.
+argument:: trig
+Trigger or gate.
+argument:: duration
+Decay time of the vactrol (ms).
+argument:: vcaness
+0-100: how much it acts like a VCA instead of a filter.
+argument:: offset
+Offset of the control voltage (0-100).
+argument:: lowpass
+1 = low pass mode.
+argument:: resonance
+0-100.
+argument:: nonlinear
+1 = nonlinear model.
+argument:: offsetMute
+1 = mute the output when the gate is closed.
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+returns:: [audio, vactrol envelope]
+
+examples::
+code::
+s.boot;
+{ DKLPG.ar(Saw.ar(110) + Saw.ar(111), Impulse.ar(3), 400, 0, 0, 0, 30)[0] * 0.5 ! 2 }.play;
+::

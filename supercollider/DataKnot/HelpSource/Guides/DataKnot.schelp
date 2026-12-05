@@ -40,7 +40,7 @@ All the analysis happens on the server: the input is recorded into a rolling buf
 
 section:: Differences with the Max version
 list::
-## Only the core of Data Knot is ported for now (onsets, descriptors, corpus, classification, regression). The synthesis, CV and data processing abstractions are not.
+## The synthesis, CV and UI abstractions are documented in link::Guides/DataKnotSynths:: (they need the DataKnotUGens plugin). The data processing, concatenative synthesis and audio processing abstractions are not ported yet.
 ## The descriptor list options (code::@select::), input filtering of descriptors, spectral compensation, the MLP-predicted "medium/long" matching and the zero-crossing lookback are not implemented. Matching against code::\medium:: and code::\all:: uses the 256 sample input analysis directly.
 ## Input mode 6 (Sensory Percussion mic correction) is not implemented.
 ## Corpus creation works on folders of one-shot samples (not on slicing a single long file).

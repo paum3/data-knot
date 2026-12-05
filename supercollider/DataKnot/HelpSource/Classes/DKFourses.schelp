@@ -1,0 +1,42 @@
+class:: DKFourses
+summary:: Four triangle oscillators bouncing off each other (Fourses inspired)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.fourses~::. Four stacked triangle oscillators: each one bounces between its neighbours (A between -1 and B, B between A and C, C between B and D, D between C and 1), creating intricate but related chaotic movements. Usable as audio or as modulation.
+
+classmethods::
+
+method:: ar
+argument:: slopeA
+Slope (-1..1): balance between rising and falling speed.
+argument:: slopeB
+
+argument:: slopeC
+
+argument:: slopeD
+
+argument:: rateA
+Rate (-1..1).
+argument:: rateB
+
+argument:: rateC
+
+argument:: rateD
+
+argument:: bounds
+Optional offsets of the bounds: [lowA, highA, lowB, highB, lowC, highC, lowD, highD].
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: 12 channels: positions A-D (-1..1), squares A-D, triggers A-D.
+
+examples::
+code::
+s.boot;
+{ var f = DKFourses.ar(0.2, -0.1, 0.3, 0, -0.4, -0.3, -0.2, -0.1); Splay.ar(f[0..3]) * 0.3 }.play;
+// as modulation
+{ var f = DKFourses.ar(rateA: -0.9, rateB: -0.92, rateC: -0.94, rateD: -0.96); SinOsc.ar(f[0..1].linexp(-1, 1, 100, 1000)) * 0.2 }.play;
+::

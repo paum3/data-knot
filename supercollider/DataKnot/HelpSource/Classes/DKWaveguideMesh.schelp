@@ -1,0 +1,62 @@
+class:: DKWaveguideMesh
+summary:: Physical model of a vibrating membrane
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.waveguidemesh~::. A digital waveguide mesh made of three 6-port scattering junctions with 12 reflecting terminations (optionally low passed and/or nonlinear).
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: in
+Audio input.
+argument:: reflect
+Reflection amount (0-100).
+argument:: reflectMode
+0 = none, 1 = low pass, 2 = nonlinear allpass, 3 = both.
+argument:: damping
+0-100.
+argument:: a1
+Nonlinearity (0-100).
+argument:: a2
+Nonlinearity (0-100).
+argument:: node1
+Delay length (samples).
+argument:: node2
+
+argument:: node3
+
+argument:: gain
+0-100.
+argument:: resonance
+Exciter resonance (0-100).
+argument:: decay
+Exciter decay (ms).
+argument:: brightness
+Exciter brightness (0-100).
+argument:: sharpness
+Exciter sharpness (0-100).
+argument:: position
+Exciter position (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: input
+Amount of enveloped live input (0-100).
+argument:: impulseOut
+Amount of impulse sent to the output (0-100).
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [left, right, impulse out]
+
+examples::
+code::
+s.boot;
+{ DKWaveguideMesh.ar(Impulse.ar(2), node1: MouseX.kr(20, 200), node2: 127, node3: 194)[0..1] }.play;
+::

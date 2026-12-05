@@ -1,0 +1,39 @@
+class:: DKGridScale
+summary:: Scale and offset an XY space
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.gridscale::. Scales an XY input (0-1) with input/output ranges, curve, deadzone, clipping, and circle to square transformations (for gamepads).
+
+classmethods::
+
+method:: new
+argument:: transformation
+\\none, \\circ2square, \\square2circ
+
+instancemethods::
+
+method:: value
+Returns [x, y] or nil (outside the input range with edgecase \\ignore).
+argument:: x
+
+argument:: y
+
+
+method:: inputRange
+[x low, x high, y low, y high]
+
+method:: outputRange
+
+method:: curve
+
+method:: deadzone
+%
+
+method:: edgecase
+\\ignore or \\clip
+
+method:: transformation
+
+method:: clear

@@ -1,0 +1,52 @@
+class:: DKWaveguideSnare
+summary:: Physical model of a snare drum
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.waveguidesnare~::. A network of delays and rotation (scattering) matrices with noise modulated angles for the snare rattle.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: in
+Audio input.
+argument:: tuning
+0-100.
+argument:: rattle
+0-100.
+argument:: damping
+0-100.
+argument:: gain
+0-100.
+argument:: resonance
+Exciter resonance (0-100).
+argument:: decay
+Exciter decay (ms).
+argument:: brightness
+Exciter brightness (0-100).
+argument:: sharpness
+Exciter sharpness (0-100).
+argument:: position
+Exciter position (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: input
+Amount of enveloped live input (0-100).
+argument:: impulseOut
+Amount of impulse sent to the output (0-100).
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [left, right, impulse out]
+
+examples::
+code::
+s.boot;
+{ DKWaveguideSnare.ar(Impulse.ar(3), tuning: 40, rattle: 70)[0..1] }.play;
+::

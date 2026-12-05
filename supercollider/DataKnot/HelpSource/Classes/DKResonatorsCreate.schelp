@@ -1,0 +1,46 @@
+class:: DKResonatorsCreate
+summary:: Make a resonator model from a sound
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKResonators
+
+description::
+Port of Data Knot's code::dk.resonatorscreate~::. Analyzes a sound for sinusoidal peaks (FluCoMa sine feature) and their decay, focused on the start of the sound (time centroid), into a model for DKResonators.
+
+classmethods::
+
+method:: analyze
+argument:: server
+
+argument:: source
+A path or a Buffer.
+argument:: action
+Called with the object when done.
+argument:: numPeaks
+
+argument:: normalize
+Normalize the gains.
+argument:: timeCentroid
+Only analyze up to the time centroid.
+
+instancemethods::
+
+method:: triplets
+The model (frequency, gain, decay rate).
+
+method:: asBuffer
+A Buffer for DKResonators.
+argument:: action
+
+
+method:: write
+Write a "Resonator Model Analysis" .json.
+argument:: path
+
+
+examples::
+code::
+s.boot;
+r = DKResonatorsCreate.analyze(s, Platform.resourceDir +/+ "sounds/a11wlk01.wav", { |r| r.triplets.postln });
+b = r.asBuffer;
+{ DKResonators.ar(Dust.ar(3), b)[0..1] }.play;
+::

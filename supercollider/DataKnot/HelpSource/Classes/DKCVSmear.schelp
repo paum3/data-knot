@@ -1,0 +1,32 @@
+class:: DKCVSmear
+summary:: Smear a CV across several outputs
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.cvsmear~::. The value of the CV decides which output channel it goes to, smoothly (mode 1) or stepped (mode 0).
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: numChans
+
+argument:: polarity
+0 = unipolar, 1 = bipolar.
+argument:: mode
+0 = step, 1 = smooth.
+argument:: curve
+-100..100
+argument:: attack
+
+argument:: release
+
+argument:: slew
+
+argument:: scale
+
+argument:: offset
+
+returns:: Array of numChans channels

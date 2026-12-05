@@ -1,0 +1,73 @@
+title:: Data Knot Synths, CV and UI
+summary:: Synthesis, CV processing and UI of Data Knot for SuperCollider
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot
+
+description::
+Ports of the synthesis, CV processing and UI abstractions of Data Knot. The synths take the same parameters (names, ranges, defaults) as in Max. Their sample level DSP (the gen~ code of the Max version) runs in the strong::DataKnotUGens:: plugin, a C++ translation of the gen~ patches that comes with the quark.
+
+section:: Building the plugin
+The quark contains the plugin source in code::supercollider/DataKnotUGens::. Prebuilt binaries are made by the GitHub workflow of the repository (Actions: "Data Knot SuperCollider UGens"); put them in code::DataKnot/Plugins::. To build it yourself you need CMake, a C++ compiler and the SuperCollider source code (for the headers):
+code::
+cd data-knot/supercollider/DataKnotUGens
+cmake -S . -B build -DSC_PATH=/path/to/supercollider-source -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+cmake --install build --config Release   // copies the plugin into DataKnot/Plugins
+::
+Then reboot the server.
+
+section:: Synthesis
+table::
+## strong::SuperCollider:: || strong::Max:: || strong::What it is::
+## link::Classes/DKFourses:: || dk.fourses~ || four bouncing triangle oscillators (Fourses inspired)
+## link::Classes/DKRungler:: || dk.rungler~ || Rungler (two oscillators + shift register)
+## link::Classes/DKMangrove:: || dk.mangrove~ || Mangrove inspired formant oscillator
+## link::Classes/DKQuantussy:: || dk.quantussy~ || Quantussy inspired five oscillator flower
+## link::Classes/DKJustFriends:: || dk.justfriends~ || Just Friends inspired related slopes
+## link::Classes/DKLPG:: || dk.lpg~ || vactrol low pass gate
+## link::Classes/DKKarplus:: || dk.karplus~ || extended Karplus-Strong string
+## link::Classes/DKShaker:: || dk.shaker~ || maraca / shaker model
+## link::Classes/DKSnare:: || dk.snare~ || Plumbutter inspired snare
+## link::Classes/DKUltrasound:: || dk.ultrasound~ || Plumbutter inspired switched filter
+## link::Classes/DKGongue:: || dk.gongue~ || Gongue inspired resonant drum
+## link::Classes/DKAVDog:: || dk.avdog~ || AV Dog inspired voice
+## link::Classes/DKWaveguideSnare:: || dk.waveguidesnare~ || snare physical model
+## link::Classes/DKWaveguideMesh:: || dk.waveguidemesh~ || membrane physical model
+## link::Classes/DKResonators:: || dk.resonators~ || resonator bank (84 models)
+## link::Classes/DKResonatorsCreate:: || dk.resonatorscreate~ || make resonator models
+## link::Classes/DKSinusoidPlayer:: || dk.sinusoidplayer~ || oscillator bank for sinusoidal analysis
+## link::Classes/DKSines:: || dk.sines~ || onset based sinusoidal analysis
+## link::Classes/DKExciter:: || dk.impulsegeneratorcomplex~ || exciter of the physical models
+::
+link::Classes/DKSynthUtil#*randomize:: gives random presets, like the code::randomize:: message in Max.
+
+section:: CV processing
+table::
+## link::Classes/DKTriggerShape:: || dk.triggershape~
+## link::Classes/DKCVOnset:: || dk.cvonset~
+## link::Classes/DKCVGate:: || dk.cvgate~
+## link::Classes/DKCVScatter:: || dk.cvscatter~
+## link::Classes/DKCVSmear:: || dk.cvsmear~
+## link::Classes/DKCVCross:: || dk.cvcross~
+## link::Classes/DKCVControllers:: || dk.cvcontrollers~
+::
+
+section:: UI and controllers
+table::
+## link::Classes/DKPlotter:: || dk.plotter
+## link::Classes/DKDescriptorDisplay:: || dk.descriptordisplay
+## link::Classes/DKClassifierDisplay:: || dk.classifierdisplay
+## link::Classes/DKOnsetDisplay:: || dk.onsetdisplay~
+## link::Classes/DKCorpusList:: || dk.corpuslist
+## link::Classes/DKGridScale:: || dk.gridscale
+## link::Classes/DKBopPad:: || dk.boppad
+## link::Classes/DKEraeTouch:: || dk.eraetouch
+::
+
+section:: Differences with the Max version
+list::
+## Max's code::poly~:: upsampling is replaced by oversampling inside the UGens (average decimation).
+## Where Max objects have no documented algorithm (code::twist~::, code::curve~::, code::cross~::, code::mc.mixdown~:: panning, code::peaklim~::) close equivalents are used.
+## The "EPTR" buffer of the Rungler oscillators does not exist in the Max package either, so the transitions behave the same way (they are 0).
+## DKEraeTouch and DKBopPad are written from the Max patches but not tested with the hardware.
+::

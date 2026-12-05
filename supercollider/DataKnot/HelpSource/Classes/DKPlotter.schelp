@@ -1,0 +1,99 @@
+class:: DKPlotter
+summary:: Scatter plot of corpora, classifiers and datasets
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.plotter::. Shows data in 2D (reduced with PCA or UMAP from FluCoMa), the 3rd dimension as color, or colored by class label. Clicking a point calls the action (by default it plays the corpus entry).
+
+classmethods::
+
+method:: new
+argument:: parent
+A parent view (nil: own window).
+argument:: bounds
+
+
+instancemethods::
+
+method:: plotCorpus
+argument:: corpus
+A DKCorpus.
+argument:: timescale
+
+argument:: algorithm
+\\pca or \\umap
+argument:: play
+Play entries when clicked.
+argument:: action
+
+
+method:: plotClassifier
+argument:: classifier
+A DKClassifier.
+argument:: algorithm
+
+argument:: action
+
+
+method:: plotData
+argument:: server
+
+argument:: data
+Dictionary of id -> values.
+argument:: algorithm
+
+argument:: action
+
+
+method:: points
+Set points directly (Dictionary of id -> [x, y, color 0-1]).
+argument:: dict
+
+argument:: autoRange
+
+
+method:: labels
+Dictionary of id -> label.
+argument:: dict
+
+
+method:: highlight
+Highlight points (e.g. the last match of a DKCorpusSampler).
+argument:: ... ids
+
+
+method:: action
+Called with (id, plotter) on click.
+
+method:: setColor
+argument:: id
+
+argument:: color
+
+
+method:: setSize
+argument:: id
+
+argument:: size
+
+
+method:: pointSize
+
+method:: background
+
+method:: colorMap
+\\linear, \\rainbow, \\cyclic, \\greyscale, \\colorblind, \\hsl
+
+method:: clear
+
+method:: front
+
+examples::
+code::
+s.boot;
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+p = DKPlotter().front;
+p.plotCorpus(c);
+x = DKCorpusSampler(s, c, action: { |id| p.highlight(id) });
+::

@@ -1,0 +1,34 @@
+class:: DKCVControllers
+summary:: Meta-parameters from control voltages
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.cvcontrollers~::. Extracts speed (activity), distance, time and velocity between onsets or direction changes, and the direction.
+
+classmethods::
+
+method:: ar
+argument:: in
+CV input (any signal, e.g. SoundIn of a DC coupled interface).
+argument:: onsetMode
+0 = threshold, 1 = direction.
+argument:: sensitivity
+
+argument:: lockout
+
+argument:: slew
+
+argument:: polarity
+0 = unipolar, 1 = bipolar.
+argument:: speedSlew
+Smoothing of the speed (samples).
+argument:: attack
+
+argument:: release
+
+argument:: scale
+
+argument:: offset
+
+returns:: [speed, distance, time, velocity, direction]

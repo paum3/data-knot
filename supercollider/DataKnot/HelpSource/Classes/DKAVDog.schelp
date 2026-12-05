@@ -1,0 +1,60 @@
+class:: DKAVDog
+summary:: Synth voice inspired by the AV Dog
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.avdog~::. An oscillator whose amplitude is shaped by a resonant "ping" of an exciter, overdriven and split into a left and a right envelope.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: in
+Audio input.
+argument:: pitch
+-1..1.
+argument:: rate
+-1..1.
+argument:: q
+-1..1.
+argument:: gain
+0-100.
+argument:: resonance
+Exciter resonance (0-100).
+argument:: decay
+Exciter decay (ms).
+argument:: brightness
+Exciter brightness (0-100).
+argument:: sharpness
+Exciter sharpness (0-100).
+argument:: position
+Exciter position (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: input
+Amount of enveloped live input (0-100).
+argument:: impulseOut
+Amount of impulse sent to the output (0-100).
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: scale
+Scale of the CV outputs (%).
+argument:: offset
+Offset of the CV outputs (%).
+argument:: attack
+Attack of the CV outputs (ms).
+argument:: release
+Release of the CV outputs (ms).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [left, right, impulse out, cv left, cv right]
+
+examples::
+code::
+s.boot;
+{ DKAVDog.ar(Impulse.ar(1), 0, MouseX.kr(-1, 1), 0.3, 0.5)[0..1] }.play;
+::

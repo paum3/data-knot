@@ -1,0 +1,38 @@
+class:: DKMangrove
+summary:: Formant oscillator inspired by the Whimsical Raps Mangrove
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.mangrove~::. A triangle core oscillator with built in waveshaping ("air") and formant control.
+
+classmethods::
+
+method:: ar
+argument:: frequency
+Frequency in Hz.
+argument:: formant
+Formant (-1..1).
+argument:: barrel
+Skew of the waveform (-1..1).
+argument:: curve
+Curve of the waveform (-1..1).
+argument:: air
+Saturation (-1..1).
+argument:: constant
+0 = wave (formant follows the pitch), 1 = formant (fixed formant).
+argument:: sync
+Sync signal.
+argument:: airIn
+Signal added before the air stage.
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: main (air), square, pwm, saw, sine
+
+examples::
+code::
+s.boot;
+{ DKMangrove.ar(MouseX.kr(50, 500, 1), MouseY.kr(-1, 1), 0.2, 0, 0.3)[0] * 0.3 ! 2 }.play;
+::

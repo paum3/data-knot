@@ -1,0 +1,40 @@
+class:: DKQuantussy
+summary:: Five petal oscillator flower inspired by the ciat-lonbarde Quantussy
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.quantussy~::. Five oscillators that trigger quantizations of each other's movement, modulating each other's frequency (chaos).
+
+classmethods::
+
+method:: ar
+argument:: frequency
+Overall frequency (-1..1).
+argument:: chaos
+Amount of cross modulation (-1..1).
+argument:: ramp
+Skew of the ramps (-1..1).
+argument:: curve
+Curve of the ramps (-1..1).
+argument:: rateA
+Rate of each oscillator (-1..1).
+argument:: rateB
+
+argument:: rateC
+
+argument:: rateD
+
+argument:: rateE
+
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: 20 channels: ramps A-E, sines A-E, squares A-E, triggers A-E
+
+examples::
+code::
+s.boot;
+{ var q = DKQuantussy.ar(-0.2, 0.6, 0, 0, -0.3, -0.1, 0.1, 0.2, 0.35); Splay.ar(q[5..9]) * 0.2 }.play;
+::

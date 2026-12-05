@@ -1,0 +1,46 @@
+class:: DKRungler
+summary:: Rob Hordijk's Rungler (Benjolin style chaotic oscillators)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.rungler~::. Two oscillators and an 8 bit shift register clocked by oscillator A and receiving its data from oscillator B. The last 3 bits make a stepped voltage (the rungler) that modulates both oscillators.
+
+classmethods::
+
+method:: ar
+argument:: frequencyA
+Frequency of oscillator A (-1..1).
+argument:: frequencyB
+
+argument:: runglerA
+Amount of rungler modulation on A (-1..1).
+argument:: runglerB
+
+argument:: pwmA
+Pulse width (-1..1).
+argument:: pwmB
+
+argument:: rampA
+Shape of the triangle/saw (-1..1).
+argument:: rampB
+
+argument:: syncA
+1 = reset oscillator A on rungler changes.
+argument:: syncB
+
+argument:: runglerInputA
+Clock source: 0 = square, 1 = triangle.
+argument:: runglerInputB
+Data source: 0 = square, 1 = triangle.
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: triangle A, triangle B, square A, square B, rungler cv
+
+examples::
+code::
+s.boot;
+{ var r = DKRungler.ar(-0.1, 0.25, 0.3, 0.2, 0, 0.3, -0.5, 0.5); r[0..1] * 0.3 }.play;
+::

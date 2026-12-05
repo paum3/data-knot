@@ -1,0 +1,55 @@
+class:: DKJustFriends
+summary:: Six related slopes inspired by Mannequins Just Friends
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.justfriends~::. A set of (6 by default) oscillators / function generators whose frequencies are spread by "intone" (harmonics or subharmonics of a base frequency).
+
+classmethods::
+
+method:: ar
+Returns one channel per voice.
+argument:: time
+Base frequency in Hz (10 - 20000).
+argument:: intone
+-1 (subharmonics) .. 0 (unison) .. 1 (harmonics).
+argument:: ramp
+Skew (-1..1).
+argument:: curve
+Curve (-1..1).
+argument:: formant
+Formant (-1..1).
+argument:: range
+0 = sound, 1 = shape (much slower, for modulation).
+argument:: mode
+0 = cycle (free running), 1 = transient (one ramp per trigger).
+argument:: trig
+Trigger (resets the voices).
+argument:: numVoices
+Number of voices.
+argument:: upsample
+Oversampling factor (1, 8 or 16). Data Knot runs these cores 8x oversampled by default.
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: Array of numVoices channels.
+
+method:: mix
+Same arguments, returns the mono mix.
+
+method:: frequencies
+The frequency of every voice.
+argument:: time
+
+argument:: intone
+
+argument:: range
+
+argument:: numVoices
+
+
+examples::
+code::
+s.boot;
+{ Splay.ar(DKJustFriends.ar(110, MouseX.kr(-1, 1), 0, 0, MouseY.kr(-1, 1))) * 0.3 }.play;
+::

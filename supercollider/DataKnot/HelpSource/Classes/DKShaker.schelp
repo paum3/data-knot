@@ -1,0 +1,46 @@
+class:: DKShaker
+summary:: Physical model of a maraca / shaker (PhISEM)
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.shaker~::. Perry Cook's PhISEM model of a shaker, excited by triggers and/or live input.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: in
+Audio input.
+argument:: sustain
+How long the energy lasts (0-100).
+argument:: frequency
+Resonant frequency (Hz).
+argument:: objects
+Number of objects (1-100).
+argument:: pickup
+Pickup / impulse length (0-100).
+argument:: position
+Impulse shape (0-100).
+argument:: noise
+Noise in the impulse (0-100).
+argument:: input
+Amount of enveloped live input on each hit (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: gain
+0-100.
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [left, right, impulse out]
+
+examples::
+code::
+s.boot;
+{ DKShaker.ar(Impulse.ar(4), sustain: 70, frequency: 4500)[0..1] }.play;
+::

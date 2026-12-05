@@ -1,0 +1,39 @@
+class:: DKCorpusList
+summary:: List of the samples of a corpus
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.corpuslist::. Shows the entries of a DKCorpus with the waveform of the selected one.
+
+classmethods::
+
+method:: new
+argument:: corpus
+
+argument:: parent
+
+argument:: bounds
+
+
+instancemethods::
+
+method:: select
+Select (and show) an entry.
+argument:: id
+
+argument:: play
+
+
+method:: playOnSelect
+
+method:: action
+
+method:: front
+
+examples::
+code::
+s.boot;
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+l = DKCorpusList(c).front;
+::

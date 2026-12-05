@@ -1,0 +1,36 @@
+class:: DKTriggerShape
+summary:: Attack / hold / release envelope from triggers or gates
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths
+
+description::
+Port of Data Knot's code::dk.triggershape~::. Turns triggers or gates into AHR envelopes with independent curves.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger or gate.
+argument:: attack
+ms
+argument:: hold
+ms
+argument:: release
+ms
+argument:: curve
+-100..100
+argument:: attackCurve
+-100..100
+argument:: releaseCurve
+-100..100
+argument:: scale
+%
+argument:: offset
+%
+returns:: envelope
+
+examples::
+code::
+s.boot;
+{ SinOsc.ar(440) * DKTriggerShape.ar(Impulse.ar(2), 5, 50, 300) * 0.2 ! 2 }.play;
+::

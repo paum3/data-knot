@@ -1,0 +1,48 @@
+class:: DKResonators
+summary:: Bank of resonant filters playing a model
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotSynths, Classes/DKResonatorModel, Classes/DKResonatorsCreate
+
+description::
+Port of Data Knot's code::dk.resonators~::. Up to 2048 resonators (frequency, gain, decay) excited by an impulse and/or live input. Models come from DKResonatorModel (84 models included) or from DKResonatorsCreate.
+
+classmethods::
+
+method:: ar
+argument:: trig
+Trigger.
+argument:: model
+A Buffer from DKResonatorModel.
+argument:: in
+Audio input.
+argument:: gain
+0-100.
+argument:: pickup
+Pickup / impulse length (0-100).
+argument:: position
+Impulse shape (0-100).
+argument:: noise
+Noise in the impulse (0-100).
+argument:: input
+Amount of enveloped live input on each hit (0-100).
+argument:: impulse
+Amount of impulse (0-100).
+argument:: duration
+Decay scaling (20-500).
+argument:: width
+Stereo width (0-100).
+argument:: mode
+0 = onset (triggers only), 1 = realtime (direct audio only), 2 = combined.
+argument:: inputGain
+Gain of the direct input (0-100).
+argument:: ramptime
+Smoothing (ms) applied to parameter changes, like the line~ ramps of the Max version.
+returns:: [left, right, impulse out]
+
+examples::
+code::
+s.boot;
+b = DKResonatorModel.load(s, \bigbell);
+{ DKResonators.ar(Dust.ar(2), b, duration: 300)[0..1] }.play;
+DKResonatorModel.names;
+::

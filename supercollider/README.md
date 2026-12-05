@@ -35,6 +35,46 @@ else, set `DataKnot.maxPackagePath = "/path/to/data-knot"`.
 | `DKClassifier` | `dk.classcreate`, `dk.classmatch` | KNN / MLP classification, reads/writes Data Knot classifier `.json` |
 | `DKRegressor` | `dk.regressorcreate~`, `dk.regressor` | MLP regression, reads/writes Data Knot regressor `.json` |
 
+### Synthesis, CV and UI
+
+These need the **DataKnotUGens** plugin (see below). The plugin is a C++ translation of the gen~ code of the Max
+synths, so that sample-level feedback works the way it does in Max.
+
+| Synthesis | | CV processing | | UI / controllers | |
+|---|---|---|---|---|---|
+| `DKFourses` | `dk.fourses~` | `DKTriggerShape` | `dk.triggershape~` | `DKPlotter` | `dk.plotter` |
+| `DKRungler` | `dk.rungler~` | `DKCVOnset` | `dk.cvonset~` | `DKDescriptorDisplay` | `dk.descriptordisplay` |
+| `DKMangrove` | `dk.mangrove~` | `DKCVGate` | `dk.cvgate~` | `DKClassifierDisplay` | `dk.classifierdisplay` |
+| `DKQuantussy` | `dk.quantussy~` | `DKCVScatter` | `dk.cvscatter~` | `DKOnsetDisplay` | `dk.onsetdisplay~` |
+| `DKJustFriends` | `dk.justfriends~` | `DKCVSmear` | `dk.cvsmear~` | `DKCorpusList` | `dk.corpuslist` |
+| `DKLPG` | `dk.lpg~` | `DKCVCross` | `dk.cvcross~` | `DKGridScale` | `dk.gridscale` |
+| `DKKarplus` | `dk.karplus~` | `DKCVControllers` | `dk.cvcontrollers~` | `DKBopPad` | `dk.boppad` |
+| `DKShaker` | `dk.shaker~` | | | `DKEraeTouch` | `dk.eraetouch` |
+| `DKSnare` | `dk.snare~` | | | | |
+| `DKUltrasound` | `dk.ultrasound~` | | | | |
+| `DKGongue` | `dk.gongue~` | | | | |
+| `DKAVDog` | `dk.avdog~` | | | | |
+| `DKWaveguideSnare` | `dk.waveguidesnare~` | | | | |
+| `DKWaveguideMesh` | `dk.waveguidemesh~` | | | | |
+| `DKResonators`, `DKResonatorModel` | `dk.resonators~` | | | | |
+| `DKResonatorsCreate` | `dk.resonatorscreate~` | | | | |
+| `DKSinusoidPlayer`, `DKSines` | `dk.sinusoidplayer~`, `dk.sines~` | | | | |
+| `DKExciter` | `dk.impulsegeneratorcomplex~` | | | | |
+
+The synths take the same parameters (names, ranges and defaults) as in Max. `DKSynthUtil.randomize(\fourses)` gives
+random presets, like the `randomize` message in Max.
+
+### Building the DataKnotUGens plugin
+You need CMake, a C++ compiler and the SuperCollider source code (only for its headers):
+```
+cd data-knot/supercollider/DataKnotUGens
+cmake -S . -B build -DSC_PATH=/path/to/supercollider-source -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+cmake --install build --config Release    # copies the plugin into DataKnot/Plugins
+```
+The GitHub workflow `.github/workflows/supercollider-ugens.yml` builds it for macOS, Windows and Linux.
+
+### How the analysis works
 All the realtime analysis runs on the server. The input goes into a rolling buffer. When an onset is detected,
 the synth itself triggers a chain of FluCoMa buffer processes (`FluidBuf*.kr`, chained with `Done.kr`).
 The language is never in the audio path. `DKCorpusSampler` also does the KD-tree query (`FluidKDTree.kr`) and
@@ -70,7 +110,11 @@ You can find more in `DataKnot/Examples` and in the help files.
   sample playback.
 
 ## Not ported (yet)
-- The synthesis, CV, data processing and UI abstractions (`dk.fourses~`, `dk.karplus~`, `dk.cv*`, `dk.plotter`…).
+- The data processing abstractions (`dk.databending`, `dk.datadelay`, `dk.sequence*`…), the concatenative synthesis
+  (`dk.concat*`), the audio processing (`dk.convolver~`, `dk.shatter~`, `dk.transient*`…) and the realtime (`*rt~`)
+  analysis variants.
 - From the Max objects that were ported: `@select`, descriptor filtering of the input, spectral compensation, the
   MLP-predicted matching for longer time scales, the zero-crossing lookback, input mode 6 (SP mic correction),
   and corpus creation from a single long file (slicing).
+- Max objects without a documented algorithm (`twist~`, `curve~`, `cross~`, `mc.mixdown~` panning, `peaklim~`) are
+  replaced by close equivalents. `DKBopPad` and `DKEraeTouch` are not tested with the hardware.
