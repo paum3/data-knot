@@ -1,10 +1,10 @@
 class:: DKClassAnalyzer
-summary:: Analysis + classification in one object
+summary:: Analysis + classification in one synth
 categories:: Libraries>DataKnot
 related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKClassifier
 
 description::
-Port of Data Knot's code::dk.classdescriptors~, dk.classmfccs~, dk.classmelbands~, dk.classspectralshape~, dk.classkitchensink~, dk.classsines~::. 
+Port of Data Knot's code::dk.classdescriptors~, dk.classmfccs~, dk.classmelbands~, dk.classspectralshape~, dk.classkitchensink~, dk.classsines~::. The classification runs on the server in the analysis synth (FluidKNNClassifier.kr / FluidMLPClassifier.kr). With the DataKnotAnalysis plugin installed the analysis runs in the audio thread, so everything happens in the control block in which the 256 sample analysis window is complete. The class index is also written to classBus.
 
 classmethods::
 
@@ -22,7 +22,20 @@ Receives (output, index, values, this).
 argument:: output
 \\symbol, \\index or \\normalized
 argument:: ... analyzerArgs
-More arguments for the analyzer (sensitivity, floor...).
+Keyword pairs for the analyzer, e.g. \\sensitivity, 40.
+
+instancemethods::
+
+method:: classBus
+Control bus with the index of the last class.
+
+method:: readyBus
+
+method:: onsetBus
+
+method:: set
+
+method:: free
 
 examples::
 code::

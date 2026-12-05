@@ -1,5 +1,5 @@
 class:: DKSampler
-summary:: Sample playback with fades, start, length and loudness compensation
+summary:: Sample playback with fades, start, length, timestretch and loudness compensation
 categories:: Libraries>DataKnot
 related:: Guides/DataKnot, Guides/DataKnotProcessing
 
@@ -27,10 +27,10 @@ argument:: ... extra
 Parameters for this note.
 
 method:: set
-speed, start, length, fadeIn, fadeOut, inCurve, outCurve, loop, gain, loudnessComp, startAbsolute, lengthAbsolute
+speed, start, length, fadeIn, fadeOut, inCurve, outCurve, loop, gain, loudnessComp (-100..100), startAbsolute, lengthAbsolute, timestretch (0/1: speed changes only the duration), pitch (semitones, in timestretch mode), grainSize (ms)
 
 examples::
 code::
-p = DKSampler(s); p.set(\speed, 50, \fadeOut, 50);
+p = DKSampler(s); p.set(\timestretch, 1, \speed, 50, \pitch, -5);
 p.play(Buffer.read(s, Platform.resourceDir +/+ "sounds/a11wlk01.wav"));
 ::

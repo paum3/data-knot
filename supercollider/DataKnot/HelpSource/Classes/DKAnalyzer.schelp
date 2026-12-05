@@ -10,6 +10,9 @@ By default the analysis is triggered by onsets (link::Classes/DKOnset::, like co
 
 classmethods::
 
+method:: engine
+code::\auto:: (default): when the DataKnotAnalysis plugin is installed, the analysis is computed in the audio thread (link::Classes/DKFrameAnalysis::), in the control block in which the window is complete. code::\flucoma::: always use the chain of FluidBuf* processes (a few round trips through the non realtime thread). Both give the same values.
+
 method:: new
 argument:: server
 argument:: in
@@ -39,10 +42,17 @@ list::
 ## code::\trigger::: triggers read from a bus, like dk.triggerframe~
 ## code::\clock::: a constant clock, like dk.realtimeframe~ (used by the *RT classes)
 ::
+Input mode 6 (SP sensor with mic correction) convolves the input with the correction impulse response of Data Knot, without latency.
 argument:: trigger
 Bus with the triggers for code::\trigger:: (audio or control rate).
 argument:: period
 Clock period in samples for code::\clock::.
+
+method:: select
+Only these values (names or indices) go to the action (code::@select:: in Max), e.g. code::[\loudness, \centroid]::.
+
+method:: inputFilter
+A link::Classes/DKFilter:: or a query string (e.g. code::"loudness > -40"::): results that don't pass are not sent to the action.
 
 method:: history
 Number of results averaged (realtime analyzers).

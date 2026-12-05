@@ -1,0 +1,58 @@
+class:: DKSetup
+summary:: Predicts the analysis of a longer window from the short one
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKSetupCreate, Classes/DKCorpus
+
+description::
+Port of Data Knot's code::dk.setupcreate~ / the predicted matching of dk.corpusmatch::. A setup ("Setup Training" .json, e.g. misc/setup_snare.json, made with dk.setupcreate~ or link::Classes/DKSetupCreate::) contains a small neural network that predicts the descriptors of the 4410 sample window from the 256 sample window of an instrument. With link::Classes/DKCorpus#-setup:: and the code::\predicted:: time scale, corpora are matched with the short analysis plus the predicted longer one, with the latency of the short analysis.
+
+classmethods::
+
+method:: read
+argument:: server
+
+argument:: path
+
+argument:: action
+
+
+instancemethods::
+
+method:: predict
+argument:: values
+8 descriptors of the 256 sample window.
+argument:: action
+Receives the 8 predicted values.
+
+method:: scalePredicted
+argument:: prediction
+
+argument:: predictedWeight
+
+argument:: range
+
+
+method:: kr
+The prediction on the server (used by DKCorpusSampler).
+argument:: trig
+
+argument:: values
+
+argument:: predictedWeight
+
+argument:: range
+
+
+method:: write
+argument:: path
+
+
+method:: free
+
+examples::
+code::
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+c.setup = DataKnot.packagePath +/+ "misc/setup_snare.json";
+c.timescale = \predicted;
+p = DKCorpusSampler(s, c);
+::

@@ -1,0 +1,53 @@
+class:: DKSetupCreate
+summary:: Creates a setup from the onsets of an instrument
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKSetup
+
+description::
+Port of Data Knot's code::dk.setupcreate~::. Every onset is analyzed with 32, 256 and 4410 sample windows (descriptors, mel bands, MFCCs). train computes the fits and trains the network, write saves a .json in the format of the Max version.
+
+classmethods::
+
+method:: new
+argument:: server
+
+argument:: in
+
+argument:: action
+Receives the number of entries.
+argument:: autoStart
+
+
+instancemethods::
+
+method:: stop
+Stop recording.
+
+method:: resume
+
+method:: clear
+
+method:: size
+
+method:: train
+argument:: action
+Receives (setup, loss).
+argument:: iterations
+
+
+method:: write
+argument:: path
+
+
+method:: setup
+The trained DKSetup.
+
+method:: free
+
+examples::
+code::
+x = DKSetupCreate(s);
+// play the instrument for a while...
+x.train({ |setup| "done".postln });
+x.write("~/my_setup.json");
+::

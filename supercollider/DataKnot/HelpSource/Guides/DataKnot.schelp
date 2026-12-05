@@ -36,16 +36,22 @@ table::
 ::
 
 section:: Latency
-All the analysis happens on the server: the input is recorded into a rolling buffer, and when an onset is detected a chain of FluCoMa buffer processes is triggered from inside the synth. The language is never in the audio path. The total latency is the analysis window (256 samples at 44.1/48k = about 5.5 ms) plus a few hardware buffers, so use a small hardware buffer size (code::s.options.hardwareBufferSize::) for the best results.
+Everything happens on the server, the language is never in the audio path. The input is analyzed in the audio thread (link::Classes/DKFrameAnalysis::, DataKnotAnalysis plugin) in the control block in which the 256 sample window after the onset is complete; matching (FluidKDTree.kr), classification (FluidKNNClassifier.kr / FluidMLPClassifier.kr), prediction (FluidMLPRegressor.kr) and playback happen in the same control block. From onset to sound it takes the analysis window (256 samples, about 5.5 ms at 44.1/48k) plus the hardware buffers, like in Max: use a small hardware buffer size (code::s.options.hardwareBufferSize::).
+
+Without the DataKnotAnalysis plugin the analysis falls back to a chain of FluidBuf* processes (a few round trips through the non realtime thread, about 10 ms more).
+
+section:: Server options
+code::
+s.options.memSize = 2 ** 17;      // real time memory for the analyses and the convolutions
+s.options.numWireBufs = 512;      // needed for the spectral compensation of DKCorpusSampler
+s.options.hardwareBufferSize = 64;
+::
 
 section:: Differences with the Max version
 list::
 ## The synthesis, CV and UI abstractions are documented in link::Guides/DataKnotSynths:: (they need the DataKnotUGens plugin). The analysis variants, clustering, trigger, data and audio processing and the concatenative synthesis are in link::Guides/DataKnotProcessing::.
-## code::dk.setupcreate~::, the descriptor list options (code::@select::), input filtering of descriptors, spectral compensation, the MLP-predicted "medium/long" matching and the zero-crossing lookback are not implemented. Matching against code::\medium:: and code::\all:: uses the 256 sample input analysis directly.
-## Input mode 6 (Sensory Percussion mic correction) is not implemented.
-## Corpus creation works on folders of one-shot samples (not on slicing a single long file).
-## Corpus analysis gives the same values as Max for the code::\short:: (256 samples) time scale (descriptors, mel bands and MFCCs), which is what the realtime input is matched against. The code::\medium:: and code::\all:: time scales and the time centroid are close but not identical.
-## The analysis chain needs a few round trips through the server's non realtime thread, so the latency depends on the hardware buffer size more than in Max (about 17 ms from onset to playback at a 128 sample buffer, less with smaller buffers).
+## The analyses give the same values as Max (same FluCoMa algorithms and settings) for the 256 sample window. The code::\medium:: and code::\all:: time scales of corpus analysis and the time centroid are close but not identical.
+## The amount mapping of the spectral compensation and the timestretch algorithm (Warp1 instead of Max's stretch~ modes) are equivalents, not exact translations.
 ::
 
 section:: Examples

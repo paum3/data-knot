@@ -1,0 +1,34 @@
+class:: DKSpectralComp
+summary:: Loudness and spectral compensation of the Data Knot samplers
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+Port of Data Knot's code::dk.playbackcore~::. 
+
+classmethods::
+
+method:: loudnessGain
+Amplitude for a sample (-100..100 %: 100 = loudness of the input, 0 = unchanged, -100 = inverted).
+argument:: inputLoudness
+dB
+argument:: sampleLoudness
+dB
+argument:: amount
+%
+
+method:: gains
+8 band gains that EQ a sample with mel bands `source` towards `target`.
+argument:: source
+40 values
+argument:: target
+40 values
+argument:: amount
+%
+
+method:: ar
+8 band crossover EQ (dk.crossbank~ frequencies).
+argument:: sig
+
+argument:: gains
+

@@ -1,7 +1,7 @@
 class:: DKShatter
-summary:: Decomposes the input with learnt spectral bases
+summary:: Decomposes the input with learnt spectral bases (NMF)
 categories:: Libraries>DataKnot
-related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKScramble
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKShatterCreate, Classes/DKScramble
 
 description::
 Port of Data Knot's code::dk.shatter~::. 
@@ -12,15 +12,48 @@ method:: ar
 argument:: in
 
 argument:: bases
-From DKShatterCreate.
+From DKShatterCreate or readBases.
 argument:: components
 
 argument:: fftSettings
 
 returns:: one channel per component
 
+method:: kr
+Activations of the components (the list output of dk.shatter~).
+argument:: in
+
+argument:: bases
+
+argument:: components
+
+argument:: fftSettings
+
+argument:: history
+Frames averaged.
+
+method:: readBases
+Read a dk.shattercreate~ .json (e.g. misc/shatter_casio.json) into a Buffer.
+argument:: server
+
+argument:: path
+
+argument:: action
+
+
+method:: writeBases
+Write bases in that format.
+argument:: bases
+
+argument:: path
+
+argument:: fftSettings
+
+argument:: action
+
+
 examples::
 code::
-b = DKShatterCreate(s, "/path/to/drums.wav", 3);
+b = DKShatter.readBases(s, DataKnot.packagePath +/+ "misc/shatter_casio.json");
 { DKScramble.ar(DKShatter.ar(SoundIn.ar(0), b, 3)) }.play;
 ::

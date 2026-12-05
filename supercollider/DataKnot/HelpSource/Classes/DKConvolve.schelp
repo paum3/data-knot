@@ -1,0 +1,31 @@
+class:: DKConvolve
+summary:: Zero latency convolution with switchable impulse responses
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKConvolver, Classes/DKCorpusConvolver
+
+description::
+Port of Data Knot's code::dk.convolver~ (HIRT multiconvolve~)::. The first `partition` samples of the impulse response are convolved in the time domain, the rest with a uniformly partitioned FFT convolution whose results are always ready one partition in advance: no latency. The IR (a Buffer number) can be changed at any time: the new IR is applied to the input that comes after the change, while the previous IR keeps ringing with the previous input (up to 4 IRs overlap), like an acoustic impulse response. The spectra of a new IR are computed just in time, one partition per block.
+
+classmethods::
+
+method:: ar
+argument:: in
+
+argument:: bufnum
+Impulse response (channel `channel` of a Buffer). -1: silence.
+argument:: gain
+
+argument:: maxSize
+Longest IR in samples (fixed).
+argument:: partition
+Partition size (power of 2): size of the time domain head; bigger is cheaper for long IRs.
+argument:: channel
+
+argument:: normalize
+1: scale every IR to unit energy.
+
+examples::
+code::
+b = Buffer.read(s, DataKnot.mediaPath +/+ "Impulse Responses/correctionSensoryPercussion.wav");
+{ DKConvolve.ar(SoundIn.ar(0), b, 1, 48000) ! 2 }.play;
+::

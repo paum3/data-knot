@@ -1,10 +1,10 @@
 class:: DKConvolver
-summary:: Partitioned convolution with an impulse response
+summary:: Zero latency convolution with an impulse response
 categories:: Libraries>DataKnot
-related:: Guides/DataKnot, Guides/DataKnotProcessing
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKConvolve
 
 description::
-Port of Data Knot's code::dk.convolver~::. Unlike the Max version (HIRT multiconvolve~), PartConv has a latency of fftSize / 2 samples.
+Port of Data Knot's code::dk.convolver~::. Uses link::Classes/DKConvolve::. The IR can be changed with read while the convolution runs.
 
 classmethods::
 
@@ -13,17 +13,20 @@ argument:: server
 
 argument:: ir
 Path or Buffer.
-argument:: fftSize
-
+argument:: maxSize
+Longest IR in seconds.
 argument:: action
 
 
 instancemethods::
 
 method:: ar
+Use in a SynthDef.
 argument:: in
 
 argument:: gain
+
+argument:: normalize
 
 
 method:: read
@@ -32,8 +35,11 @@ argument:: ir
 argument:: action
 
 
+method:: free
+
 examples::
 code::
 c = DKConvolver(s, "/path/to/ir.wav");
-{ c.ar(SoundIn.ar(0), 0.1) ! 2 }.play;
+{ c.ar(SoundIn.ar(0), 0.5) ! 2 }.play;
+c.read("/path/to/another_ir.wav");
 ::

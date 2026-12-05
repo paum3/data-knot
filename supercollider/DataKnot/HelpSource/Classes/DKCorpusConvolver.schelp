@@ -1,10 +1,10 @@
 class:: DKCorpusConvolver
 summary:: The corpus entry closest to every onset becomes the impulse response
 categories:: Libraries>DataKnot
-related:: Guides/DataKnot, Guides/DataKnotProcessing
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKCorpus
 
 description::
-Port of Data Knot's code::dk.corpusconvolver~::. 
+Port of Data Knot's code::dk.corpusconvolver~::. Analysis, matching and zero latency convolution (link::Classes/DKConvolve::) in one synth. With the DataKnotAnalysis plugin installed the analysis runs in the audio thread, so everything happens in the control block in which the 256 sample analysis window is complete.
 
 classmethods::
 
@@ -12,25 +12,29 @@ method:: new
 argument:: server
 
 argument:: corpus
-
+A DKCorpus.
 argument:: in
 
 argument:: out
 
-argument:: fftSize
-
 argument:: action
-
+Receives (id, descriptors, this).
+argument:: impulse
+Amount (%) of a noise burst excitation sent into the convolution at every match.
+argument:: alignInput
+Delay the input by the analysis window, so the attack is convolved with the matched IR too.
+argument:: maxSize
+Longest IR in seconds.
 
 instancemethods::
 
-method:: setIR
-argument:: id
+method:: set
+gain, impulse, noise, dry, align, sensitivity, floor, lockout, inputMode, active
 
+method:: free
 
-method:: gain
-
-method:: impulse
-Amount of noise burst excitation (%).
-
-method:: noise
+examples::
+code::
+c = DKCorpus.read(s, DataKnot.corporaPath +/+ "Random Drum Samples/corpus_randomdrums.json");
+x = DKCorpusConvolver(s, c, impulse: 50);
+::

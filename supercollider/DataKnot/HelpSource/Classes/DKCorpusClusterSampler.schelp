@@ -4,7 +4,7 @@ categories:: Libraries>DataKnot
 related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKCorpusCluster
 
 description::
-Port of Data Knot's code::dk.corpusclustersampler~::. 
+Port of Data Knot's code::dk.corpusclustersampler~::. Analysis, nearest cluster, random choice and playback in one synth. With the DataKnotAnalysis plugin installed the analysis runs in the audio thread, so everything happens in the control block in which the 256 sample analysis window is complete.
 
 classmethods::
 
@@ -14,7 +14,7 @@ argument:: server
 argument:: corpus
 
 argument:: numClusters
-
+Up to 32.
 argument:: in
 
 argument:: out
@@ -22,6 +22,28 @@ argument:: out
 argument:: amp
 
 argument:: action
-Receives (id, cluster, descriptors).
+Receives (id, cluster, descriptors, this).
 argument:: timescale
 
+argument:: in2
+
+
+instancemethods::
+
+method:: numClusters
+
+method:: seed
+Re-cluster from seeds (lists of 8 descriptors).
+argument:: seeds
+
+
+method:: loudnessComp
+
+method:: sensitivity
+
+method:: amp
+
+method:: cluster
+The DKCorpusCluster.
+
+method:: free

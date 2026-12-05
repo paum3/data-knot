@@ -90,10 +90,23 @@ table::
 ## link::Classes/DKControllerMatch:: || dk.controllermatch
 ::
 
+section:: Setups and predicted matching
+table::
+## link::Classes/DKSetup:: || dk.setupcreate~ files, "match predicted" of dk.corpusmatch
+## link::Classes/DKSetupCreate:: || dk.setupcreate~
+::
+
+section:: Low level
+table::
+## link::Classes/DKFrameAnalysis:: || the onset analyses in the audio thread
+## link::Classes/DKConvolve:: || zero latency convolution with switchable impulse responses
+## link::Classes/DKSpectralComp:: || loudness and spectral compensation (dk.playbackcore~)
+## link::Classes/DKFits:: || FluCoMa compatible fits
+::
+
 section:: Differences with the Max version
 list::
-## dk.convolver~ is zero latency in Max (HIRT multiconvolve~); link::Classes/DKConvolver:: uses PartConv (latency fftSize / 2).
-## The reverb of dk.onsetfreeze~, the spectral shape filter and the cluster sampler are close equivalents, not exact translations. dk.corpusclustersampler~ and dk.corpusconvolver~ match in the language, so they have more latency than link::Classes/DKCorpusSampler::.
-## dk.shatter~ activations (list output), timestretching in the samplers and dk.setupcreate~ (setups for the MLP-predicted matching) are not ported.
+## The reverb of dk.onsetfreeze~ and the spectral shape filter are close equivalents, not exact translations (their algorithms are not documented).
 ## The realtime analyzers average the values in the language (code::history::); the buffer output is not averaged.
+## Timestretching (link::Classes/DKSampler::) is granular (Warp1).
 ::

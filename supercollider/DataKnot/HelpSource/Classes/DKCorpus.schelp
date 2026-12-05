@@ -34,6 +34,10 @@ argument:: info
 Optional Event with code::title, artist, description, dateCreated, url, comment::.
 argument:: progress
 Optional function called with code::(amount 0-1, index, file):: after each file.
+argument:: slice
+With a single sound file: cut it into segments at its onsets (like dk.corpuscreate: FluidBufAmpSlice with the settings of dk.sliceloop, each onset moved back to the quietest of the 16 samples before it). The segments are stored in the .json as code::buffer_coll:: (start, duration in ms).
+argument:: sliceSensitivity
+Sensitivity of the onset detection for slicing (default 25, like dk.corpuscreate).
 
 method:: new
 An empty corpus.
@@ -88,7 +92,20 @@ argument:: filter
 A function code::{ |descriptors, id| ... }:: returning true for the entries to keep.
 argument:: action
 
+method:: setup
+A link::Classes/DKSetup:: (or the path of a setup .json) for the code::\predicted:: time scale: the 256 sample analysis of the input plus the 4410 sample analysis predicted by the setup is matched against the 256 and 4410 sample descriptors of the corpus (like "match predicted" in dk.corpusmatch).
+
+method:: predictedWeight
+Weight of the predicted part (0..1, default 0.5).
+
+method:: matchRange
+Matching range in % (the "range" message of dk.corpusmatch). code::[25, 75]:: (default) is neutral, code::[0, 50]:: matches lower values, code::[50, 100]:: higher ones, wider ranges are more tolerant.
+
+method:: segments
+For corpora made from a single file: id -> [start, duration] in ms.
+
 method:: timescale
+code::\short::, code::\medium::, code::\all:: or code::\predicted:: (needs a setup). As in Max, the input is always scaled with the fit of the 256 sample analysis.
 method:: selection
 method:: weights
 method:: filter

@@ -1,0 +1,42 @@
+class:: DKFits
+summary:: FluCoMa compatible normalization and robust scaling fits
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing
+
+description::
+
+
+classmethods::
+
+method:: robust
+argument:: points
+
+argument:: low
+
+argument:: high
+
+
+method:: normalize
+argument:: points
+
+
+method:: applyRobust
+argument:: values
+
+argument:: fit
+
+
+method:: applyNormalize
+argument:: values
+
+argument:: fit
+
+
+method:: shift
+The "range" option of dk.corpusmatch.
+argument:: fit
+
+argument:: range
+
+argument:: weight
+

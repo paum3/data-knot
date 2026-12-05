@@ -1,0 +1,46 @@
+class:: DKFrameAnalysis
+summary:: Data Knot onset analyses computed in the audio thread
+categories:: Libraries>DataKnot
+related:: Guides/DataKnot, Guides/DataKnotProcessing, Classes/DKAnalyzer
+
+description::
+The analyses of link::Classes/DKDescriptors::, link::Classes/DKMelBands::, link::Classes/DKMFCC::, link::Classes/DKSpectralShape::, link::Classes/DKSines:: and link::Classes/DKKitchenSink::, computed in the control block in which the numFrames samples after a trigger have been received (needs the DataKnotAnalysis plugin). It uses the FluCoMa algorithms with the same framing, padding and statistics as the FluidBuf* processes of the Max version, so the values are identical, but without the round trips through the server's non realtime thread: the latency is the analysis window. All the analyzers, samplers and classifiers use it automatically when the plugin is installed (see link::Classes/DKAnalyzer#*engine::). Overlapping windows (triggers closer than numFrames) are supported.
+
+classmethods::
+
+method:: kr
+argument:: in
+Audio input.
+argument:: trig
+Triggers (audio or control rate): the analysis window starts at the trigger.
+argument:: numFrames
+Window size in samples.
+argument:: type
+0 descriptors (8 values), 1 mel bands (40), 2 MFCC + stats (104), 3 spectral shape (9), 4 sines (64), 5 kitchen sink (152).
+argument:: realtime
+1: loudness weighted MFCC stats (realtime analysis), 0: unweighted (corpus analysis).
+argument:: spectral
+FFT settings [window, hop, fft] of the spectral analyses.
+argument:: pitch
+FFT settings of the pitch analysis.
+argument:: sinePad
+Padding option of the sines analysis.
+returns:: [values (Array of control rate UGens), done trigger]
+
+method:: available
+true if the DataKnotAnalysis plugin is installed.
+
+examples::
+code::
+(
+{
+    var sig = SoundIn.ar(0);
+    var onset = DKOnset.ar(sig)[0];
+    var vals, done;
+    #vals, done = DKFrameAnalysis.kr(sig, onset, 256, 0);
+    SendReply.kr(done, '/desc', vals);
+    0
+}.play;
+OSCdef(\desc, { |m| m[3..].round(0.1).postln }, '/desc');
+)
+::

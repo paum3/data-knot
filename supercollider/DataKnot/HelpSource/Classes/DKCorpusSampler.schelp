@@ -54,7 +54,19 @@ method:: lockout
 method:: inputMode
 method:: active
 method:: roundRobin
+method:: spectralComp
+Spectral compensation (-100..100 %, like dk.corpussampler~): every sample is EQed (8 band crossover EQ) towards the mel bands of the input. Needs the DataKnotAnalysis plugin and code::s.options.numWireBufs = 512:: (set before booting).
+
+method:: inputFilter
+Only play for onsets whose descriptors pass a link::Classes/DKFilter:: (or a query string, e.g. code::"loudness > -40 and centroid < 80"::). The test runs on the server.
+
+method:: setup
+method:: predictedWeight
+method:: matchRange
+Predicted matching, see link::Classes/DKCorpus#-setup::. The prediction runs on the server in the same control block as the analysis.
+
 method:: loudnessComp
+Loudness compensation (-100..100 %, the formula of dk.playbackcore~).
 method:: amp
 method:: rate
 Set parameters while running.
