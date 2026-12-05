@@ -17,6 +17,9 @@ numFrames + a few control blocks (smaller hardware buffer sizes = lower latency)
 
 DKAnalyzer {
 	classvar <defCache;
+	// \auto: compute the analysis in the audio thread (DKFrameAnalysis, lowest latency) when the
+	// DataKnotAnalysis plugin is installed, \flucoma: always use the FluidBuf* chain
+	classvar <>engine = \auto;
 
 	var <server, <in, <in2, <>action;
 	var <sensitivity, <floor, <lockout, <inputMode, <active = 1;
@@ -64,6 +67,24 @@ DKAnalyzer {
 		^d
 	}
 	*buildChain { |rec, start, numFrames, trig, bufs, fft, realtime = true| ^this.subclassResponsibility(thisMethod) }
+
+	// DKFrameAnalysis type of this analysis (nil: only the FluidBuf chain)
+	*frameType { ^nil }
+	*postFrame { |vals| ^vals }
+	*useFrameAnalysis { ^engine != \flucoma and: { this.frameType.notNil } and: { DKFrameAnalysis.available } }
+
+	// the analysis computed in the audio thread, in the control block where the window is complete:
+	// returns [values, done trigger]
+	*buildFrame { |sig, trig, nF, numFrames, mult = 1|
+		var fft = this.fftSettings(numFrames, mult);
+		var type = this.frameType;
+		var pitch = fft[\pitch] ?? { DKDescriptors.fftSettings(numFrames, mult)[\pitch] };
+		var spectral = fft[\spectral];
+		var sinePad = if(nF < spectral[0]) { 1 } { 0 };
+		var vals, done;
+		#vals, done = DKFrameAnalysis.kr(sig, trig, nF, type, 1, spectral, pitch, if(type == 4) { sinePad } { 2 });
+		^[this.postFrame(vals), done]
+	}
 
 	// FFT settings Data Knot uses for an analysis window of numFrames (relative to 44.1k)
 	*fftSettings { |numFrames, mult = 1|
@@ -117,7 +138,7 @@ DKAnalyzer {
 		^rising * Delay1.kr(armed)
 	}
 
-	defName { ^"dk_%_%_%_%".format(this.type, numFrames, mult, onsetMode).asSymbol }
+	defName { ^"dk_%_%_%_%_%".format(this.type, numFrames, mult, onsetMode, this.class.useFrameAnalysis.binaryValue).asSymbol }
 
 	// change how the analysis is triggered (restarts the synth). mode: \amplitude, \spectral, \trigger, \clock
 	// trigger: an audio/control bus with triggers (for \trigger), period: clock period in samples (for \clock)
@@ -146,9 +167,12 @@ DKAnalyzer {
 			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active, oMode,
 				if(trigRate == \kr) { In.kr(extTrig) } { InFeedback.ar(extTrig) }, period);
 
-			#startK, goK = cls.buildRecorder(recSig, trig, rec, nF, (oMode == \clock) and: { numFrames >= clockPeriod });
-
-			result = cls.buildChain(rec, startK, nF, goK, bufs, fft);
+			if(cls.useFrameAnalysis) {
+				result = cls.buildFrame(recSig, trig, nF, numFrames, mult);
+			} {
+				#startK, goK = cls.buildRecorder(recSig, trig, rec, nF, (oMode == \clock) and: { numFrames >= clockPeriod });
+				result = cls.buildChain(rec, startK, nF, goK, bufs, fft);
+			};
 			vals = result[0];
 			done = result[1];
 
@@ -168,9 +192,13 @@ DKAnalyzer {
 			var def;
 			sampleRate = server.sampleRate;
 			mult = DataKnot.srMultiplier(sampleRate);
-			recBuffer = Buffer.alloc(server, (sampleRate * 5).asInteger * 2, 1);
 			outBuffer = Buffer.alloc(server, this.numValues, 1);
-			buffers = this.class.allocBuffers(server);
+			if(this.class.useFrameAnalysis) {
+				buffers = Dictionary.new;
+			} {
+				recBuffer = Buffer.alloc(server, (sampleRate * 5).asInteger * 2, 1);
+				buffers = this.class.allocBuffers(server);
+			};
 			trigBus = Bus.audio(server, 3);
 			def = this.makeDef;
 			def.add;
@@ -184,7 +212,7 @@ DKAnalyzer {
 				}
 			}, '/dk/analysis', server.addr);
 			synth = Synth(def.name, [
-				in: in.asBus.index, in2: in2.asBus.index, rec: recBuffer, out: outBuffer, trigOut: trigBus,
+				in: in.asBus.index, in2: in2.asBus.index, rec: recBuffer ? 0, out: outBuffer, trigOut: trigBus,
 				sensitivity: sensitivity, floor: floor, lockout: lockout, inputMode: inputMode,
 				active: active, replyID: uid, extTrig: trigIn !? { trigIn.asBus.index } ? 0
 			] ++ buffers.asKeyValuePairs.collect(_.asUGenInput), target ? server.defaultGroup, addAction);
@@ -247,6 +275,8 @@ DKDescriptors : DKAnalyzer {
 	type { ^\descriptors }
 	numValues { ^8 }
 	loudnessIndex { ^0 }
+	*frameType { ^0 }
+	*postFrame { |v| ^v.copy.put(6, Select.kr(v[6] < 0, [v[6], DataKnot.pitchFloor])) }
 	valueNames { ^DataKnot.descriptorNames }
 
 	// buffer name -> [frames, channels] to preallocate (nil: FluCoMa sizes it)
@@ -308,6 +338,7 @@ DKMFCC : DKAnalyzer {
 
 	type { ^\mfcc }
 	numValues { ^104 }
+	*frameType { ^2 }
 
 	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \mfccBuf, nil, \mfccStats, [8, 13]] }
 
@@ -342,6 +373,7 @@ DKMelBands : DKAnalyzer {
 
 	type { ^\melbands }
 	numValues { ^40 }
+	*frameType { ^1 }
 
 	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \melBuf, nil, \melStats, [1, 40]] }
 
@@ -372,6 +404,7 @@ DKSines : DKAnalyzer {
 
 	type { ^\sines }
 	numValues { ^64 }
+	*frameType { ^4 }
 
 	*bufferSpecs { ^[\loudBuf, nil, \weightBuf, nil, \freqBuf, nil, \magBuf, nil, \freqStats, [1, 32], \magStats, [1, 32]] }
 

@@ -40,7 +40,7 @@ DKCorpusSampler {
 		if(autoStart) { this.start };
 	}
 
-	defName { ^"dk_corpussampler_%_%_%_%".format(corpus.tree.id, numDims, numNeighbours, numVoices).asSymbol }
+	defName { ^"dk_corpussampler_%_%_%_%_%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue).asSymbol }
 
 	makeDef {
 		var nF = 256 * DataKnot.srMultiplier(server.sampleRate);
@@ -64,8 +64,12 @@ DKCorpusSampler {
 
 			#recSig, trig, gate = DKAnalyzer.buildFront(InFeedback.ar(in), InFeedback.ar(in2),
 				inputMode, sensitivity, floor, lockout, active);
-			#startK, goK = DKAnalyzer.buildRecorder(recSig, trig, rec, nF);
-			#vals, done = DKDescriptors.buildChain(rec, startK, nF, goK, bufs, fft);
+			if(DKDescriptors.useFrameAnalysis) {
+				#vals, done = DKDescriptors.buildFrame(recSig, trig, nF, 256, DataKnot.srMultiplier(server.sampleRate));
+			} {
+				#startK, goK = DKAnalyzer.buildRecorder(recSig, trig, rec, nF);
+				#vals, done = DKDescriptors.buildChain(rec, startK, nF, goK, bufs, fft);
+			};
 
 			// scale the input the same way the corpus is scaled
 			query = n.collect { |i| (Select.kr(sel[i], vals) - median[i]) / range[i] * weights[i] };

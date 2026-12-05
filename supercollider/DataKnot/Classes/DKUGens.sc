@@ -117,3 +117,26 @@ DKResonBank : DKMultiOut {
 	*numOuts { ^2 }
 	*ar { |in, bufnum, numResonators = 0, qScale = 1| ^this.multiNew('audio', in, bufnum, numResonators, qScale) }
 }
+
+
+// Data Knot onset analyses computed in the audio thread (DataKnotAnalysis plugin), same values as the
+// FluidBuf* chains of DKDescriptors / DKMelBands / DKMFCC / DKSpectralShape / DKSines / DKKitchenSink.
+// type: 0 descriptors (8 values), 1 mel bands (40), 2 mfcc (104), 3 spectral shape (9), 4 sines (64),
+// 5 kitchen sink (152). The analysis runs in the control block where the numFrames samples after the
+// trigger have been received. Returns [values (Array), done trigger]
+DKFrameAnalysis : MultiOutUGen {
+	*kr { |in, trig, numFrames = 256, type = 0, realtime = 1, spectral = #[256, 64, 512], pitch = #[256, 64, 256], sinePad = 2|
+		var outs = this.multiNew('control', in, trig, numFrames, type, realtime, *(spectral ++ pitch ++ [sinePad]));
+		^[outs.drop(-1), outs.last]
+	}
+	*numValuesFor { |type| ^#[8, 40, 104, 9, 64, 152][type] }
+	init { |...args|
+		inputs = args;
+		^this.initOutputs(this.class.numValuesFor(args[3].asInteger) + 1, rate)
+	}
+	checkInputs {
+		if(inputs[0].rate != \audio) { ^"DKFrameAnalysis: the input must be audio rate" };
+		^this.checkValidInputs
+	}
+	*available { ^(DataKnot.quarkPath +/+ "Plugins/DataKnotAnalysis.*").pathMatch.notEmpty }
+}

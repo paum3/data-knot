@@ -219,8 +219,14 @@ DKConcatSynth {
 			var clock = TDuty.ar(Dwhite(1 - (0.33 * random.clip(0, 1)), 1 + (0.33 * random.clip(0, 1))) * period) * (active > 0);
 			var startK, goK, vals, done, q, writes, numFound, cand, pick, off, gLoud, gPitch, play, gain, r, dur, sr;
 			DKDescriptors.bufferKeys.do { |key| bufs[key] = NamedControl.kr(key, 0) };
-			#startK, goK = DKAnalyzer.buildRecorder(sig, clock, rec, nF, true);
-			#vals, done = DKDescriptors.buildChain(rec, startK, nF, goK, bufs, fft);
+			if(DKDescriptors.useFrameAnalysis) {
+				// concat analysis: 2048 samples, fft 1024 256 1024 (relative to 44.1k)
+				#vals, done = DKFrameAnalysis.kr(sig, clock, nF, 0, 1, fft[\spectral], fft[\pitch], 2);
+				vals = DKDescriptors.postFrame(vals);
+			} {
+				#startK, goK = DKAnalyzer.buildRecorder(sig, clock, rec, nF, true);
+				#vals, done = DKDescriptors.buildChain(rec, startK, nF, goK, bufs, fft);
+			};
 			q = 8.collect { |i| (vals[i] - mean[i]) / std[i] * w[i] };
 			writes = q.collect { |v, i| BufWr.kr(v, queryBuf, i, 0) };
 			numFound = tree.kr(done + writes.collect { |x| x.abs.min(0) }.sum, queryBuf, resultBuf, k, radius, lookup);

@@ -64,6 +64,7 @@ DKSpectralShape : DKAnalyzer {
 
 	type { ^\spectralshape }
 	numValues { ^9 }
+	*frameType { ^3 }
 	valueNames { ^this.class.names }
 	*names { ^#[\centroid, \spread, \skewness, \kurtosis, \rolloff_low, \rolloff_mid, \rolloff_high, \flatness, \crest] }
 
@@ -141,6 +142,8 @@ DKMultiAnalyzer : DKAnalyzer {
 
 DKKitchenSink : DKMultiAnalyzer {
 	*components { ^[DKDescriptors, DKMelBands, DKMFCC] }
+	*frameType { ^5 }
+	*postFrame { |v| ^v.copy.put(6, Select.kr(v[6] < 0, [v[6], DataKnot.pitchFloor])) }
 	loudnessIndex { ^0 }
 
 	// (descriptors: [...8], melbands: [...40], mfcc: [...104])
