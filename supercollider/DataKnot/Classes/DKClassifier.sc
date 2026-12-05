@@ -138,6 +138,34 @@ DKClassifier {
 		});
 	}
 
+	// ---------------------------------------------------------------------------------
+	// server side classification (no round trip through the language)
+
+	// the model used on the server
+	model { ^if(type == \mlp and: { mlpTrained }) { mlp } { knn } }
+
+	// class names in the order of the indices the server side query outputs (action receives the Array)
+	serverLabels { |action|
+		forkIfNeeded {
+			var order, cond = CondVar(), done = false;
+			if(type == \mlp and: { mlpTrained }) {
+				mlp.dump { |d| order = d["labels"]["labels"].collect(_.asString); done = true; cond.signalOne };
+				cond.wait { done };
+			} {
+				// FluidLabelSetEncoder: labels in order of first appearance, ids in (string) sorted order
+				order = List.new;
+				labels.keys.asArray.sort { |a, b| a.asString < b.asString }.do { |id|
+					if(order.includesEqual(labels[id]).not) { order.add(labels[id]) }
+				};
+				order = order.asArray;
+			};
+			action.value(order);
+		}
+	}
+
+	// the query UGen: writes the class index (see serverLabels) into outBuffer (1 frame) when triggered
+	kr { |trig, inBuffer, outBuffer| ^this.model.kr(trig, inBuffer, outBuffer) }
+
 	// classify every result of an analyzer, e.g. DKClassifier.listen(DKMFCC(s), { |label| label.postln })
 	listen { |analyzer, action|
 		analyzer.action = { |values| this.predict(values, action) };

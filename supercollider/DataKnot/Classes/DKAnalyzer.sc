@@ -29,6 +29,9 @@ DKAnalyzer {
 	// how the analysis is triggered: \amplitude (dk.onset~), \spectral (dk.spectralonset~),
 	// \trigger (external triggers on trigIn, dk.triggerframe~), \clock (every clockPeriod samples, dk.realtimeframe~)
 	var <onsetMode = \amplitude, <trigIn, <clockPeriod = 512, <>history = 1, <threshold = -120, historyValues;
+	// optional server side processing of the results: { |values, done| ... ^[replyValues, replyTrigger] }
+	// (used by DKClassAnalyzer to classify in the same synth). Set before start
+	var <>serverFunc, <>serverKey;
 
 	*initClass { defCache = IdentitySet.new; }
 
@@ -138,7 +141,7 @@ DKAnalyzer {
 		^rising * Delay1.kr(armed)
 	}
 
-	defName { ^"dk_%_%_%_%_%".format(this.type, numFrames, mult, onsetMode, this.class.useFrameAnalysis.binaryValue).asSymbol }
+	defName { ^"dk_%_%_%_%_%%".format(this.type, numFrames, mult, onsetMode, this.class.useFrameAnalysis.binaryValue, serverKey !? { "_" ++ serverKey } ? "").asSymbol }
 
 	// change how the analysis is triggered (restarts the synth). mode: \amplitude, \spectral, \trigger, \clock
 	// trigger: an audio/control bus with triggers (for \trigger), period: clock period in samples (for \clock)
@@ -177,6 +180,7 @@ DKAnalyzer {
 			done = result[1];
 
 			vals.do { |v, i| BufWr.kr(v, out, i, 0) };
+			if(serverFunc.notNil) { #vals, done = serverFunc.value(vals, done) };
 			SendReply.kr(done, '/dk/analysis', vals, replyID);
 			Out.ar(trigOut, [trig, gate, T2A.ar(done)]);
 		})
