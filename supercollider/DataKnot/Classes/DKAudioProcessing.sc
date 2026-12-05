@@ -427,7 +427,7 @@ DKSampler {
 	play { |buf, inputLoudness, sampleLoudness ...extra|
 		var p = params.copy.putPairs(extra);
 		var comp = if(inputLoudness.notNil and: { sampleLoudness.notNil }) {
-			((inputLoudness - sampleLoudness) * p[\loudnessComp] * 0.01).clip(-36, 24).dbamp
+			DKSpectralComp.loudnessGain(inputLoudness, sampleLoudness, p[\loudnessComp])
 		} { 1 };
 		^Synth(if(buf.numChannels == 1) { \dk_sampler1 } { \dk_sampler2 }, [out: out, buf: buf, rate: p[\speed] * 0.01, startFrac: (p[\start] * 0.01).clip(0, 0.5),
 			lenFrac: (p[\length] * 0.01).clip(0.001, 1), fadeIn: p[\fadeIn] * 0.01, fadeOut: p[\fadeOut] * 0.01,

@@ -240,7 +240,7 @@ DKCorpusClusterSampler {
 			entry = BufRd.kr(1, table, best * (mp + 1) + 1 + pick, 0, 0);
 			bufnum = BufRd.kr(1, entries, entry * 2, 0, 0);
 			sampleLoud = BufRd.kr(1, entries, entry * 2 + 1, 0, 0);
-			gain = ((vals[0] - sampleLoud) * loudnessComp * 0.01).clip(-36, 24).dbamp;
+			gain = DKSpectralComp.loudnessGain(vals[0], sampleLoud, loudnessComp);
 			n = PulseCount.kr(play);
 			voices = nv.collect { |v|
 				var vt = play * (((n - 1) % nv) |==| v);

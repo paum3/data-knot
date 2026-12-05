@@ -13,14 +13,14 @@ DKCorpusSampler {
 	var <params;
 	var <numNeighbours, <numVoices, <target, <addAction;
 	var <synth, <recBuffer, <buffers, <resultBuffer, <queryBuffer, <trigBus, <uid, oscFunc;
-	var <isRunning = false, <lastMatch, <lastValues, <numDims;
+	var <isRunning = false, <lastMatch, <lastValues, <numDims, melTableBuffer;
 
 	*new { |server, corpus, in, out = 0, action, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, in2,
 		numNeighbours = 5, roundRobin = 1, loudnessComp = 50, amp = 1, rate = 1, numVoices = 8,
 		target, addAction = \addToTail, autoStart = true|
 		^super.new.init(server, corpus, in, out, action, in2, numNeighbours, numVoices, target, addAction,
 			(sensitivity: sensitivity, floor: floor, lockout: lockout, inputMode: inputMode,
-				roundRobin: roundRobin, loudnessComp: loudnessComp, amp: amp, rate: rate, active: 1),
+				roundRobin: roundRobin, loudnessComp: loudnessComp, amp: amp, rate: rate, active: 1, spectralComp: 0),
 			autoStart)
 	}
 
@@ -42,7 +42,15 @@ DKCorpusSampler {
 
 	inputMode { ^params[\inputMode] }
 
-	defName { ^"dk_corpussampler_%_%_%_%_%%%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue, if(this.inputMode == 6) { "_c" } { "" }, if(corpus.isPredicted) { "_p" ++ UniqueID.next } { "" }).asSymbol }
+	defName { ^"dk_corpussampler_%_%_%_%_%%%%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue, if(this.inputMode == 6) { "_c" } { "" }, if(corpus.isPredicted) { "_p" ++ UniqueID.next } { "" }, if(params[\spectralComp] != 0) { "_s" } { "" }).asSymbol }
+
+	// table of the 40 mel bands of every entry (indexed by id), for spectral compensation
+	prMelTable {
+		var maxId = corpus.ids.collect(_.asInteger).maxItem;
+		var t = Array.fill((maxId + 1) * 40, 0);
+		corpus.ids.do { |id| corpus.coll[id] !? { |c| c[0..39].do { |v, b| t[id.asInteger * 40 + b] = v } } };
+		^t
+	}
 
 	makeDef {
 		var nF = 256 * DataKnot.srMultiplier(server.sampleRate);
@@ -53,6 +61,12 @@ DKCorpusSampler {
 		var csel = corpus.selection, cw = corpus.weights;
 		// (a stereo buffer for the voices before their first note: PlayBuf would use buffer 0 otherwise)
 		var silentBuf = corpus.buffers !? { corpus.buffers.first.bufnum } ? 0;
+		var useSpectral = params[\spectralComp] != 0 and: { DKDescriptors.useFrameAnalysis } and: {
+			// the per voice EQs need many wire buffers
+			(server.options.numWireBufs >= 512).or {
+				"DKCorpusSampler: spectral compensation needs s.options.numWireBufs = 512 (or more, set before booting)".warn; false
+			}
+		};
 
 		^SynthDef(this.defName, { |in = 0, in2 = 0, out = 0, trigOut, rec, queryBuf, resultBuf,
 			sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1,
@@ -65,6 +79,7 @@ DKCorpusSampler {
 			var weights = NamedControl.kr(\weights, 1 ! n);
 			var recSig, trig, gate, startK, goK, vals, done, query, writes, queryTrig, numFound, dep;
 			var cand, lastId, useAlt, altIdx, chosen, id, bufnum, sampleLoud, playTrig, gain, count, voices;
+			var inMel, sampleId, specGains, melTable = NamedControl.kr(\melTable, -1), spectralComp = NamedControl.kr(\spectralComp, 0);
 
 			DKDescriptors.bufferKeys.do { |key| bufs[key] = NamedControl.kr(key, 0) };
 
@@ -106,20 +121,28 @@ DKCorpusSampler {
 			sampleLoud = Select.kr(chosen, cand.collect(_[2]));
 			LocalOut.kr(Latch.kr(id, playTrig));
 
-			// loudness compensation (0-100 %): move the sample's loudness towards the input's
-			gain = ((vals[0] - sampleLoud) * loudnessComp * 0.01).clip(-36, 24).dbamp;
+			// loudness compensation (-100..100 %), as in dk.playbackcore~
+			gain = DKSpectralComp.loudnessGain(vals[0], sampleLoud, loudnessComp);
+			if(useSpectral) {
+				inMel = DKFrameAnalysis.kr(recSig, trig, nF, 1, 1, fft[\spectral], fft[\pitch])[0];
+				sampleId = Select.kr(chosen, cand.collect(_[0]));
+				specGains = DKSpectralComp.gains(40.collect { |b| BufRd.kr(1, melTable, sampleId * 40 + b, 0, 0) }, inMel, spectralComp);
+			};
 
 			count = PulseCount.kr(playTrig);
-			voices = nv.collect { |v|
+			voices = 0;
+			nv.do { |v|
 				var vt = playTrig * (((count - 1) % nv) |==| v);
 				var b = Select.kr(PulseCount.kr(vt) > 0, [silentBuf, Latch.kr(bufnum, vt)]);
 				var g = Latch.kr(gain, vt);
 				var r = Latch.kr(rate, vt);
 				var dur = (BufDur.kr(b) / r.abs.max(0.01)).max(0.01);
 				var env = EnvGen.kr(Env([0, 1, 1, 0], [0.001, (dur - 0.006).max(0), 0.005]), vt);
-				PlayBuf.ar(2, b, r * BufRateScale.kr(b), vt) * env * g
+				var sig = PlayBuf.ar(2, b, r * BufRateScale.kr(b), vt) * env * g;
+				if(useSpectral) { sig = DKSpectralComp.ar(sig, specGains.collect { |x| Latch.kr(x, vt) }) };
+				voices = sig + voices;
 			};
-			Out.ar(out, voices.sum * amp);
+			Out.ar(out, voices * amp);
 			Out.ar(trigOut, [trig, gate, T2A.ar(playTrig)]);
 			SendReply.kr(playTrig, '/dk/sampler', [id, chosen] ++ vals, replyID);
 		})
@@ -159,9 +182,14 @@ DKCorpusSampler {
 		def = this.makeDef;
 		def.add;
 		if(this.inputMode == 6) { DataKnot.correctionBuffer(server) };
+		if(params[\spectralComp] != 0) {
+			melTableBuffer !? { melTableBuffer.free };
+			melTableBuffer = Buffer.loadCollection(server, this.prMelTable);
+		};
 		server.sync;
 		synth = Synth(def.name, [
 			correctionBuf: if(this.inputMode == 6) { DataKnot.correctionBuffer(server).bufnum } { -1 },
+			melTable: melTableBuffer !? (_.bufnum) ? -1,
 			in: in.asBus.index, in2: in2.asBus.index, out: out.asBus.index, trigOut: trigBus,
 			rec: recBuffer, queryBuf: queryBuffer, resultBuf: resultBuffer, replyID: uid
 		] ++ this.prScalingArgs ++ params.asKeyValuePairs ++ buffers.asKeyValuePairs.collect(_.asUGenInput),
@@ -216,6 +244,12 @@ DKCorpusSampler {
 	active_ { |v| this.set(\active, v) }
 	roundRobin_ { |v| this.set(\roundRobin, v) }
 	loudnessComp_ { |v| this.set(\loudnessComp, v) }
+	// spectral compensation (-100..100 %): EQ every sample towards the spectrum of the input (needs DataKnotAnalysis)
+	spectralComp_ { |v|
+		var rebuild = (params[\spectralComp] != 0) != (v != 0);
+		params[\spectralComp] = v;
+		if(rebuild and: { isRunning }) { forkIfNeeded { this.prStartSynth } } { this.set(\spectralComp, v) }
+	}
 	amp_ { |v| this.set(\amp, v) }
 	rate_ { |v| this.set(\rate, v) }
 
@@ -231,5 +265,44 @@ DKCorpusSampler {
 		buffers !? { buffers.do(_.free) };
 		trigBus !? { trigBus.free };
 		recBuffer = queryBuffer = resultBuffer = buffers = trigBus = nil;
+	}
+}
+
+
+// loudness and spectral compensation of dk.playbackcore~ (dk.sampler~, dk.corpusplayer~, dk.corpussampler~)
+DKSpectralComp {
+	// crossover frequencies of dk.crossbank~
+	*freqs { ^#[529.077564, 978.178105, 1579.147714, 2389.46925, 3484.143034, 4963.905159, 6964.738591] }
+
+	// loudness compensation (-100..100 %): 100 = the sample gets the loudness of the input, 0 = unchanged,
+	// -100 = inverted. Works on numbers and UGens
+	*loudnessGain { |inputLoudness, sampleLoudness, amount = 50|
+		var a = (inputLoudness - sampleLoudness).dbamp;
+		var f = (100 - amount.clip(-100, 100)) / 200;
+		^(a + (f * 2 * (1 - a))).abs.clip(0.01, 4)
+	}
+
+	// 8 band gains (amplitudes) that EQ a sample with mel bands `source` towards `target` (40 values each)
+	// amount: -100..100 %
+	*gains { |source, target, amount = 0|
+		var v = target.collect { |t, i| t / (source[i] + 0.2) };
+		var norm = (v * source).sum / source.sum.max(1e-9);
+		var db = v.collect { |x| (x / norm.max(1e-9)).max(1e-6).ampdb };
+		var ext = db[0..3].reverse ++ db ++ db[36..39].reverse;
+		var smooth = (0..43).collect { |i| ext[i..i + 4].sum / 5 };
+		var s40 = smooth[4..43];
+		var g8 = s40.clump(5).collect { |x| x.sum / 5 };
+		^g8.collect { |g| (g * amount * 0.01).clip(-24, 24).dbamp }
+	}
+
+	// 8 band crossover EQ (stereo or mono signal)
+	*ar { |sig, gains|
+		// summed band by band, so few signals are alive at the same time (wire buffers)
+		var rest = sig, acc = 0;
+		this.freqs.do { |f, i|
+			acc = (LPF.ar(LPF.ar(rest, f), f) * gains[i]) + acc;
+			rest = HPF.ar(HPF.ar(rest, f), f);
+		};
+		^(rest * gains[7]) + acc
 	}
 }

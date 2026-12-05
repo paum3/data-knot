@@ -18,6 +18,8 @@ DKCorpus {
 
 	var <server, <path, <meta, <datasets, <normalizedDatasets, <scaledDatasets, <fits, <coll, <ids;
 	var <files, <buffers, <samplesFolder;
+	// corpora made from one long file: id -> [start, duration] in ms (dk.corpuscreate's buffer_coll)
+	var <segments, <sourceFile;
 	var <timescale = \short, <selection, <weights, <filter;
 	var <tree, <matchSet, <lookupSet, <activeIds, <queryBuffer;
 	var <median, <range;
@@ -76,8 +78,14 @@ DKCorpus {
 			fits = DKJSON.numify(raw["fits"] ? Dictionary.new);
 			coll = DKJSON.numify(data["coll"] ? Dictionary.new);
 			ids = coll.keys.asArray.sort { |a, b| a.asInteger < b.asInteger };
-			samplesFolder = this.prFindSamples;
-			files = samplesFolder !? { DataKnot.soundFilesIn(samplesFolder) } ?? { [] };
+			segments = data["buffer_coll"] !? { |b| var d = DKJSON.numify(b); if(d.size > 0) { d } };
+			if(segments.notNil) {
+				sourceFile = this.prFindSourceFile;
+				files = sourceFile !? { ids.collect { sourceFile } } ?? { [] };
+			} {
+				samplesFolder = this.prFindSamples;
+				files = samplesFolder !? { DataKnot.soundFilesIn(samplesFolder) } ?? { [] };
+			};
 			if(files.size != ids.size) {
 				"DKCorpus: corpus has % entries but % sound files were found in %".format(ids.size, files.size, samplesFolder).warn;
 			};
@@ -114,6 +122,18 @@ DKCorpus {
 		^nil
 	}
 
+	prFindSourceFile {
+		var saved = meta !? { meta["file"] !? { meta["file"]["path"] } };
+		var candidates = List.new;
+		saved !? {
+			candidates.add(DataKnot.resolvePath(saved));
+			path !? { candidates.add(PathName(path).pathOnly +/+ PathName(saved).fileName) };
+		};
+		candidates.do { |c| if(File.exists(c) and: { PathName(c).isFile }) { ^c } };
+		"DKCorpus: could not find the sound file of this corpus (tried %)".format(candidates.asArray).warn;
+		^nil
+	}
+
 	samplesFolder_ { |folder, action|
 		samplesFolder = folder.standardizePath;
 		files = DataKnot.soundFilesIn(samplesFolder);
@@ -127,8 +147,16 @@ DKCorpus {
 		buffers = files.collect { |file, i|
 			var sf = SoundFile.openRead(file);
 			var chans = sf !? { var n = sf.numChannels; sf.close; n } ? 1;
+			var sr = sf !? { sf.sampleRate } ? 44100;
+			var seg = segments !? { segments[ids[i]] };
 			if(i % 32 == 31) { server.sync };
-			Buffer.readChannel(server, file, channels: if(chans == 1) { [0, 0] } { [0, 1] })
+			if(seg.notNil) {
+				// one segment of the source file
+				Buffer.readChannel(server, file, (seg[0] * 0.001 * sr).round.asInteger, (seg[1] * 0.001 * sr).round.asInteger.max(1),
+					channels: if(chans == 1) { [0, 0] } { [0, 1] })
+			} {
+				Buffer.readChannel(server, file, channels: if(chans == 1) { [0, 0] } { [0, 1] })
+			}
 		};
 		server.sync;
 	}
@@ -344,7 +372,8 @@ DKCorpus {
 	// analysis (dk.corpuscreate)
 	// ---------------------------------------------------------------------------------
 
-	analyze { |folder, action, savePath, info, progress|
+	// folder: a folder of samples, or one sound file which is cut into segments at its onsets (slice: true)
+	analyze { |folder, action, savePath, info, progress, slice = true, sliceSensitivity = 25|
 		forkIfNeeded {
 			var start = Main.elapsedTime;
 			var allFiles, results;
@@ -353,6 +382,15 @@ DKCorpus {
 			allFiles = if(File.type(folder) == \directory) { DataKnot.soundFilesIn(folder) } { [folder] };
 			allFiles.isEmpty.if { Error("DKCorpus: no sound files in %".format(folder)).throw };
 			samplesFolder = if(File.type(folder) == \directory) { folder } { PathName(folder).pathOnly };
+			segments = nil; sourceFile = nil;
+			if(File.type(folder) != \directory and: { slice }) {
+				// one long file: cut it into segments at its onsets (dk.sliceloop)
+				sourceFile = folder;
+				segments = DKCorpusAnalysis.sliceFile(server, folder, sliceSensitivity);
+				ids = segments.keys.asArray.sort { |a, b| a.asInteger < b.asInteger };
+				allFiles = ids.collect { folder };
+				"DKCorpus: % segments in %".format(ids.size, PathName(folder).fileName).postln;
+			};
 			files = allFiles;
 			files.collect { |f| var sf = SoundFile.openRead(f); var m = DataKnot.srMultiplier(sf !? { sf.sampleRate } ? 44100); sf !? { sf.close }; m }
 				.asSet.do { |m| DKCorpusAnalysis.addDefs(server, m) };
@@ -361,7 +399,7 @@ DKCorpus {
 			"DKCorpus: analyzing % files...".format(files.size).postln;
 			this.loadBuffers;
 			results = files.collect { |file, i|
-				var r = DKCorpusAnalysis.analyzeFile(server, file, buffers[i]);
+				var r = DKCorpusAnalysis.analyzeFile(server, file, buffers[i], segments !? { buffers[i].numFrames });
 				progress.value((i + 1) / files.size, i + 1, file);
 				r
 			};
@@ -398,7 +436,7 @@ DKCorpus {
 			"header" -> "Corpus Sampler Analysis",
 			"info" -> Dictionary[
 				"artist" -> (info[\artist] ? "*"),
-				"title" -> (info[\title] ?? { PathName(samplesFolder.withoutTrailingSlash).fileName }),
+				"title" -> (info[\title] ?? { sourceFile !? { PathName(sourceFile).fileNameWithoutExtension } ?? { PathName(samplesFolder.withoutTrailingSlash).fileName } }),
 				"description" -> (info[\description] ? "*"),
 				"date_created" -> (info[\dateCreated] ? "*"),
 				"date_analyzed" -> DataKnot.timeStamp,
@@ -406,8 +444,8 @@ DKCorpus {
 				"comment" -> (info[\comment] ? "Analyzed with Data Knot for SuperCollider %".format(DataKnot.version))
 			],
 			"file" -> Dictionary[
-				"path" -> (samplesFolder.withTrailingSlash),
-				"isfolder" -> 1,
+				"path" -> (sourceFile ?? { samplesFolder.withTrailingSlash }),
+				"isfolder" -> sourceFile.isNil.binaryValue,
 				"num_samples" -> results.size,
 				"sample_rates" -> results.collect(_[\sampleRate]).asSet.asArray.sort.collect(_.asInteger),
 				"channels" -> results.collect(_[\channels]).maxItem.asInteger,
@@ -489,7 +527,7 @@ DKCorpus {
 				"normalized_datasets" -> wrap.(normalizedDatasets),
 				"scaled_datasets" -> wrap.(scaledDatasets),
 				"coll" -> coll,
-				"buffer_coll" -> Dictionary.new
+				"buffer_coll" -> (segments ?? { Dictionary.new })
 			],
 			"fits" -> fits
 		]
@@ -560,9 +598,39 @@ DKCorpusAnalysis {
 	}
 
 	// returns an Event with all the analysis of one file (call inside a Routine, after addDefs)
-	*analyzeFile { |server, file, buffer|
+	// onsets of a sound file (FluidBufAmpSlice with dk.sliceloop's settings), each moved back to the quietest of
+	// the 16 samples before it (zero crossing lookback). Returns id -> [start, duration] in ms
+	*sliceFile { |server, path, sensitivity = 25|
+		var sf = SoundFile.openRead(path), sr = sf.sampleRate, frames = sf.numFrames, mult = DataKnot.srMultiplier(sr);
+		var src, idx = Buffer(server), cond = CondVar(), done = false, points, data, th = DataKnot.sensitivityToThresholds(sensitivity);
+		var starts, out = Dictionary.new;
+		sf.close;
+		src = Buffer.readChannel(server, path, channels: [0]);
+		server.sync;
+		FluidBufAmpSlice.processBlocking(server, src, indices: idx, fastRampUp: 3 * mult, fastRampDown: 383 * mult,
+			slowRampUp: 2205 * mult, slowRampDown: 2205 * mult, onThreshold: th[0], offThreshold: th[1], floor: -70,
+			minSliceLength: 3528 * mult, highPassFreq: 2000, action: { done = true; cond.signalOne });
+		cond.wait { done };
+		idx.updateInfo; server.sync;
+		idx.loadToFloatArray(action: { |a| points = a; cond.signalOne }); cond.wait { points.notNil };
+		src.loadToFloatArray(action: { |a| data = a; cond.signalOne }); cond.wait { data.notNil };
+		starts = points.asArray.collect { |p|
+			var best = p.asInteger, bestV = inf;
+			((p.asInteger - 16).max(0) .. p.asInteger.min(frames - 1)).do { |i| if(data[i].abs <= bestV) { bestV = data[i].abs; best = i } };
+			best
+		}.asSet.asArray.sort;
+		if(starts.isEmpty) { starts = [0] };
+		starts.do { |st, i|
+			var end = starts[i + 1] ? frames;
+			out[(i + 1).asString] = [st / sr * 1000, (end - st) / sr * 1000];
+		};
+		[src, idx].do(_.free);
+		^out
+	}
+
+	*analyzeFile { |server, file, buffer, numFrames|
 		var sf = SoundFile.openRead(file);
-		var sr = sf.sampleRate, frames = sf.numFrames, chans = sf.numChannels;
+		var sr = sf.sampleRate, frames = numFrames ? sf.numFrames, chans = sf.numChannels;
 		var mult = DataKnot.srMultiplier(sr);
 		var cond = CondVar(), pending = 0;
 		var result = (descriptors: Dictionary.new, melbands: Dictionary.new, mfccs: Dictionary.new);

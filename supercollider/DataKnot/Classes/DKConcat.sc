@@ -236,7 +236,7 @@ DKConcatSynth {
 			off = Select.kr(pick, cand.collect(_[0]));
 			gLoud = Select.kr(pick, cand.collect(_[1]));
 			gPitch = Select.kr(pick, cand.collect(_[2]));
-			gain = ((vals[0] - gLoud) * loudnessComp * 0.01).clip(-36, 24).dbamp;
+			gain = DKSpectralComp.loudnessGain(vals[0], gLoud, loudnessComp);
 			r = speed * 0.01 * ((vals[6] - gPitch) * pitchComp * 0.01).clip(-24, 24).midiratio;
 			sr = BufSampleRate.kr(buf);
 			dur = period * size * 0.01 * 1.5;
