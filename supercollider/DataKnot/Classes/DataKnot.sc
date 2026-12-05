@@ -14,6 +14,7 @@ DataKnot {
 
 	// MIDI value Data Knot uses to replace "no pitch" (= 40 Hz)
 	classvar <pitchFloor = 27.487;
+	classvar correctionBuffers;
 
 	// per-sample-rate coefficients of the input filters used by dk.onset~ (copied from the Max patches)
 	// contact mic / drum trigger: high shelf boost + high pass, two biquads (Max cascade~ format)
@@ -126,6 +127,18 @@ DataKnot {
 		}.collect(_.fullPath)
 	}
 
+	// impulse response that corrects the sound of a Sensory Percussion sensor (input mode 6), one per server
+	*correctionBuffer { |server|
+		server = server ? Server.default;
+		correctionBuffers = correctionBuffers ? IdentityDictionary.new;
+		^correctionBuffers[server] ?? {
+			correctionBuffers[server] = Buffer.readChannel(server,
+				this.mediaPath +/+ "Impulse Responses/correctionSensoryPercussion.wav", channels: [0]);
+			ServerQuit.add({ correctionBuffers.removeAt(server) }, server);
+			correctionBuffers[server]
+		}
+	}
+
 	*timeStamp {
 		var d = Date.localtime;
 		^"%-%-% / %:%:%".format(
@@ -146,12 +159,21 @@ DataKnot {
 // Minimal JSON helpers.
 // sclang's parseJSONFile returns every number as a String, these helpers convert back and forth.
 DKJSON {
+	classvar <>chunkSize = 200000;
 
 	*read { |path|
+		var text;
 		path = path.standardizePath;
 		File.exists(path).not.if { Error("DKJSON: file not found: %".format(path)).throw };
-		// parseJSONFile is newer, JSON is valid YAML so parseYAMLFile works on older versions
-		^if(path.respondsTo(\parseJSONFile)) { path.parseJSONFile } { path.parseYAMLFile }
+		text = File.readAllString(path);
+		// small files in one go; big ones in pieces: parsing a big .json in one call can crash sclang
+		// (3.13), and many small parses are also faster
+		^if(text.size < chunkSize) { this.prParse(text) } { DKJSONReader(text).read }
+	}
+
+	*prParse { |str|
+		// parseJSON is newer, JSON is valid YAML so parseYAML works on older versions
+		^if(str.respondsTo(\parseJSON)) { str.parseJSON } { str.parseYAML }
 	}
 
 	// recursively convert numeric strings to Floats (keys stay strings)
@@ -243,5 +265,107 @@ DKJSON {
 		var cols = 0;
 		dict.keysValuesDo { |k, v| d.put(k.asString, v.asArray.collect(_.asFloat)); cols = v.size };
 		^Dictionary["cols" -> cols, "data" -> d]
+	}
+}
+
+
+// reads a big .json document piece by piece (objects bigger than DKJSON.chunkSize are split into groups of
+// members that are parsed separately)
+DKJSONReader {
+	var text, curlyOpen, curlyClose, squareOpen, squareClose;
+
+	*new { |text| ^super.newCopyArgs(text).init }
+
+	init {
+		curlyOpen = text.findAll("{") ? [];
+		curlyClose = text.findAll("}") ? [];
+		squareOpen = text.findAll("[") ? [];
+		squareClose = text.findAll("]") ? [];
+	}
+
+	read {
+		var s = this.skipWS(0);
+		^this.value(s, this.valueEnd(s))
+	}
+
+	// index of the first element > pos (binary search)
+	prAfter { |arr, pos|
+		var lo = 0, hi = arr.size;
+		while { lo < hi } { var mid = (lo + hi) div: 2; if(arr[mid] > pos) { hi = mid } { lo = mid + 1 } };
+		^lo
+	}
+
+	prMatch { |pos, opens, closes|
+		var i = this.prAfter(opens, pos), j = this.prAfter(closes, pos), depth = 1;
+		while { true } {
+			if(i < opens.size and: { opens[i] < closes[j] }) { depth = depth + 1; i = i + 1 } {
+				depth = depth - 1;
+				if(depth == 0) { ^closes[j] };
+				j = j + 1;
+			}
+		}
+	}
+
+	skipWS { |p| while { p < text.size and: { text[p].isSpace or: { text[p] == $, } } } { p = p + 1 }; ^p }
+
+	stringEnd { |p|
+		var q = p;
+		while { q = text.find("\"", offset: q + 1); q.notNil and: { text[q - 1] == $\\ } } {};
+		^q
+	}
+
+	valueEnd { |p|
+		^switch(text[p],
+			${, { this.prMatch(p, curlyOpen, curlyClose) },
+			$[, { this.prMatch(p, squareOpen, squareClose) },
+			$", { this.stringEnd(p) },
+			{
+				var q = p;
+				while { q < text.size and: { ",}]".includes(text[q]).not } } { q = q + 1 };
+				q - 1
+			}
+		)
+	}
+
+	value { |s, e|
+		var d, members, chunk, flush;
+		if((e - s) < DKJSON.chunkSize or: { text[s] != ${ }) {
+			^DKJSON.prParse(text.copyRange(s, e))
+		};
+		// big object: parse its members in groups
+		d = Dictionary.new;
+		members = this.members(s, e);
+		chunk = List.new;
+		flush = {
+			if(chunk.notEmpty) {
+				DKJSON.prParse("{" ++ text.copyRange(chunk.first[0], chunk.last[3]) ++ "}").keysValuesDo { |k, v| d[k] = v };
+				chunk = List.new;
+			}
+		};
+		members.do { |m|
+			// m: [keyStart, key, valueStart, valueEnd]
+			if((m[3] - m[2]) >= DKJSON.chunkSize) {
+				flush.value;
+				d[m[1]] = this.value(m[2], m[3]);
+			} {
+				if(chunk.notEmpty and: { (m[3] - chunk.first[0]) >= DKJSON.chunkSize }) { flush.value };
+				chunk.add(m);
+			}
+		};
+		flush.value;
+		^d
+	}
+
+	members { |s, e|
+		var out = List.new, p = s + 1;
+		while { p = this.skipWS(p); p < e and: { text[p] != $} } } {
+			var keyStart = p, keyEnd = this.stringEnd(p), key = text.copyRange(p + 1, keyEnd - 1);
+			var colon = text.find(":", offset: keyEnd), vs = colon + 1, ve;
+			while { text[vs].isSpace } { vs = vs + 1 };
+			ve = this.valueEnd(vs);
+			out.add([keyStart, key, vs, ve]);
+			p = ve + 1;
+		};
+		^out
 	}
 }

@@ -100,18 +100,22 @@ DKAnalyzer {
 	}
 
 	// recording + onset detection: returns [recordSignal, onsetTrigger, gate]
-	*buildFront { |in, in2, inputMode, sensitivity, floor, lockout, active, onsetMode = \amplitude, extTrig, clockPeriod = 512|
-		var mode = inputMode.clip(0, 5);
-		var filterMode = Select.kr(mode, [0, 1, 2, 1, 2, 0]);
-		var useSecondary = mode >= 3;
-		var recSig = Select.ar(useSecondary, [in, in2]);
+	// input modes: 0 primary input, 1 SP sensor, 2 contact mic, 3 SP sensor + air mic (secondary input),
+	// 4 contact mic + air mic (secondary input), 5 primary input + secondary input (recording),
+	// 6 SP sensor with mic correction (needs `correction`: the bufnum of DataKnot.correctionBuffer)
+	*buildFront { |in, in2, inputMode, sensitivity, floor, lockout, active, onsetMode = \amplitude, extTrig, clockPeriod = 512, correction|
+		var mode = inputMode.clip(0, 6);
+		var filterMode = Select.kr(mode, [0, 1, 2, 1, 2, 0, 1]);
+		// mode 6: the sensor convolved with the correction impulse response, like dk.sensorypercussionmiccorrection
+		var corrected = correction !? { DKConvolve.ar(in, correction, 2.5, 48000, 64) } ? in;
+		var recSig = Select.ar(mode, [in, in, in, in2, in2, in2, corrected]);
 		var onset = switch(onsetMode,
 			\spectral, { DKSpectralOnset.ar(DKInputFilter.ar(in, filterMode), sensitivity, lockout) },
 			\trigger, { var t = DKSynthUtil.trig(extTrig ? 0); [t, Trig1.ar(t, 0.05)] },
 			\clock, { var t = Impulse.ar(SampleRate.ir / clockPeriod.max(16)); [t, Trig1.ar(t, 0.01)] },
 			{ DKOnset.ar(in, sensitivity, floor, lockout, filterMode) }
 		);
-		^[recSig, onset[0] * (active > 0), onset[1]]
+		^[recSig, onset[0] * DKSynthUtil.gt(active, 0), onset[1]]
 	}
 
 	// records into the "double" rolling buffer and returns [analysis start frame, analysis trigger] (kr)
@@ -141,7 +145,7 @@ DKAnalyzer {
 		^rising * Delay1.kr(armed)
 	}
 
-	defName { ^"dk_%_%_%_%_%%".format(this.type, numFrames, mult, onsetMode, this.class.useFrameAnalysis.binaryValue, serverKey !? { "_" ++ serverKey } ? "").asSymbol }
+	defName { ^"dk_%_%_%_%_%%%".format(this.type, numFrames, mult, onsetMode, this.class.useFrameAnalysis.binaryValue, serverKey !? { "_" ++ serverKey } ? "", if(inputMode == 6) { "_c" } { "" }).asSymbol }
 
 	// change how the analysis is triggered (restarts the synth). mode: \amplitude, \spectral, \trigger, \clock
 	// trigger: an audio/control bus with triggers (for \trigger), period: clock period in samples (for \clock)
@@ -160,6 +164,7 @@ DKAnalyzer {
 		var keys = cls.bufferKeys;
 		var nF = numFrames * mult;
 		var fft = cls.fftSettings(numFrames, mult);
+		var useCorrection = inputMode == 6;
 		var oMode = onsetMode, period = clockPeriod * mult, trigRate = if(trigIn.notNil and: { trigIn.rate == \control }) { \kr } { \ar };
 		^SynthDef(this.defName, { |in = 0, in2 = 0, rec, out, trigOut, sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1, replyID = 0, extTrig = 0|
 			var bufs = Dictionary.new;
@@ -168,7 +173,8 @@ DKAnalyzer {
 			sig = InFeedback.ar(in);
 			sig2 = InFeedback.ar(in2);
 			#recSig, trig, gate = cls.buildFront(sig, sig2, inputMode, sensitivity, floor, lockout, active, oMode,
-				if(trigRate == \kr) { In.kr(extTrig) } { InFeedback.ar(extTrig) }, period);
+				if(trigRate == \kr) { In.kr(extTrig) } { InFeedback.ar(extTrig) }, period,
+				if(useCorrection) { NamedControl.kr(\correctionBuf, -1) });
 
 			if(cls.useFrameAnalysis) {
 				result = cls.buildFrame(recSig, trig, nF, numFrames, mult);
@@ -206,6 +212,7 @@ DKAnalyzer {
 			trigBus = Bus.audio(server, 3);
 			def = this.makeDef;
 			def.add;
+			if(inputMode == 6) { DataKnot.correctionBuffer(server) };
 			server.sync;
 			in = in ?? { server.options.numOutputBusChannels };
 			in2 = in2 ?? { in.asBus.index + 1 };
@@ -218,7 +225,8 @@ DKAnalyzer {
 			synth = Synth(def.name, [
 				in: in.asBus.index, in2: in2.asBus.index, rec: recBuffer ? 0, out: outBuffer, trigOut: trigBus,
 				sensitivity: sensitivity, floor: floor, lockout: lockout, inputMode: inputMode,
-				active: active, replyID: uid, extTrig: trigIn !? { trigIn.asBus.index } ? 0
+				active: active, replyID: uid, extTrig: trigIn !? { trigIn.asBus.index } ? 0,
+				correctionBuf: if(inputMode == 6) { DataKnot.correctionBuffer(server).bufnum } { -1 }
 			] ++ buffers.asKeyValuePairs.collect(_.asUGenInput), target ? server.defaultGroup, addAction);
 		}
 	}
@@ -241,7 +249,12 @@ DKAnalyzer {
 				\sensitivity, { sensitivity = v },
 				\floor, { floor = v },
 				\lockout, { lockout = v },
-				\inputMode, { inputMode = v },
+				\inputMode, {
+					// mode 6 needs a different synth
+					var restart = isRunning and: { (inputMode == 6) != (v == 6) };
+					inputMode = v;
+					if(restart) { this.free; this.start; ^this };
+				},
 				\active, { active = v.asInteger }
 			);
 		};

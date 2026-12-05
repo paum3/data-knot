@@ -214,6 +214,7 @@ DKCorpusClusterSampler {
 
 	makeDef {
 		var mult = DataKnot.srMultiplier(server.sampleRate), nF = 256 * mult, nv = numVoices, mp = maxPer, kmax = maxClusters;
+		var silentBuf = corpus.buffers !? { corpus.buffers.first.bufnum } ? 0;
 		var fft = DKDescriptors.fftSettings(256, mult);
 		^SynthDef("dk_clustersampler_%".format(uid).asSymbol, { |in = 0, in2 = 0, out = 0, trigOut, rec, table, entries,
 			sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1, loudnessComp = 50, amp = 1, rate = 1, replyID = 0|
@@ -243,7 +244,7 @@ DKCorpusClusterSampler {
 			n = PulseCount.kr(play);
 			voices = nv.collect { |v|
 				var vt = play * (((n - 1) % nv) |==| v);
-				var b = Latch.kr(bufnum, vt), g = Latch.kr(gain, vt), r = Latch.kr(rate, vt);
+				var b = Select.kr(PulseCount.kr(vt) > 0, [silentBuf, Latch.kr(bufnum, vt)]), g = Latch.kr(gain, vt), r = Latch.kr(rate, vt);
 				var dur = (BufDur.kr(b) / r.abs.max(0.01)).max(0.01);
 				var env = EnvGen.kr(Env([0, 1, 1, 0], [0.001, (dur - 0.006).max(0), 0.005]), vt);
 				PlayBuf.ar(2, b, r * BufRateScale.kr(b), vt) * env * g

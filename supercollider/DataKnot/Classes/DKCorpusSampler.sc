@@ -40,13 +40,19 @@ DKCorpusSampler {
 		if(autoStart) { this.start };
 	}
 
-	defName { ^"dk_corpussampler_%_%_%_%_%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue).asSymbol }
+	inputMode { ^params[\inputMode] }
+
+	defName { ^"dk_corpussampler_%_%_%_%_%%%".format(corpus.tree.id, numDims, numNeighbours, numVoices, DKDescriptors.useFrameAnalysis.binaryValue, if(this.inputMode == 6) { "_c" } { "" }, if(corpus.isPredicted) { "_p" ++ UniqueID.next } { "" }).asSymbol }
 
 	makeDef {
 		var nF = 256 * DataKnot.srMultiplier(server.sampleRate);
 		var fft = DKDescriptors.fftSettings(256, DataKnot.srMultiplier(server.sampleRate));
 		var tree = corpus.tree, lookup = corpus.lookupSet;
-		var k = numNeighbours, nv = numVoices, cols = 5, n = numDims;
+		var k = numNeighbours, nv = numVoices, cols = 5, n = corpus.selection.size;
+		var predicted = corpus.isPredicted, setup = corpus.setup, pw = corpus.predictedWeight, mr = corpus.matchRange;
+		var csel = corpus.selection, cw = corpus.weights;
+		// (a stereo buffer for the voices before their first note: PlayBuf would use buffer 0 otherwise)
+		var silentBuf = corpus.buffers !? { corpus.buffers.first.bufnum } ? 0;
 
 		^SynthDef(this.defName, { |in = 0, in2 = 0, out = 0, trigOut, rec, queryBuf, resultBuf,
 			sensitivity = 50, floor = -70, lockout = 30, inputMode = 0, active = 1,
@@ -63,7 +69,8 @@ DKCorpusSampler {
 			DKDescriptors.bufferKeys.do { |key| bufs[key] = NamedControl.kr(key, 0) };
 
 			#recSig, trig, gate = DKAnalyzer.buildFront(InFeedback.ar(in), InFeedback.ar(in2),
-				inputMode, sensitivity, floor, lockout, active);
+				inputMode, sensitivity, floor, lockout, active,
+				correction: if(this.inputMode == 6) { NamedControl.kr(\correctionBuf, -1) });
 			if(DKDescriptors.useFrameAnalysis) {
 				#vals, done = DKDescriptors.buildFrame(recSig, trig, nF, 256, DataKnot.srMultiplier(server.sampleRate));
 			} {
@@ -73,6 +80,12 @@ DKCorpusSampler {
 
 			// scale the input the same way the corpus is scaled
 			query = n.collect { |i| (Select.kr(sel[i], vals) - median[i]) / range[i] * weights[i] };
+			if(predicted) {
+				// the 4410 sample descriptors predicted by the setup's neural network, in the same control block
+				var pred, ptrig;
+				#pred, ptrig = setup.kr(done, vals, pw, mr);
+				query = query ++ csel.collect { |c, i| pred[c] * cw[i] };
+			};
 			writes = query.collect { |v, i| BufWr.kr(v, queryBuf, i, 0) };
 			// (the .abs.min(0) terms are always 0, they only make sure the buffer is written first)
 			queryTrig = done + writes.collect { |w| w.abs.min(0) }.sum;
@@ -99,7 +112,7 @@ DKCorpusSampler {
 			count = PulseCount.kr(playTrig);
 			voices = nv.collect { |v|
 				var vt = playTrig * (((count - 1) % nv) |==| v);
-				var b = Latch.kr(bufnum, vt);
+				var b = Select.kr(PulseCount.kr(vt) > 0, [silentBuf, Latch.kr(bufnum, vt)]);
 				var g = Latch.kr(gain, vt);
 				var r = Latch.kr(rate, vt);
 				var dur = (BufDur.kr(b) / r.abs.max(0.01)).max(0.01);
@@ -140,13 +153,15 @@ DKCorpusSampler {
 	// (re)build the synth for the current number of matching dimensions (call inside a Routine)
 	prStartSynth {
 		var def, old = synth;
-		numDims = corpus.selection.size;
+		numDims = corpus.numDims;
 		queryBuffer !? { queryBuffer.free };
 		queryBuffer = Buffer.alloc(server, numDims, 1);
 		def = this.makeDef;
 		def.add;
+		if(this.inputMode == 6) { DataKnot.correctionBuffer(server) };
 		server.sync;
 		synth = Synth(def.name, [
+			correctionBuf: if(this.inputMode == 6) { DataKnot.correctionBuffer(server).bufnum } { -1 },
 			in: in.asBus.index, in2: in2.asBus.index, out: out.asBus.index, trigOut: trigBus,
 			rec: recBuffer, queryBuf: queryBuffer, resultBuf: resultBuffer, replyID: uid
 		] ++ this.prScalingArgs ++ params.asKeyValuePairs ++ buffers.asKeyValuePairs.collect(_.asUGenInput),
@@ -166,7 +181,8 @@ DKCorpusSampler {
 	// call after changing the corpus matching settings yourself
 	updateScaling {
 		synth !? {
-			if(corpus.selection.size != numDims) {
+			// the predicted part has its settings in the SynthDef
+			if(corpus.numDims != numDims or: { corpus.isPredicted }) {
 				forkIfNeeded { this.prStartSynth }
 			} {
 				synth.set(*this.prScalingArgs)
@@ -180,6 +196,9 @@ DKCorpusSampler {
 	weights_ { |w| corpus.prepare(nil, nil, w, action: { this.updateScaling }) }
 	filter_ { |func| corpus.filter_(func, { this.updateScaling }) }
 	clearFilter { corpus.clearFilter({ this.updateScaling }) }
+	setup_ { |setup| corpus.setup_(setup, { this.updateScaling }) }
+	predictedWeight_ { |w| corpus.predictedWeight_(w, { this.updateScaling }) }
+	matchRange_ { |r| corpus.matchRange_(r, { this.updateScaling }) }
 
 	set { |...args|
 		args.pairsDo { |k, v| params[k] = v };
@@ -189,7 +208,11 @@ DKCorpusSampler {
 	sensitivity_ { |v| this.set(\sensitivity, v) }
 	floor_ { |v| this.set(\floor, v) }
 	lockout_ { |v| this.set(\lockout, v) }
-	inputMode_ { |v| this.set(\inputMode, v) }
+	inputMode_ { |v|
+		var restart = (this.inputMode == 6) != (v == 6);
+		params[\inputMode] = v;
+		if(restart and: { isRunning }) { forkIfNeeded { this.prStartSynth } } { this.set(\inputMode, v) }
+	}
 	active_ { |v| this.set(\active, v) }
 	roundRobin_ { |v| this.set(\roundRobin, v) }
 	loudnessComp_ { |v| this.set(\loudnessComp, v) }

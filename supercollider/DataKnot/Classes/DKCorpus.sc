@@ -21,10 +21,12 @@ DKCorpus {
 	var <timescale = \short, <selection, <weights, <filter;
 	var <tree, <matchSet, <lookupSet, <activeIds, <queryBuffer;
 	var <median, <range;
+	// predicted matching (dk.corpusmatch "match predicted"): a DKSetup and the weight of the predicted part
+	var <setup, <predictedWeight = 0.5, <matchRange = #[25, 75];
 	var <isReady = false;
 
 	*initClass {
-		timescales = (short: "256", medium: "4410", all: "all");
+		timescales = (short: "256", medium: "4410", all: "all", predicted: "256");
 	}
 
 	*new { |server| ^super.new.initCorpus(server) }
@@ -215,22 +217,55 @@ DKCorpus {
 	filter_ { |func, action| filter = func; this.prepare(action: action) }
 	clearFilter { |action| filter = nil; this.prepare(action: action) }
 
+	// robust fit of a dataset: from the corpus fits, or computed
+	prFit { |key|
+		var fit = fits["robustscaled"] !? { |f| f[key] };
+		var raw = datasets[key] ?? { Error("DKCorpus: no dataset %".format(key)).throw };
+		^if(fit.notNil) {
+			(median: fit["median"].collect(_.asFloat), range: (fit["range"] ?? { fit["data_high"] - fit["data_low"] }).collect(_.asFloat))
+		} {
+			var st = this.class.robustStats(raw.values.asArray);
+			(median: st[0], range: st[1])
+		}
+	}
+
+	isPredicted { ^timescale == \predicted and: { setup.notNil } }
+
+	// predicted matching: setup is a DKSetup (or a path to a setup .json)
+	setup_ { |argSetup, action|
+		forkIfNeeded {
+			setup = if(argSetup.isString) { DKSetup.read(server, argSetup) } { argSetup };
+			while { setup.notNil and: { setup.isReady.not } } { 0.05.wait };
+			this.prepare(action: action);
+		}
+	}
+	predictedWeight_ { |w, action| predictedWeight = w; this.prepare(action: action) }
+	// matching range in % (like the "range" message of dk.corpusmatch): [25, 75] is neutral,
+	// [0, 50] matches lower values, [50, 100] higher ones, wider ranges are more tolerant
+	matchRange_ { |r, action| matchRange = r; this.prepare(action: action) }
+
 	prPrepare {
 		var key = "descriptors_" ++ this.tsKey;
 		var raw = datasets[key] ?? { Error("DKCorpus: no dataset %".format(key)).throw };
-		var fit = fits["robustscaled"] !? { |f| f[key] };
 		var points = Dictionary.new, lookup = Dictionary.new, cond = CondVar(), count = 0;
-		var allMedian, allRange;
+		// the input is always scaled with the fit of the 256 sample analysis (moved by the matching range),
+		// the entries with the fit of their own time scale
+		var queryFit = DKFits.shift(this.prFit("descriptors_256"), matchRange);
+		var dataFit = this.prFit(key);
+		var raw4410, fit4410, dims;
 
 		isReady = false;
-		if(fit.notNil) {
-			allMedian = fit["median"];
-			allRange = fit["range"] ?? { fit["data_high"] - fit["data_low"] };
-		} {
-			#allMedian, allRange = this.class.robustStats(raw.values.asArray);
+		if(this.isPredicted and: { setup.isNil }) {
+			"DKCorpus: the predicted time scale needs a setup (-setup_), using \\short".warn;
 		};
-		median = selection.collect { |c| allMedian[c] };
-		range = selection.collect { |c| allRange[c].abs.max(1e-9) };
+		median = selection.collect { |c| queryFit[\median][c] };
+		range = selection.collect { |c| queryFit[\range][c].abs.max(1e-9) };
+		if(this.isPredicted) {
+			// dk.corpusmatch: 256 sample descriptors + 4410 sample descriptors with half the weight
+			raw4410 = datasets["descriptors_4410"];
+			fit4410 = this.prFit("descriptors_4410");
+			fit4410[\range] = fit4410[\range] * 2;
+		};
 
 		activeIds = ids.select { |id|
 			raw[id].notNil and: { filter.isNil or: { filter.value(this.class.descriptorEvent(raw[id]), id.asInteger) == true } }
@@ -241,17 +276,21 @@ DKCorpus {
 			var v = raw[id];
 			var c = coll[id];
 			var buf = this.bufferFor(id);
-			points[id] = selection.collect { |col, i| (v[col] - median[i]) / range[i] * weights[i] };
+			points[id] = selection.collect { |col, i| (v[col] - dataFit[\median][col]) / dataFit[\range][col].abs.max(1e-9) * weights[i] };
+			if(this.isPredicted and: { raw4410[id].notNil }) {
+				points[id] = points[id] ++ selection.collect { |col, i| (raw4410[id][col] - fit4410[\median][col]) / fit4410[\range][col].abs.max(1e-9) * weights[i] };
+			};
 			lookup[id] = [id.asInteger, buf !? { buf.bufnum } ? -1, c[40], c[41], c[42]];
 		};
+		dims = points.values.asArray.first.size;
 
 		matchSet = matchSet ?? { FluidDataSet(server) };
 		lookupSet = lookupSet ?? { FluidDataSet(server) };
 		tree = tree ?? { FluidKDTree(server) };
 		// FluidKDTree wants a query buffer of exactly the number of dimensions
-		if(queryBuffer.isNil or: { queryBuffer.numFrames != selection.size }) {
+		if(queryBuffer.isNil or: { queryBuffer.numFrames != dims }) {
 			queryBuffer !? { queryBuffer.free };
-			queryBuffer = Buffer.alloc(server, selection.size);
+			queryBuffer = Buffer.alloc(server, dims);
 		};
 		server.sync;
 
@@ -281,14 +320,24 @@ DKCorpus {
 		^selection.collect { |col, i| (values[col] - median[i]) / range[i] * weights[i] }
 	}
 
+	numDims { ^selection.size * if(this.isPredicted) { 2 } { 1 } }
+
 	// language side matching: action receives an Array of ids (nearest first)
 	match { |values, action, k = 1|
 		var q = this.scaleQuery(values);
+		var query = { |q|
+			queryBuffer.setn(0, q);
+			tree.kNearest(queryBuffer, k.min(activeIds.size), { |res|
+				action.value(res.asArray.collect { |x| x.asString.asInteger })
+			});
+		};
 		isReady.not.if { "DKCorpus: not ready yet".warn; ^this };
-		queryBuffer.setn(0, q);
-		tree.kNearest(queryBuffer, k.min(activeIds.size), { |res|
-			action.value(res.asArray.collect { |x| x.asString.asInteger })
-		});
+		if(this.isPredicted) {
+			setup.predict(values, { |p|
+				var sp = setup.scalePredicted(p, predictedWeight, matchRange);
+				query.(q ++ selection.collect { |col, i| sp[col] * weights[i] })
+			})
+		} { query.(q) };
 	}
 
 	// ---------------------------------------------------------------------------------
