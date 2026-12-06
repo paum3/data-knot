@@ -166,12 +166,16 @@ DKJSON {
 		path = path.standardizePath;
 		File.exists(path).not.if { Error("DKJSON: file not found: %".format(path)).throw };
 		text = File.readAllString(path);
+		if(text.size > 2 and: { text[0].ascii.bitAnd(255) == 239 }) { text = text.drop(3) }; // UTF-8 BOM
 		// small files in one go; big ones in pieces: parsing a big .json in one call can crash sclang
 		// (3.13), and many small parses are also faster
 		^if(text.size < chunkSize) { this.prParse(text) } { DKJSONReader(text).read }
 	}
 
 	*prParse { |str|
+		// on one line: newlines / tabs are never part of JSON strings, and some yaml-cpp versions are picky
+		// about the indentation of multi line flow collections
+		str = str.collect { |c| if(c.isSpace) { $  } { c } };
 		// parseJSON is newer, JSON is valid YAML so parseYAML works on older versions
 		^if(str.respondsTo(\parseJSON)) { str.parseJSON } { str.parseYAML }
 	}
@@ -277,10 +281,24 @@ DKJSONReader {
 	*new { |text| ^super.newCopyArgs(text).init }
 
 	init {
-		curlyOpen = text.findAll("{") ? [];
-		curlyClose = text.findAll("}") ? [];
-		squareOpen = text.findAll("[") ? [];
-		squareClose = text.findAll("]") ? [];
+		var quotes, strStart, strEnd, inString;
+		// string literals: brackets inside them don't count
+		quotes = (text.findAll("\"") ? []).reject { |q|
+			// escaped quote: odd number of backslashes before it
+			var n = 0, i = q - 1;
+			while { i >= 0 and: { text[i] == $\\ } } { n = n + 1; i = i - 1 };
+			n.odd
+		};
+		strStart = quotes[0, 2 ..];
+		strEnd = quotes[1, 3 ..];
+		inString = { |pos|
+			var i = this.prAfter(strStart, pos) - 1;
+			i >= 0 and: { strEnd[i].notNil } and: { pos < strEnd[i] }
+		};
+		curlyOpen = (text.findAll("{") ? []).reject(inString);
+		curlyClose = (text.findAll("}") ? []).reject(inString);
+		squareOpen = (text.findAll("[") ? []).reject(inString);
+		squareClose = (text.findAll("]") ? []).reject(inString);
 	}
 
 	read {
@@ -330,7 +348,12 @@ DKJSONReader {
 	value { |s, e|
 		var d, members, chunk, flush;
 		if((e - s) < DKJSON.chunkSize or: { text[s] != ${ }) {
-			^DKJSON.prParse(text.copyRange(s, e))
+			^switch(text[s],
+				${, { DKJSON.prParse(text.copyRange(s, e)) },
+				$[, { DKJSON.prParse(text.copyRange(s, e)) },
+				$", { text.copyRange(s + 1, e - 1) },
+				{ DKJSON.prParse("[" ++ text.copyRange(s, e) ++ "]")[0] }
+			)
 		};
 		// big object: parse its members in groups
 		d = Dictionary.new;
@@ -338,7 +361,15 @@ DKJSONReader {
 		chunk = List.new;
 		flush = {
 			if(chunk.notEmpty) {
-				DKJSON.prParse("{" ++ text.copyRange(chunk.first[0], chunk.last[3]) ++ "}").keysValuesDo { |k, v| d[k] = v };
+				var parsed = try { DKJSON.prParse("{" ++ text.copyRange(chunk.first[0], chunk.last[3]) ++ "}") };
+				if(parsed.isNil) {
+					// one member at a time, to report where the problem is
+					chunk.do { |m|
+						d[m[1]] = try { this.value(m[2], m[3]) } { |e|
+							Error("DKJSON: can't parse \"%\" (characters % - %): %".format(m[1], m[2], m[3], e.errorString)).throw
+						}
+					}
+				} { parsed.keysValuesDo { |k, v| d[k] = v } };
 				chunk = List.new;
 			}
 		};
