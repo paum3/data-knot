@@ -14,7 +14,7 @@ DataKnot {
 
 	// MIDI value Data Knot uses to replace "no pitch" (= 40 Hz)
 	classvar <pitchFloor = 27.487;
-	classvar correctionBuffers;
+	classvar correctionBuffers, warnedPlugins = false;
 
 	// per-sample-rate coefficients of the input filters used by dk.onset~ (copied from the Max patches)
 	// contact mic / drum trigger: high shelf boost + high pass, two biquads (Max cascade~ format)
@@ -125,6 +125,38 @@ DataKnot {
 			var c = a.fileName.compare(b.fileName, true);
 			if(c == 0) { a.fileName < b.fileName } { c < 0 }
 		}.collect(_.fullPath)
+	}
+
+	// can the server load the plugins of the quark? scsynth only looks in the Extensions folders (and in
+	// ServerOptions:ugenPluginsPath), not in the paths added by Quarks.install
+	*pluginsVisible { |server|
+		var plugins = this.prRealPath(this.quarkPath +/+ "Plugins");
+		var dirs = (server ? Server.default).options.ugenPluginsPath ??
+			{ [Platform.userExtensionDir, Platform.systemExtensionDir, Platform.resourceDir +/+ "plugins"] };
+		plugins.isNil.if { ^false };
+		^dirs.asArray.any { |d|
+			var r = this.prRealPath(d.standardizePath);
+			r.notNil and: {
+				plugins.beginsWith(r.withTrailingSlash) or: {
+					// a link to the quark (or to its Plugins folder) inside the folder
+					(d.standardizePath +/+ "*").pathMatch.any { |e|
+						var re = this.prRealPath(e.withoutTrailingSlash);
+						re.notNil and: { re == plugins or: { plugins.beginsWith(re.withTrailingSlash) } }
+					}
+				}
+			}
+		}
+	}
+
+	*prRealPath { |p| ^if(File.exists(p)) { File.realpath(p).withoutTrailingSlash } }
+
+	*warnPluginsPath {
+		warnedPlugins.not.if {
+			warnedPlugins = true;
+			("DataKnot: the server can't load the plugins in %. Link them into your Extensions folder and reboot the server:\n"
+				++ "  ln -s \"%\" \"%\"\n(until then the analysis uses the FluidBuf* chain, with more latency)")
+			.format(this.quarkPath +/+ "Plugins", this.quarkPath +/+ "Plugins", Platform.userExtensionDir +/+ "DataKnotPlugins").warn;
+		}
 	}
 
 	// impulse response that corrects the sound of a Sensory Percussion sensor (input mode 6), one per server

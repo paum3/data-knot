@@ -138,7 +138,12 @@ DKFrameAnalysis : MultiOutUGen {
 		if(inputs[0].rate != \audio) { ^"DKFrameAnalysis: the input must be audio rate" };
 		^this.checkValidInputs
 	}
-	*available { ^(DataKnot.quarkPath +/+ "Plugins/DataKnotAnalysis.*").pathMatch.notEmpty }
+	// the plugin is installed and the server can load it
+	*available {
+		var exists = (DataKnot.quarkPath +/+ "Plugins/DataKnotAnalysis.*").pathMatch.notEmpty;
+		if(exists and: { DataKnot.pluginsVisible.not }) { DataKnot.warnPluginsPath; ^false };
+		^exists
+	}
 }
 
 

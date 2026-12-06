@@ -81,6 +81,13 @@ cmake -S . -B build -DSC_PATH=$HOME/supercollider-src -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 cmake --install build --config Release    # copies the plugins into DataKnot/Plugins
 ```
+The server (scsynth) only loads plugins from the Extensions folders, not from the folders added with
+`Quarks.install`. If the quark is not inside your Extensions folder, link its `Plugins` folder there and reboot
+the server (`DKFrameAnalysis.available` warns when this is needed):
+```
+ln -s /path/to/data-knot/supercollider/DataKnot/Plugins ~/.local/share/SuperCollider/Extensions/DataKnotPlugins
+```
+(macOS: `~/Library/Application Support/SuperCollider/Extensions`, Windows: `Platform.userExtensionDir`.)
 The GitHub workflow `.github/workflows/supercollider-ugens.yml` builds them for macOS, Windows and Linux.
 
 ### Analysis variants, data, audio processing and concatenation
