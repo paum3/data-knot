@@ -1,11 +1,31 @@
 cmake_minimum_required(VERSION 3.12)
 project(DataKnotUGens CXX)
 
-# Path to the SuperCollider source tree (only the headers are needed)
+# SuperCollider headers: SC_PATH = the SuperCollider source tree (git clone of supercollider), or leave it
+# empty to use installed headers (e.g. the supercollider-dev package: /usr/include/SuperCollider)
 set(SC_PATH "" CACHE PATH "Path to the top of the SuperCollider source tree")
-if(NOT SC_PATH)
-    message(FATAL_ERROR "Set SC_PATH to the SuperCollider source folder: cmake -DSC_PATH=/path/to/supercollider ..")
+set(SC_HEADER_DIRS "")
+if(SC_PATH)
+    if(EXISTS "${SC_PATH}/include/plugin_interface/SC_PlugIn.hpp")
+        set(SC_HEADER_DIRS ${SC_PATH}/include/plugin_interface ${SC_PATH}/include/common ${SC_PATH}/common)
+    elseif(EXISTS "${SC_PATH}/plugin_interface/SC_PlugIn.hpp")
+        # installed headers (…/include/SuperCollider)
+        set(SC_HEADER_DIRS ${SC_PATH}/plugin_interface ${SC_PATH}/common)
+    endif()
+else()
+    foreach(dir /usr/include/SuperCollider /usr/local/include/SuperCollider /opt/homebrew/include/SuperCollider)
+        if(NOT SC_HEADER_DIRS AND EXISTS "${dir}/plugin_interface/SC_PlugIn.hpp")
+            set(SC_HEADER_DIRS ${dir}/plugin_interface ${dir}/common)
+        endif()
+    endforeach()
 endif()
+if(NOT SC_HEADER_DIRS)
+    message(FATAL_ERROR "SuperCollider headers not found (SC_PlugIn.hpp). Get the SuperCollider source:\n"
+        "  git clone --depth 1 --branch Version-3.13.0 https://github.com/supercollider/supercollider.git\n"
+        "and configure with -DSC_PATH=/full/path/to/supercollider (the folder that contains include/plugin_interface),\n"
+        "or install the headers (Debian/Ubuntu: sudo apt install supercollider-dev).")
+endif()
+message(STATUS "SuperCollider headers: ${SC_HEADER_DIRS}")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -14,11 +34,7 @@ if(NOT CMAKE_BUILD_TYPE)
 endif()
 
 add_library(DataKnotUGens MODULE src/DataKnotUGens.cpp)
-target_include_directories(DataKnotUGens PRIVATE
-    ${SC_PATH}/include/plugin_interface
-    ${SC_PATH}/include/common
-    ${SC_PATH}/common
-)
+target_include_directories(DataKnotUGens PRIVATE ${SC_HEADER_DIRS})
 set_target_properties(DataKnotUGens PROPERTIES PREFIX "")
 
 if(APPLE)
@@ -58,11 +74,7 @@ if(DK_BUILD_ANALYSIS)
     FetchContent_MakeAvailable(flucoma-core)
 
     add_library(DataKnotAnalysis MODULE src/DataKnotAnalysis.cpp)
-    target_include_directories(DataKnotAnalysis PRIVATE
-        ${SC_PATH}/include/plugin_interface
-        ${SC_PATH}/include/common
-        ${SC_PATH}/common
-    )
+    target_include_directories(DataKnotAnalysis PRIVATE ${SC_HEADER_DIRS})
     target_link_libraries(DataKnotAnalysis PRIVATE FLUID_DECOMPOSITION)
     set_target_properties(DataKnotAnalysis PROPERTIES PREFIX "")
     if(APPLE)

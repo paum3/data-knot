@@ -71,10 +71,13 @@ random presets, like the `randomize` message in Max.
   algorithms (lowest latency, see below). CMake downloads flucoma-core (needs git), or set
   `-DFLUID_PATH=/path/to/flucoma-core`. `-DDK_BUILD_ANALYSIS=OFF` skips it.
 
-You need CMake, a C++ compiler and the SuperCollider source code (only for its headers):
+You need CMake, a C++ compiler, git and the SuperCollider source code (only for its headers; `SC_PATH` is the
+folder that contains `include/plugin_interface`). Without `SC_PATH`, installed headers are used if found
+(Debian/Ubuntu: `sudo apt install supercollider-dev`).
 ```
+git clone --depth 1 --branch Version-3.13.0 https://github.com/supercollider/supercollider.git ~/supercollider-src
 cd data-knot/supercollider/DataKnotUGens
-cmake -S . -B build -DSC_PATH=/path/to/supercollider-source -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B build -DSC_PATH=$HOME/supercollider-src -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 cmake --install build --config Release    # copies the plugins into DataKnot/Plugins
 ```
