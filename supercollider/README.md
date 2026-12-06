@@ -88,6 +88,10 @@ the server (`DKFrameAnalysis.available` warns when this is needed):
 ln -s /path/to/data-knot/supercollider/DataKnot/Plugins ~/.local/share/SuperCollider/Extensions/DataKnotPlugins
 ```
 (macOS: `~/Library/Application Support/SuperCollider/Extensions`, Windows: `Platform.userExtensionDir`.)
+
+The plugins are `.scx` files on macOS and Windows. On Linux, SuperCollider 3.15 uses `.scx` too (`.so` is deprecated),
+older versions only load `.so`: CMake chooses from the version of the source in `SC_PATH`, or set
+`-DDK_PLUGIN_SUFFIX=.scx` (or `.so`). Don't keep both in `Plugins`.
 The GitHub workflow `.github/workflows/supercollider-ugens.yml` builds them for macOS, Windows and Linux.
 
 ### Analysis variants, data, audio processing and concatenation
