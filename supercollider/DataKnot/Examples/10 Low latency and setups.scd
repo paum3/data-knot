@@ -22,7 +22,7 @@ p.free;
 x = DKSetupCreate(s, action: { |n| n.postln });
 x.train({ |setup| "trained".postln }, 50);
 x.write("~/my_setup.json");
-
+x.stop
 // --- classification in the analysis synth
 k = DKClassifier.read(s, DataKnot.packagePath +/+ "misc/snaretraining.json");
 a = DKClassAnalyzer(s, k, DKMFCC, action: { |label| label.postln });
